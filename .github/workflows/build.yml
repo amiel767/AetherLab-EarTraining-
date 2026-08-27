@@ -1,0 +1,32 @@
+name: Build LiveKeys APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recupere le code
+        uses: actions/checkout@v4
+
+      - name: Configurer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Donner les autorisations a Gradle
+        run: chmod +x gradlew || true
+
+      - name: Compiler l'APK
+        run: ./gradlew assembleDebug
+
+      - name: Sauvegarder l'APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LiveKeys-Debug
+          path: app/build/outputs/apk/debug/app-debug.apk
