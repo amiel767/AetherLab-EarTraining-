@@ -1,0 +1,21 @@
+# Catalogue MCP — inventaire statique (verifier avant de citer un outil)
+#
+# Recherche web
+firecrawl_search        recherche web + scrape markdown
+firecrawl_scrape        une page -> markdown
+firecrawl_crawl         site -> pages markdown
+tavily_search           recherche synthetisee
+deepwiki_*              documentation de depots (ask, read wiki)
+cloudflare-docs_*       documentation Cloudflare
+# Navigateur
+playwright_*            navigation, snapshot a11y, capture
+browser_*               navigation legere, etat de page
+cloudflare-browser-rendering_*  rendu serveur (markdown/PDF)
+# Memoire et raisonnement
+memory_*                entites et relations durables
+sequential_thinking_*   raisonnement multi-etapes
+# Fichiers / execution
+terminal                commandes shell
+file_editor             lecture/edition de fichiers
+# Documentation produit
+claude-api              reference API Claude

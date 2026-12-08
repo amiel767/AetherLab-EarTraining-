@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installe par tools/agents_restore.sh. Verifie qu'un skill a ete retenu pour la
+# tache en cours. Un PreToolUse tournait a chaque commande pour ne rien faire :
+# ce controle ne s'execute qu'au moment ou il a un effet.
+exec python3 tools/skill_gate.py --commit

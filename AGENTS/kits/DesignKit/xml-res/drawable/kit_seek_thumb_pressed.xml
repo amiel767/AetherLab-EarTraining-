@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="32dp" android:height="32dp"/>
+    <gradient android:startColor="#FFFFFFFF" android:endColor="#FFC9D2FF" android:angle="270"/>
+    <stroke android:width="2dp" android:color="@color/kit_accent"/>
+</shape>

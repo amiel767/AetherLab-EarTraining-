@@ -1,0 +1,6 @@
+# Conversations parallèles : les registres et journaux sont append-only.
+*.tsv merge=union
+*.jsonl merge=union
+docs/journal/*.md merge=union
+.openhands/memory/wiki/index.md merge=union
+.openhands/memory/MEMORY.md merge=union

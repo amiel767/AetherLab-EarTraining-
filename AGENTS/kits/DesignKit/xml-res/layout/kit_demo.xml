@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/kit_bg_aurora" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView style="@style/Kit.Text.Display" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DesignKit XML"/>
+        <TextView style="@style/Kit.Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Boutons"/>
+
+        <Button style="@style/Widget.Kit.Button.Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Glass"/>
+        <Button style="@style/Widget.Kit.Button.Neon" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Neon"/>
+        <Button style="@style/Widget.Kit.Button.Gradient" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Gradient"/>
+        <Button style="@style/Widget.Kit.Button.Gummy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Gummy"/>
+        <Button style="@style/Widget.Kit.Button.Key" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Key"/>
+
+        <TextView style="@style/Kit.Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Progression"/>
+        <ProgressBar style="@style/Widget.Kit.ProgressBar.Glass" android:layout_width="match_parent" android:layout_height="14dp" android:progress="62" android:layout_marginTop="8dp"/>
+        <ProgressBar style="@style/Widget.Kit.ProgressBar.Sunset" android:layout_width="match_parent" android:layout_height="14dp" android:progress="35" android:layout_marginTop="10dp"/>
+        <SeekBar style="@style/Widget.Kit.SeekBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:progress="40" android:layout_marginTop="10dp"/>
+
+        <TextView style="@style/Kit.Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Contrôles"/>
+        <Switch style="@style/Widget.Kit.Switch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:checked="true"/>
+        <CheckBox style="@style/Widget.Kit.CheckBox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:checked="true" android:text="Case à cocher"/>
+        <RadioButton style="@style/Widget.Kit.RadioButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:checked="true" android:text="Radio"/>
+
+        <EditText style="@style/Widget.Kit.EditText.Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="Champ verre" android:inputType="text"/>
+        <EditText style="@style/Widget.Kit.EditText.Neu" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Champ neu" android:inputType="text"/>
+
+        <TextView style="@style/Kit.Text.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Vues personnalisées"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:orientation="horizontal">
+            <com.eartraining.designkit.views.KitKnobView android:layout_width="96dp" android:layout_height="96dp" app:kit_value="0.6" app:kit_label="GAIN"/>
+            <com.eartraining.designkit.views.KitRingProgressView android:layout_width="96dp" android:layout_height="96dp" android:layout_marginStart="16dp" app:kit_progress="0.72"/>
+            <com.eartraining.designkit.views.KitLedMeterView android:layout_width="24dp" android:layout_height="96dp" android:layout_marginStart="16dp" app:kit_level="0.7" app:kit_vertical="true"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Widget.Kit.Card.Glass" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="vertical">
+            <TextView style="@style/Kit.Text.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Carte verre"/>
+            <TextView style="@style/Kit.Text.Caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Style Widget.Kit.Card.Glass"/>
+        </LinearLayout>
+        <LinearLayout style="@style/Widget.Kit.Card.Neon" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical">
+            <TextView style="@style/Kit.Text.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Carte néon"/>
+        </LinearLayout>
+
+        <View style="@style/Widget.Kit.Divider" android:layout_width="match_parent" android:layout_marginTop="24dp"/>
+        <include layout="@layout/kit_item_list_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"/>
+    </LinearLayout>
+</ScrollView>

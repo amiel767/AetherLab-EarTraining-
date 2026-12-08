@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="KitKnobView">
+        <attr name="kit_value" format="float"/>
+        <attr name="kit_knobColor" format="color"/>
+        <attr name="kit_label" format="string"/>
+    </declare-styleable>
+    <declare-styleable name="KitRingProgressView">
+        <attr name="kit_progress" format="float"/>
+        <attr name="kit_strokeWidth" format="dimension"/>
+        <attr name="kit_startColor" format="color"/>
+        <attr name="kit_endColor" format="color"/>
+    </declare-styleable>
+    <declare-styleable name="KitLedMeterView">
+        <attr name="kit_level" format="float"/>
+        <attr name="kit_segments" format="integer"/>
+        <attr name="kit_vertical" format="boolean"/>
+    </declare-styleable>
+</resources>

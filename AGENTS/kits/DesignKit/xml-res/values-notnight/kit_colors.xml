@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kit_bg">#FFE9F3EF</color>
+    <color name="kit_bg2">#FFDCEBE5</color>
+    <color name="kit_surface">#FFE9F3EF</color>
+    <color name="kit_surface_hi">#FFF6FBF9</color>
+    <color name="kit_on_surface">#FF16302A</color>
+    <color name="kit_on_surface_dim">#FF5E7A72</color>
+    <color name="kit_accent">#FF14B890</color>
+    <color name="kit_accent2">#FF2D8CFF</color>
+    <color name="kit_success">#FF3DDC97</color>
+    <color name="kit_warning">#FFFFC857</color>
+    <color name="kit_danger">#FFFF5C7A</color>
+    <color name="kit_shadow_dark">#FFB7CBC3</color>
+    <color name="kit_shadow_light">#FFFFFFFF</color>
+    <color name="kit_glass_05">#0D000000</color>
+    <color name="kit_glass_10">#14000000</color>
+    <color name="kit_glass_20">#26000000</color>
+    <color name="kit_glass_35">#40000000</color>
+    <color name="kit_glass_60">#66000000</color>
+    <color name="kit_scrim">#99000000</color>
+    <color name="kit_track">#1F000000</color>
+    <color name="kit_metal_light">#FFB9BEC8</color>
+    <color name="kit_metal_dark">#FF4B505A</color>
+</resources>

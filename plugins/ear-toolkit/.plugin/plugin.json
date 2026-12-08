@@ -1,0 +1,23 @@
+{
+  "name": "ear-toolkit",
+  "version": "1.1.0",
+  "description": "Four agents, commands and checklists for the EarTraining repository: designer and architect produce design specs and implementation plans, plus review, security, accessibility and test agents. Skills live in .agents/skills/ and are never duplicated here.",
+  "author": {
+    "name": "EarTraining contributors",
+    "url": "https://github.com/amiel767/AetherLab-EarTraining-"
+  },
+  "homepage": "https://github.com/amiel767/AetherLab-EarTraining-",
+  "repository": "https://github.com/amiel767/AetherLab-EarTraining-",
+  "license": "MIT",
+  "keywords": [
+    "android",
+    "kotlin",
+    "compose",
+    "code-review",
+    "subagents",
+    "design",
+    "ux",
+    "art-direction",
+    "creative-modeling"
+  ]
+}

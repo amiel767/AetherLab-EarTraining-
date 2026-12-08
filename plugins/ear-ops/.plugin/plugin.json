@@ -1,0 +1,19 @@
+{
+  "name": "ear-ops",
+  "version": "1.1.0",
+  "description": "Instrumentation and delegation for the EarTraining repository: skill and tool usage ledgers, MCP inventory, hook audit, and a real LLM sub-agent (tools/subagent.py starts a separate Cloud conversation). Ships commands only; skills live in .agents/skills/ and agents in ear-toolkit.",
+  "author": {
+    "name": "EarTraining contributors",
+    "url": "https://github.com/amiel767/AetherLab-EarTraining-"
+  },
+  "homepage": "https://github.com/amiel767/AetherLab-EarTraining-",
+  "repository": "https://github.com/amiel767/AetherLab-EarTraining-",
+  "license": "MIT",
+  "keywords": [
+    "observability",
+    "skills",
+    "hooks",
+    "mcp",
+    "agent-toolchain"
+  ]
+}

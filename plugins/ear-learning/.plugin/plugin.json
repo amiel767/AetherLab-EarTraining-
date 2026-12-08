@@ -1,0 +1,20 @@
+{
+  "name": "ear-learning",
+  "version": "1.0.0",
+  "description": "Apprentissage continu pour le depot : transforme les echecs en lecons, tient un wiki date (preferences utilisateur, decisions projet, experiences) et verifie les identifiants. S'appuie sur tools/learn_inbox.py, tools/memory_wiki.py, tools/lessons.py et tools/domain_model.py.",
+  "author": {
+    "name": "EarTraining contributors",
+    "url": "https://github.com/amiel767/AetherLab-EarTraining-"
+  },
+  "homepage": "https://github.com/amiel767/AetherLab-EarTraining-",
+  "repository": "https://github.com/amiel767/AetherLab-EarTraining-",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "learning",
+    "wiki",
+    "retro",
+    "preferences",
+    "adaptatif"
+  ]
+}

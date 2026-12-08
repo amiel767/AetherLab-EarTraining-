@@ -1,0 +1,87 @@
+# Project memory (index)
+
+Index court : seules les règles opératoires vivent ici. Le détail (sessions,
+inventaires, décisions passées) est dans `.openhands/memory/AAAA-MM-JJ.md`, dans
+`.openhands/memory/wiki/` et dans les leçons `.openhands/memory/lessons/`, à lire
+**à la demande**. Le produit est décrit par `ARCHITECTURE_PLAN.md` — le lire avant
+toute décision de conception.
+
+## RÈGLE PERMANENTE — lire les documents agents à chaque session
+- **Toujours lire, dans cet ordre :** `AGENTS/AGENT_MASTER.md` →
+  `AGENTS/AGENT_DESIGNER.md` → `AGENTS/DESIGN_AGENT.md` → `AGENTS/DesignKit.md` →
+  `AGENTS/kits/DesignKit/INDEX.md` + `README.md` → `AGENTS.md` →
+  `AGENTS/GUIDE_AGENT.md`. Documents obligatoires, aucun agent délégué exempté.
+- `AGENTS/DESIGN_AGENT.md` avant **toute** tâche visuelle (page, écran, composant,
+  logo, UI, maquette). Il porte les règles d'or : tokens avant magic numbers, layout
+  par règles, vérification par mesure/capture, minimum de modification, stop après
+  2 échecs.
+- `AGENTS/DesignKit.md` = bibliothèque de **directions** (2 600 l.) : se cite **par
+  section**, ne s'écrit pas. `AGENTS/kits/DesignKit/INDEX.md` = catalogue compilé
+  `M001..M228` ; `AGENTS/kits/StudioKit/INDEX.md` = `S001..S138`. Chercher avant de
+  dessiner (`tools/design_lookup.py`), puis réutiliser ou justifier.
+- `AGENTS/PROTOCOLE_AGENT_PRECISION.md` et `AGENTS/docs/` complètent la méthode
+  (protocoles adaptatifs, exécution design, qualité d'agent).
+
+## ⛔ CONTRAINTES ABSOLUES
+1. **Ne JAMAIS déclencher de workflow/release GitHub** sans accord explicite.
+   Construire l'APK en local et pousser un commit est acceptable.
+2. **Journal `docs/journal/AAAA-MM-JJ.md` obligatoire** : recopier verbatim chaque
+   message utilisateur AVANT la première action, puis à chaque message. Jamais de
+   résumé.
+3. **Raisonnement visible** : écrire 1-2 phrases de raisonnement en texte visible
+   avant chaque appel d'outil. Le CoT natif n'est pas rendu par l'UI web.
+4. **Livrer un lien** vers les captures des interfaces touchées, jamais un PNG brut.
+   Page filtrée par sujet (`tools/shots_page.py --only …`), jamais la page globale.
+5. **Périmètre fermé** : suivre uniquement les tâches demandées. Un problème hors
+   périmètre se **signale**, ne se corrige pas sans demande.
+
+## Mode économique (demande utilisateur)
+- Toute commande sort ≤ 10 lignes : `cmd > /tmp/x.log 2>&1; tail -3`. Jamais de
+  `ls -la`/`grep`/`cat` non filtré, jamais de heredoc de script (il revient en
+  entier), jamais de listing complet. Une conversation qui gonfle coûte à chaque tour.
+- Le contexte dépôt est renvoyé à chaque tour : ne pas remettre d'historique dans
+  `AGENTS.md` ni `MEMORY.md`. Un journal va dans `docs/journal/`, une leçon dans
+  `.openhands/memory/lessons/`, un fait court dans l'index.
+
+## Projet EarTraining — repères
+- Application Android native d'entraînement auditif. Référence produit :
+  `ARCHITECTURE_PLAN.md` (vision, pédagogie, évaluations, Drone Studio, Pocket Mode,
+  gamification, analytics, instruments, packs, mascottes).
+- Promesse : **apprendre à entendre et comprendre la musique en jouant**, pas une
+  succession de QCM. Principes : *Feel before naming*, *Play to learn*, *Learn
+  anywhere*, *Transfer over memorization*, *Audio quality is foundational*.
+- Trois espaces structurants : **Training World** (guidé/évalué) et **Musical
+  Playground** (libre), plus Drone Studio, Pocket Mode, Confusion Laboratory.
+- Le dépôt `amiel767/Sample-Pack` est séparé : ne pas le confondre avec ce dépôt.
+- L'app n'existe pas encore en code : le dépôt contient le plan et l'outillage agent.
+  Ne pas inventer de chemins `app/src/...` tant qu'ils n'existent pas.
+
+## Préférences utilisateur
+- **Fuseau horaire : Madagascar (UTC+3, Indian/Antananarivo).** Le sandbox est en UTC.
+- **Captures** : WebP très léger, 1x, recadrage utile, qualité ~52 ; jamais un PNG brut.
+- **Goût visuel** : rejette le « matériel dur » (bord 1 px coloré, valeurs dans des
+  boîtes, séparateurs pleine largeur). Veut du verre, une seule source de lumière,
+  un seul signal d'état par élément.
+- **Méthode** : demande le **jugement** (critique) plus que l'empilement d'effets ;
+  une fois validé, on passe à la suite.
+- **Data** : forfait mobile payé — déployer le contexte lourd à la demande.
+
+## Environnement de build (sandbox effacé à chaque session)
+- JDK 21 : `openjdk-21-jdk-headless` → `/usr/lib/jvm/java-21-openjdk-amd64`.
+- SDK : `/workspace/android-sdk` (cmdline-tools, platforms;android-36,
+  build-tools;36.0.0). `local.properties` = `sdk.dir=/workspace/android-sdk`.
+- Toujours `--init-script tools/gradle-mirror.gradle` (mavenCentral renvoie 429).
+- `recordRoborazziDebug --tests "…CaptureTest"` écrit les PNG ; `testDebugUnitTest`
+  seul n'écrit rien. Pas d'émulateur : Robolectric + Roborazzi.
+- Une seule build Gradle à la fois ; vérifier `pgrep -f gradle`.
+
+## Pièges coûteux
+- Le shell du sandbox mange les guillemets **doubles** : utiliser des guillemets
+  **simples** et vérifier l'effet sur disque, pas le code de sortie.
+- « Compile + pousse » ne prouve pas qu'une UI a bougé : vérifier par capture + OCR
+  (`tools/shots_manifest.py`) ou mesure de diff (`tools/verify_shots.py`).
+- Un code de sortie de pipeline est celui du dernier maillon (`cmd | grep` sort en 1).
+- `design_evidence` : un `inspect` est invalidé dès que le fichier change. Éditer,
+  puis enregistrer les `inspect`, puis `decision`, puis `verify`.
+- Un test Robolectric peut attribuer une exception au test suivant : lancer par
+  petits lots, jamais toute la suite d'un coup.

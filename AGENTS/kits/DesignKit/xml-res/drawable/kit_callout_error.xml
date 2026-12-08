@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item >
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp"/>
+            <solid android:color="#24FF5C7A"/>
+            <stroke android:width="1dp" android:color="#66FF5C7A"/>
+        </shape>
+    </item>
+    <item android:width="4dp" android:gravity="start">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/kit_danger"/>
+        </shape>
+    </item>
+</layer-list>

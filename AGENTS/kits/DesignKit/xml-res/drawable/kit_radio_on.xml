@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item >
+        <shape android:shape="oval">
+            <size android:width="28dp" android:height="28dp"/>
+            <solid android:color="#33FFFFFF"/>
+            <stroke android:width="2dp" android:color="@color/kit_accent"/>
+        </shape>
+    </item>
+    <item android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp">
+        <shape android:shape="oval">
+            <gradient android:startColor="@color/kit_accent" android:endColor="@color/kit_accent2" android:angle="315"/>
+        </shape>
+    </item>
+</layer-list>

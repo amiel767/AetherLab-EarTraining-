@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Kit" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/kit_bg</item>
+        <item name="android:colorBackground">@color/kit_bg</item>
+        <item name="android:textColorPrimary">@color/kit_on_surface</item>
+        <item name="android:textColorSecondary">@color/kit_on_surface_dim</item>
+        <item name="android:colorAccent">@color/kit_accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Kit.Text">
+        <item name="android:textColor">@color/kit_on_surface</item>
+        <item name="android:textSize">@dimen/kit_text_md</item>
+    </style>
+    <style name="Kit.Text.Title">
+        <item name="android:textSize">@dimen/kit_text_lg</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Kit.Text.Display">
+        <item name="android:textSize">@dimen/kit_text_xl</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Kit.Text.Body">
+        <item name="android:textSize">@dimen/kit_text_md</item>
+    </style>
+    <style name="Kit.Text.Caption">
+        <item name="android:textSize">@dimen/kit_text_sm</item>
+        <item name="android:textColor">@color/kit_on_surface_dim</item>
+    </style>
+    <style name="Kit.Text.Label">
+        <item name="android:textSize">@dimen/kit_text_xs</item>
+        <item name="android:textColor">@color/kit_on_surface_dim</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Kit.Text.Mono">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+    <style name="Widget.Kit.Button">
+        <item name="android:minHeight">@dimen/kit_tap_min</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/kit_on_surface</item>
+        <item name="android:stateListAnimator">@animator/kit_press_scale</item>
+    </style>
+    <style name="Widget.Kit.Button.Glass">
+        <item name="android:background">@drawable/kit_btn_glass</item>
+    </style>
+    <style name="Widget.Kit.Button.Neu">
+        <item name="android:background">@drawable/kit_btn_neu</item>
+    </style>
+    <style name="Widget.Kit.Button.Neon">
+        <item name="android:background">@drawable/kit_btn_neon</item>
+    </style>
+    <style name="Widget.Kit.Button.Gradient">
+        <item name="android:background">@drawable/kit_btn_gradient</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+    <style name="Widget.Kit.Button.Gummy">
+        <item name="android:background">@drawable/kit_btn_gummy</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <style name="Widget.Kit.Button.Outline">
+        <item name="android:background">@drawable/kit_btn_outline</item>
+    </style>
+    <style name="Widget.Kit.Button.Key">
+        <item name="android:background">@drawable/kit_btn_key</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <style name="Widget.Kit.Button.Ghost">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textColor">@color/kit_accent</item>
+    </style>
+    <style name="Widget.Kit.Card.Glass">
+        <item name="android:background">@drawable/kit_bg_glass_card</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Neu">
+        <item name="android:background">@drawable/kit_bg_neu_raised</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Neon">
+        <item name="android:background">@drawable/kit_bg_card_neon</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Gradient">
+        <item name="android:background">@drawable/kit_bg_card_gradient</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Metal">
+        <item name="android:background">@drawable/kit_bg_card_metal</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Carbon">
+        <item name="android:background">@drawable/kit_bg_card_carbon</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Inset">
+        <item name="android:background">@drawable/kit_bg_card_inset</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.Card.Holo">
+        <item name="android:background">@drawable/kit_bg_card_holo</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="Widget.Kit.EditText">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/kit_on_surface</item>
+        <item name="android:textColorHint">@color/kit_on_surface_dim</item>
+        <item name="android:textCursorDrawable">@null</item>
+    </style>
+    <style name="Widget.Kit.EditText.Glass">
+        <item name="android:background">@drawable/kit_bg_input_glass</item>
+    </style>
+    <style name="Widget.Kit.EditText.Neu">
+        <item name="android:background">@drawable/kit_bg_input_neu</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar">
+        <item name="android:minHeight">14dp</item>
+        <item name="android:maxHeight">14dp</item>
+        <item name="android:indeterminateOnly">false</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar.Glass">
+        <item name="android:progressDrawable">@drawable/kit_progress_glass</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar.Neon">
+        <item name="android:progressDrawable">@drawable/kit_progress_neon</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar.Success">
+        <item name="android:progressDrawable">@drawable/kit_progress_success</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar.Danger">
+        <item name="android:progressDrawable">@drawable/kit_progress_danger</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar.Sunset">
+        <item name="android:progressDrawable">@drawable/kit_progress_sunset</item>
+    </style>
+    <style name="Widget.Kit.ProgressBar.Neu">
+        <item name="android:progressDrawable">@drawable/kit_progress_neu</item>
+    </style>
+    <style name="Widget.Kit.SeekBar">
+        <item name="android:progressDrawable">@drawable/kit_progress_glass</item>
+        <item name="android:thumb">@drawable/kit_seek_thumb</item>
+        <item name="android:splitTrack">false</item>
+        <item name="android:minHeight">10dp</item>
+        <item name="android:maxHeight">10dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+    </style>
+    <style name="Widget.Kit.Switch">
+        <item name="android:track">@drawable/kit_switch_track</item>
+        <item name="android:thumb">@drawable/kit_switch_thumb</item>
+        <item name="android:showText">false</item>
+    </style>
+    <style name="Widget.Kit.CheckBox">
+        <item name="android:button">@drawable/kit_checkbox</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:textColor">@color/kit_on_surface</item>
+    </style>
+    <style name="Widget.Kit.RadioButton">
+        <item name="android:button">@drawable/kit_radio</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:textColor">@color/kit_on_surface</item>
+    </style>
+    <style name="Widget.Kit.Chip">
+        <item name="android:background">@drawable/kit_bg_chip_glass</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:textColor">@color/kit_on_surface</item>
+        <item name="android:textSize">@dimen/kit_text_sm</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Widget.Kit.ListRow">
+        <item name="android:background">@drawable/kit_bg_list_row_glass</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:minHeight">56dp</item>
+    </style>
+    <style name="Widget.Kit.Divider">
+        <item name="android:layout_height">2dp</item>
+        <item name="android:background">@drawable/kit_divider_gradient</item>
+    </style>
+    <style name="Widget.Kit.Badge">
+        <item name="android:background">@drawable/kit_badge_danger</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minWidth">20dp</item>
+        <item name="android:minHeight">20dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+    </style>
+    <style name="Widget.Kit.Pill.Success">
+        <item name="android:background">@drawable/kit_pill_success</item>
+        <item name="android:textColor">@color/kit_success</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Widget.Kit.Tooltip">
+        <item name="android:background">@drawable/kit_bg_tooltip</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+    <style name="Theme.Kit.Dialog" parent="android:Theme.DeviceDefault.Dialog.NoActionBar">
+        <item name="android:windowBackground">@drawable/kit_bg_glass_dialog</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowMinWidthMajor">85%</item>
+        <item name="android:windowMinWidthMinor">85%</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@style/Kit.Anim.Dialog</item>
+    </style>
+    <style name="Kit.Anim.Dialog">
+        <item name="android:windowEnterAnimation">@anim/kit_pop_in</item>
+        <item name="android:windowExitAnimation">@anim/kit_fade_out</item>
+    </style>
+</resources>

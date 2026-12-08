@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="kit_sp_1">4dp</dimen>
+    <dimen name="kit_sp_2">8dp</dimen>
+    <dimen name="kit_sp_3">12dp</dimen>
+    <dimen name="kit_sp_4">16dp</dimen>
+    <dimen name="kit_sp_5">24dp</dimen>
+    <dimen name="kit_sp_6">32dp</dimen>
+    <dimen name="kit_sp_7">48dp</dimen>
+    <dimen name="kit_radius_sm">8dp</dimen>
+    <dimen name="kit_radius_md">14dp</dimen>
+    <dimen name="kit_radius_lg">22dp</dimen>
+    <dimen name="kit_radius_xl">32dp</dimen>
+    <dimen name="kit_tap_min">48dp</dimen>
+    <dimen name="kit_elev_1">2dp</dimen>
+    <dimen name="kit_elev_2">4dp</dimen>
+    <dimen name="kit_elev_3">8dp</dimen>
+    <dimen name="kit_text_xs">11sp</dimen>
+    <dimen name="kit_text_sm">13sp</dimen>
+    <dimen name="kit_text_md">16sp</dimen>
+    <dimen name="kit_text_lg">20sp</dimen>
+    <dimen name="kit_text_xl">28sp</dimen>
+</resources>

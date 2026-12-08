@@ -1,0 +1,13 @@
+// Maven Central renvoie 429 dans ce sandbox. Ce build utilise PREFER_SETTINGS :
+// le miroir officiel Google doit donc etre declare DANS les depots de settings,
+// et en PREMIER (sinon Gradle interroge mavenCentral avant et echoue en 429).
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+gradle.settingsEvaluated { s ->
+    def put = { handler, name ->
+        def repo = handler.maven { url mirror; it.name = name }
+        handler.remove(repo)
+        handler.add(0, repo)
+    }
+    put(s.pluginManagement.repositories, 'googleMirrorPlugins')
+    put(s.dependencyResolutionManagement.repositories, 'googleMirrorDeps')
+}

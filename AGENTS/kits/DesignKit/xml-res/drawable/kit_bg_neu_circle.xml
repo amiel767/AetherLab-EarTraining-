@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="6dp" android:top="6dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/kit_shadow_dark"/>
+        </shape>
+    </item>
+    <item android:right="6dp" android:bottom="6dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/kit_shadow_light"/>
+        </shape>
+    </item>
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+        <shape android:shape="oval">
+            <gradient android:startColor="@color/kit_surface_hi" android:endColor="@color/kit_surface" android:angle="315"/>
+        </shape>
+    </item>
+</layer-list>

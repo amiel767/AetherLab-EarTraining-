@@ -1,0 +1,35 @@
+{
+  "session_start": [
+    {
+      "matcher": "*",
+      "hooks": [
+        {
+          "command": ".openhands/hooks/session_start.sh",
+          "timeout": 60
+        }
+      ]
+    }
+  ],
+  "user_prompt_submit": [
+    {
+      "matcher": "*",
+      "hooks": [
+        {
+          "command": ".openhands/hooks/skill_hint.sh",
+          "timeout": 15
+        }
+      ]
+    }
+  ],
+  "post_tool_use": [
+    {
+      "matcher": "*",
+      "hooks": [
+        {
+          "command": ".openhands/hooks/tool_ledger.sh",
+          "timeout": 5
+        }
+      ]
+    }
+  ]
+}

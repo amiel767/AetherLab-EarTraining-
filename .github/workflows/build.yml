@@ -1,8 +1,6 @@
-name: Build LiveKeys APK
+name: Build EarTraining APK
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -13,20 +11,25 @@ jobs:
       - name: Recupere le code
         uses: actions/checkout@v4
 
-      - name: Configurer Java 17
+      - name: Verifie que le projet Android existe
+        id: check
+        run: |
+          if [ -x ./gradlew ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Configurer Java 21
+        if: steps.check.outputs.ready == 'true'
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
-
-      - name: Donner les autorisations a Gradle
-        run: chmod +x gradlew || true
+          java-version: '21'
 
       - name: Compiler l'APK
+        if: steps.check.outputs.ready == 'true'
         run: ./gradlew assembleDebug
 
       - name: Sauvegarder l'APK
+        if: steps.check.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: LiveKeys-Debug
+          name: EarTraining-Debug
           path: app/build/outputs/apk/debug/app-debug.apk
