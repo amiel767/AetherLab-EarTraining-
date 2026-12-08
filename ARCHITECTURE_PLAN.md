@@ -469,3 +469,162 @@ Ces sujets n'ont pas encore fait l'objet d'une décision :
 ---
 
 **État du document :** vision produit consolidée à partir des échanges initiaux. Les éléments marqués comme envisagés ou restant à spécifier ne doivent pas être traités comme des décisions techniques déjà prises.
+
+
+## 21. Représentations musicales personnalisables
+
+L'utilisateur doit pouvoir choisir la représentation visuelle qui l'aide le mieux à comprendre, mémoriser et manipuler une notion musicale. La représentation ne doit pas être imposée par l'exercice.
+
+### Modes de représentation envisagés
+
+- **Cercle de notes :** représentation circulaire des 12 notes chromatiques, avec visualisation des intervalles, degrés, relations et déplacements.
+- **Keyboard :** clavier de piano interactif pour visualiser les notes, intervalles, accords, renversements et voicings.
+- **Noms de notes :** notation textuelle (Do, Ré, Mi… ou C, D, E…), avec choix de nomenclature.
+- **Notation musicale :** portée et symboles conventionnels, lorsque cela sert l'objectif.
+- **Vue degrés / fonctions :** chiffres romains, degrés, fonctions et relations tonales.
+- **Vue intervalles :** distances et relations entre notes, avec une présentation visuelle adaptée à l'exercice.
+
+### Comportement UX
+
+- Sélecteur de présentation accessible depuis les exercices et les préférences.
+- Possibilité de changer de représentation sans perdre l'exercice en cours.
+- Préférence mémorisée par utilisateur, avec possibilité de revenir à la représentation recommandée.
+- L'exercice doit conserver une source musicale et une réponse attendue identiques, quelle que soit la présentation.
+- Certaines évaluations pourront volontairement masquer les aides visuelles ou imposer une représentation neutre afin de vérifier la reconnaissance auditive réelle.
+- Ne pas afficher automatiquement les notes ou la structure si l'objectif est précisément de les reconnaître à l'oreille.
+
+Le cercle de notes doit être conçu comme un outil musical fonctionnel, pas comme une décoration : il doit pouvoir montrer les relations chromatiques et tonales, les intervalles, les degrés et les déplacements. Il faudra décider précisément des modes d'affichage et éviter de mélanger plusieurs systèmes de notation sans explication.
+
+## 22. Analytics — progression quotidienne, hebdomadaire et mensuelle
+
+Ajouter un espace de visualisation de la progression qui permette de comprendre l'évolution dans le temps, et pas seulement d'afficher un score global.
+
+### Périodes
+
+- Vue quotidienne : séances, temps d'entraînement, exercices réalisés, précision et compétences travaillées.
+- Vue hebdomadaire : régularité, volume, évolution des résultats et compétences consolidées ou à revoir.
+- Vue mensuelle : tendances, rétention, progression par domaine et comparaison avec les périodes précédentes.
+- Historique étendu : évolution à long terme et consultation des anciennes évaluations.
+- Possibilité future de choisir une période personnalisée.
+
+### Indicateurs envisagés
+
+- Temps réellement consacré à l'entraînement.
+- Nombre et type d'exercices terminés.
+- Précision et temps de réponse, par compétence.
+- Évolution de la stabilité de reconnaissance.
+- Résultats des évaluations et examens.
+- Rétention après réactivation espacée.
+- Compétences consolidées, fragiles ou en progression.
+- Régularité des séances.
+
+### Visualisations
+
+- Graphiques de tendance par jour, semaine et mois.
+- Calendrier d'activité ou heatmap.
+- Comparaison entre domaines (intervalles, accords, degrés, rythme, etc.).
+- Historique des évaluations.
+- Vue synthétique des progrès et des priorités pédagogiques.
+
+### Règles de conception des métriques
+
+- Distinguer clairement activité, performance immédiate, maîtrise et rétention.
+- Ne pas présenter le temps passé ou le nombre de réponses comme une preuve de progrès auditif.
+- Afficher les tailles d'échantillon et signaler les données insuffisantes.
+- Comparer des évaluations comparables, sans prétendre qu'un exercice plus facile représente une amélioration.
+- Expliquer pourquoi une compétence est considérée comme consolidée ou fragile.
+- Relier les graphiques aux recommandations du moteur adaptatif : chaque donnée importante doit pouvoir aider l'utilisateur à décider quoi pratiquer ensuite.
+
+## 23. Instrument Engine — identité sonore et bibliothèque d'instruments
+
+L'application doit intégrer une bibliothèque d'instruments dédiée à ses expériences audio. Les instruments ne sont pas de simples habillages : ils rendent les exercices plus agréables, plus musicaux et permettent de vérifier le transfert auditif entre timbres.
+
+### Familles et instruments envisagés
+
+- **Piano :** plusieurs caractères et registres, pour les références tonales, les notes, les intervalles, les accords et les progressions.
+- **Electric Piano (EP) :** plusieurs couleurs d'EP/Rhodes et textures adaptées aux exercices harmoniques.
+- **Pads :** particulièrement importants pour les drones, avec des sons doux, stables, enveloppants et agréables à maintenir dans la durée.
+- **Guitares :** timbres adaptés aux notes, intervalles, accords et contextes musicaux.
+- **Saxophone :** timbre mélodique expressif pour les exercices de reconnaissance et de transfert.
+- **Autres familles possibles :** orgue, basse, cordes, cuivres, synthétiseurs et percussions selon les besoins pédagogiques et les packs disponibles.
+
+### Drones en Pads
+
+Les drones doivent pouvoir utiliser des pads musicaux plutôt qu'une simple sinusoïde ou un son de référence austère.
+
+Prévoir :
+- Pads continus et sans clic de boucle perceptible.
+- Attaque et relâchement progressifs.
+- Plusieurs textures et densités harmoniques.
+- Réglage de volume et de registre.
+- Possibilité de drone simple, basse + pad ou plusieurs notes.
+- Contrôle de la fondamentale et de la tonalité.
+- Transitions propres lors des changements de notes.
+- Niveau sonore stable et confortable sur de longues sessions.
+
+La texture doit rester suffisamment stable pour ne pas masquer les notes ou les tensions que l'exercice demande d'entendre. Un drone riche ne doit pas rendre la réponse ambiguë.
+
+### Usage pédagogique des instruments
+
+- L'instrument peut être sélectionné dans les exercices libres et le Playground.
+- Le moteur peut choisir automatiquement un timbre adapté à l'objectif pédagogique.
+- Les exercices de transfert doivent faire varier les timbres pour éviter l'apprentissage d'un son unique.
+- Les évaluations doivent pouvoir utiliser des timbres inconnus ou moins familiers, de façon contrôlée.
+- Le timbre ne doit pas introduire d'indice involontaire qui révèle la réponse.
+- La bibliothèque doit permettre de distinguer le choix esthétique de l'utilisateur et les exigences de calibration des évaluations.
+
+## 24. Réutilisation et évolution du dépôt Sample-Pack
+
+Un dépôt de packs audio existe déjà séparément : **[amiel767/Sample-Pack](https://github.com/amiel767/Sample-Pack)**. Il ne s'agit pas du dépôt EarTraining et il ne faut pas le confondre avec celui-ci.
+
+L'inspection du README et du manifest de ce dépôt montre qu'il contient actuellement 34 packs, annoncés pour un total de 636 MB :
+
+| Famille | Nombre de packs |
+|---|---:|
+| Piano | 8 |
+| Electric piano | 10 |
+| Pad | 8 |
+| Sax | 4 |
+| Drumstation | 2 |
+| Brass | 1 |
+| Strings | 1 |
+| **Total** | **34** |
+
+Le dépôt comprend un `manifest.json` qui décrit les packs avec notamment leur identifiant, nom, famille instrumentale, taille, empreinte SHA-256 et URL de téléchargement. Le README décrit un flux de téléchargement depuis les Releases, avec vérification SHA-256 avant installation et évitement du téléchargement des packs déjà présents.
+
+### Orientation pour EarTraining
+
+- Considérer Sample-Pack comme une bibliothèque source existante à évaluer et à réutiliser lorsque les formats, licences et besoins audio sont compatibles.
+- Ne pas supposer que les packs sont immédiatement intégrables dans EarTraining : le dépôt les décrit actuellement comme des assets pour SoundStage Mixer. Il faudra vérifier le format binaire, le moteur de lecture, les métadonnées, les performances et les conditions de redistribution.
+- Prévoir ultérieurement des packs supplémentaires spécifiquement utiles à EarTraining, notamment des pads de drones, des pianos, guitares, EP, saxophones et autres timbres pertinents.
+- Garder les packs et leurs téléchargements séparés de l'APK lorsque cela est techniquement et économiquement pertinent.
+- Étudier un catalogue de packs avec taille, famille, aperçu audio, statut installé/téléchargeable et gestion de l'espace.
+- Prévoir téléchargement à la demande, vérification d'intégrité, reprise en cas d'interruption et absence de doublons.
+- Concevoir une stratégie de packs de base suffisamment légère pour permettre une première utilisation rapide, puis proposer des extensions.
+- Ne pas télécharger toute la bibliothèque automatiquement : le poids actuel annoncé (636 MB) rend nécessaire une gestion explicite du stockage et du réseau.
+
+La compatibilité technique et la stratégie de livraison des packs seront décidées pendant la conception de l'Audio Engine. Aucune modification du dépôt Sample-Pack n'est incluse dans cette mise à jour du plan.
+
+## 25. Mise à jour du périmètre UX et des critères de réussite
+
+Les trois expériences visuelles représentatives initialement retenues restent prioritaires :
+1. Home & Learning Journey.
+2. Training Experience.
+3. Drone Studio.
+
+Elles doivent désormais intégrer ou anticiper :
+- le choix de représentation musicale (cercle, clavier, noms, notation et vues de degrés) ;
+- les graphiques de progression et l'accès aux périodes quotidienne, hebdomadaire et mensuelle ;
+- le choix de timbre lorsque pertinent ;
+- les pads de drones et les contrôles d'écoute ;
+- l'état des packs audio installés et disponibles, sans transformer les exercices en gestionnaire de fichiers.
+
+Le design system doit définir des composants cohérents pour les cercles de notes, claviers, visualisations de progression, sélecteurs de timbre, contrôles de drone, lecteurs d'aperçu et états de téléchargement.
+
+Les critères de réussite incluent désormais :
+- l'utilisateur peut choisir une représentation adaptée sans altérer la validité de l'exercice ;
+- les évaluations savent masquer les aides visuelles lorsqu'elles fausseraient la mesure ;
+- les graphiques distinguent pratique, performance et maîtrise durable ;
+- les instruments rendent l'écoute plus engageante sans compromettre la précision pédagogique ;
+- les drones en pads restent agréables, stables et suffisamment transparents pour l'entraînement ;
+- les packs sont gérés de façon efficace, vérifiable et respectueuse du stockage.
