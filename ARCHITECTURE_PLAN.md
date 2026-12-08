@@ -628,3 +628,85 @@ Les critères de réussite incluent désormais :
 - les instruments rendent l'écoute plus engageante sans compromettre la précision pédagogique ;
 - les drones en pads restent agréables, stables et suffisamment transparents pour l'entraînement ;
 - les packs sont gérés de façon efficace, vérifiable et respectueuse du stockage.
+
+## 26. Mascottes et coachs — personnages récurrents et expressivité
+
+EarTraining intégrera **trois personnages récurrents** qui incarnent les coachs de l'expérience. Ils ne sont pas de simples illustrations décoratives : ils accompagnent les apprentissages, réagissent aux actions de l'utilisateur et donnent une identité reconnaissable à l'application.
+
+### Direction artistique
+
+- La référence graphique demandée est **le style de dessin des personnages de Duolingo**, avec une proximité visuelle assumée : personnages illustrés en 2D, formes lisibles et mémorables, silhouettes immédiatement reconnaissables, expressions faciales très expressives et langage corporel exagéré mais clair.
+- Il faut viser cette famille esthétique plutôt qu'un rendu 3D réaliste, des mascottes génériques ou un style d'illustration académique.
+- Les personnages, leurs silhouettes, leurs vêtements, leurs détails, leurs couleurs et leur univers doivent toutefois être originaux et propres à EarTraining : ne pas reproduire Duo, les personnages existants de Duolingo, leurs noms, leurs éléments distinctifs ni leur identité de marque.
+- Chaque personnage doit rester identifiable en petit format, dans les bulles de dialogue, les écrans d'exercice, les notifications et les animations.
+- Définir une feuille de modèle cohérente par personnage : vues et proportions, palette, expressions, poses, gestes, animations et règles de mise en scène.
+
+### Les trois personnages
+
+1. **Le musicien — coach de pratique**
+   - Personnage humain masculin.
+   - Accompagne les activités concrètes : reproduction, intervalles, accords, clavier, guitare, accompagnement, improvisation et application musicale.
+   - Attitude de musicien curieux et passionné ; peut montrer, mimer ou suggérer un geste musical.
+
+2. **L'exploratrice — coach de compréhension**
+   - Personnage humain féminin.
+   - Guide les découvertes et les explications : degrés, fonctions harmoniques, progressions, tensions, résolutions, analyse et évaluations.
+   - Attitude vive, observatrice et méthodique ; aide à formuler ce qui vient d'être entendu sans transformer chaque exercice en cours théorique.
+
+3. **L'esprit musical — coach de perception et mascotte centrale**
+   - Créature originale située entre un petit animal et un esprit sonore.
+   - Incarne l'écoute, la perception, les sensations et la curiosité musicale.
+   - Peut flotter, rebondir et réagir visuellement aux sons ; ses changements d'expression et de posture peuvent évoquer la tension, la détente, la surprise, l'attirance ou la résolution.
+   - Constitue la mascotte centrale et le symbole sensoriel d'EarTraining.
+
+### Affectation contextuelle
+
+Les coachs se relaient selon la nature de l'exercice, sans être enfermés dans une affectation rigide. Un même parcours peut faire intervenir plusieurs personnages lorsque cela sert la pédagogie. Exemples d'affectation par défaut :
+
+- Notes, intervalles et perception : esprit musical.
+- Reconnaissance et pratique des accords : musicien.
+- Degrés, fonctions et compréhension harmonique : exploratrice.
+- Drone Studio et exploration des couleurs : esprit musical.
+- Accompagnement et application : musicien.
+- Examens, défis et interprétation des résultats : exploratrice.
+- Pocket Mode : esprit musical, avec interventions compatibles avec une expérience audio-first.
+- Missions, progression et récompenses : les trois personnages peuvent intervenir en alternance.
+
+La sélection doit rester contextuelle et cohérente avec l'objectif pédagogique, le ton de l'activité et le moment du parcours. Éviter les apparitions arbitraires ou répétitives.
+
+### Expression, mouvement et communication
+
+Les personnages sont **muets : aucune phrase parlée ni voix dialoguée**. Leur communication combine trois canaux :
+
+- **Expressions et langage corporel :** joie, surprise, doute, concentration, réflexion, frustration légère, encouragement, fierté, curiosité, etc.
+- **Vocalisations non verbales :** petits rires, soupirs, sons de surprise, fredonnements, réactions et encouragements sonores. Ces sons ne doivent pas devenir des dialogues parlés.
+- **Textes et bulles :** tous les messages compréhensibles, conseils, explications, réactions et petites plaisanteries sont affichés à l'écran sous forme de texte. Les bulles doivent rester courtes, lisibles et utiles.
+
+Prévoir notamment :
+- Des chorégraphies et petites séquences animées récurrentes, avec un caractère propre à chaque personnage.
+- Des animations de célébration, de découverte, d'encouragement, d'hésitation, d'erreur et de réussite.
+- Des réactions synchronisées avec les événements réels de l'exercice : réponse correcte ou incorrecte, série de réussites, découverte d'une notion, progression, fin de mission ou résultat d'évaluation.
+- Des animations d'attente et de transition discrètes, sans détourner l'attention de l'écoute.
+- Des vocalisations désactivables et des animations suffisamment légères pour ne pas ralentir l'application ni perturber les exercices audio-first.
+
+### Règles UX et pédagogiques
+
+- Les personnages accompagnent l'apprentissage mais ne donnent pas involontairement la réponse avant que l'utilisateur ait écouté.
+- Pendant une évaluation, leurs expressions, gestes et textes ne doivent pas révéler la réponse ni fournir d'indice non prévu par le protocole.
+- Dans Pocket Mode, ne pas dépendre de la lecture d'une bulle ou de l'observation d'une animation pour poursuivre l'activité.
+- Les messages doivent être contextualisés, concis et cohérents avec la personnalité de chaque coach ; éviter les encouragements génériques répétés.
+- Les animations et chorégraphies sont des éléments de personnalité et de récompense, pas une interruption systématique de chaque exercice.
+- Prévoir des préférences permettant de réduire ou désactiver les animations et les vocalisations.
+
+### Livrables de conception à prévoir
+
+- Fiches de personnalité et rôle pédagogique des trois coachs.
+- Concepts visuels originaux et feuilles de modèle cohérentes.
+- Bibliothèque d'expressions, poses, gestes et chorégraphies.
+- Inventaire des états et événements de l'application auxquels chaque personnage peut réagir.
+- Bibliothèque de vocalisations non verbales et textes contextuels.
+- Règles d'apparition, de rotation et de fréquence pour préserver la concentration.
+- Spécifications d'intégration et de performance pour Android.
+
+Les mascottes deviennent un élément transversal du système UX et du langage visuel d'EarTraining. Elles doivent renforcer l'attachement à l'application et rendre l'apprentissage vivant, sans infantiliser le contenu musical ni compromettre la qualité de l'entraînement auditif.
+
