@@ -1,0 +1,471 @@
+# EARTRAINING — Architecture Plan
+>
+> Document de cadrage produit, pédagogique, fonctionnel et UX.
+> Statut : vision initiale consolidée — décembre 2026.
+> Dépôt : `amiel767/AetherLab-EarTraining-`
+>
+> Ce document rassemble les décisions et idées explicitement évoquées dans les premières discussions. Il sert de référence de conception ; ce n'est pas encore une spécification technique exhaustive ni une validation scientifique des méthodes.
+
+## 1. Vision du produit
+
+Créer une application complète et polyvalente d'entraînement auditif musical qui développe la perception, la compréhension, l'anticipation et l'intégration instinctive des éléments du langage musical.
+
+L'objectif n'est pas de produire une application de quiz supplémentaire. L'application doit aider l'utilisateur à reconnaître, ressentir, mémoriser et réutiliser les couleurs musicales dans des situations variées, jusqu'à ce que certaines reconnaissances deviennent rapides et naturelles.
+
+**Promesse centrale :** apprendre à entendre et comprendre la musique en jouant, plutôt que subir une succession d'exercices scolaires.
+
+Le produit s'inspire de la capacité de Duolingo à rendre l'apprentissage accessible, régulier et ludique, mais vise une profondeur musicale, pédagogique et évaluative nettement supérieure.
+
+### Principes directeurs
+
+1. **Feel before naming** — ressentir et discriminer avant d'exiger le vocabulaire théorique.
+2. **Play to learn** — apprendre par des expériences interactives et ludiques.
+3. **Learn anywhere** — entraînement possible à la maison, en déplacement et sans regarder l'écran.
+4. **Understand progressively** — introduire les explications, les noms et la théorie au moment utile.
+5. **Autonomous, not restrictive** — le moteur recommande et organise les séances, mais l'utilisateur conserve un espace d'exploration libre.
+6. **Transfer over memorization** — vérifier que la compétence fonctionne avec de nouveaux sons, tonalités, registres, timbres et contextes musicaux.
+7. **Audio quality is foundational** — la qualité, la cohérence et la fiabilité des stimuli audio sont aussi importantes que l'interface.
+
+## 2. Public, plateforme et philosophie retenus
+
+Orientations retenues à partir des recommandations proposées et acceptées :
+
+- **Public :** tous les niveaux, du débutant au musicien avancé. La progression doit s'adapter au niveau réel, sans infantiliser les utilisateurs expérimentés.
+- **Plateforme prioritaire :** Android natif.
+- **Philosophie :** apprentissage hybride. Le moteur pilote les parcours et les révisions, mais l'utilisateur peut choisir des activités, explorer et pratiquer librement.
+- **Positionnement UX :** jeu musical premium, accueillant et expressif, pas une application scolaire austère ni un jeu enfantin superficiel.
+
+Ces orientations sont des décisions de cadrage. Le choix définitif des technologies audio, des bibliothèques et de l'architecture logicielle reste à spécifier.
+
+## 3. Compétences musicales à entraîner
+
+L'application doit couvrir progressivement six grands domaines complémentaires.
+
+### 3.1 Pitch & Intervals
+
+- Perception des hauteurs et des notes.
+- Intervalles mélodiques ascendants et descendants.
+- Intervalles harmoniques simultanés.
+- Comparaison et discrimination d'intervalles proches.
+- Mémoire de référence et reconnaissance avec ou sans note d'ancrage.
+- Reproduction vocale ou instrumentale lorsque le matériel le permet.
+
+### 3.2 Chord Intelligence
+
+- Triades majeures, mineures, diminuées et augmentées.
+- Renversements et différentes dispositions.
+- Accords de septième.
+- Extensions, tensions et altérations.
+- Voicings et couleurs harmoniques.
+- Reconnaissance sans indication préalable de la fondamentale.
+- Comparaison de couleurs proches, notamment maj7 et dominante 7, ou m7 et autres qualités voisines.
+- Reconnaissance d'accords isolés puis dans un contexte musical.
+
+### 3.3 Tonal & Harmonic Intelligence
+
+- Tonalités et centres tonals.
+- Degrés et fonctions harmoniques.
+- Stabilité, tension, attraction et résolution.
+- Cadences et progressions.
+- Emprunts modaux et modulation.
+- Reconnaissance de mouvements harmoniques et anticipation de résolutions.
+
+### 3.4 Rhythm Intelligence
+
+- Pulsation et subdivisions.
+- Motifs rythmiques et dictées.
+- Mesures et signatures rythmiques.
+- Polyrythmie.
+- Reconnaissance et reproduction de motifs.
+
+### 3.5 Musical Context
+
+- Reconnaissance dans des contextes instrumentaux variés : piano, guitare, basse, orgue, synthétiseur et autres timbres.
+- Écoute d'éléments isolés, puis intégrés à un mix ou à une progression.
+- Contextes stylistiques progressifs : gospel, jazz, blues, classique et autres univers musicaux.
+- Vérification qu'une compétence ne dépend pas d'un seul son synthétique ou d'un seul arrangement.
+
+### 3.6 Musical Application
+
+- Accompagnement et compréhension de fonctions.
+- Anticipation de changements d'accords.
+- Reconnaissance de mouvements de basse et de progressions.
+- Reproduction de motifs.
+- Improvisation guidée et application dans des situations musicales.
+
+## 4. Philosophie pédagogique : Feel → Discover → Master
+
+Une notion ne doit pas être enseignée uniquement par une définition suivie d'un questionnaire. Le parcours pédagogique de référence comporte plusieurs étapes.
+
+1. **FEEL — ressentir :** écouter sans forcément afficher le nom, la notation ou les touches. Explorer les sensations et les contrastes.
+2. **DISCOVER — découvrir :** révéler progressivement la structure musicale, les notes, les intervalles, la fonction et le vocabulaire.
+3. **RECOGNIZE — reconnaître :** identifier sans indice, avec des variations de tonalité, de registre, de disposition et de timbre.
+4. **APPLY — appliquer :** retrouver la notion dans une progression, une phrase ou un contexte musical plus réaliste.
+5. **REMEMBER — mémoriser :** réévaluer après un délai et dans un contexte différent.
+
+### Sensations et vocabulaire
+
+Les qualificatifs comme « warm », « dreamy », « tense », « unstable » ou « bright » peuvent servir de portes d'entrée intuitives. Ils ne doivent pas être présentés comme des propriétés universelles et fixes d'un accord : les associations perceptives sont en partie subjectives et dépendent du contexte, du voicing, du registre, du timbre et de l'auditeur.
+
+L'application doit ensuite relier les impressions personnelles à des caractéristiques musicales analysables : intervalles constitutifs, tensions, fonctions, résolutions et contexte tonal.
+
+## 5. Évaluations et examens — différenciateur majeur
+
+L'évaluation doit mesurer davantage que la capacité à choisir une bonne réponse dans un quiz.
+
+### Types d'évaluation
+
+| Type | Compétence observée |
+|---|---|
+| Recognition | Identifier ce qui est entendu |
+| Discrimination | Distinguer deux éléments proches |
+| Recall | Retrouver sans indice ni choix guidé |
+| Prediction | Anticiper un mouvement ou une résolution |
+| Application | Réutiliser la compétence dans un contexte musical |
+
+### Dimensions mesurées
+
+- Exactitude.
+- Temps de réponse.
+- Stabilité de la reconnaissance.
+- Hésitations et confusions récurrentes.
+- Dépendance aux indices visuels ou théoriques.
+- Rétention après plusieurs jours.
+- Transfert vers de nouvelles tonalités, dispositions, octaves, timbres et contextes.
+
+### Exemple de diagnostic
+
+Un utilisateur peut reconnaître un accord maj7 :
+- immédiatement ;
+- après plusieurs secondes ;
+- seulement lorsqu'une liste de réponses est affichée ;
+- dans un son isolé mais pas dans une progression ;
+- au piano mais pas avec un autre timbre.
+
+Ces performances ne doivent pas être considérées comme équivalentes. Le système doit distinguer reconnaissance assistée, reconnaissance autonome, rapidité, stabilité et transfert.
+
+### Examens
+
+- Tests diagnostiques de départ.
+- Contrôles courts après des séquences d'apprentissage.
+- Défis de fin de région ou de compétence (« boss challenges »).
+- Évaluations périodiques de rétention.
+- Examens de transfert avec stimuli jamais utilisés pendant l'entraînement.
+- Historique des résultats et évolution du profil auditif.
+
+Les examens doivent être exigeants mais lisibles, avec des consignes claires, une difficulté calibrée et des retours explicatifs utiles. Le score ne doit jamais être le seul résultat.
+
+## 6. Ear Profile — cartographie évolutive des capacités
+
+Chaque utilisateur possède un profil auditif qui représente ses compétences et leurs évolutions.
+
+Indicateurs envisagés :
+- Précision.
+- Temps de réponse.
+- Stabilité.
+- Confusions fréquentes.
+- Rétention à court et long terme.
+- Capacité à reconnaître dans des contextes variés.
+- Compétences consolidées, en cours ou fragiles.
+
+Le profil doit permettre de comprendre pourquoi le moteur recommande un exercice. Il doit rester lisible et éviter les tableaux de statistiques décoratifs sans conséquence pédagogique.
+
+## 7. Adaptive Learning Engine — apprentissage autonome
+
+Le moteur organise les séances et adapte les exercices en fonction des résultats réels.
+
+### Boucle pédagogique
+
+1. Diagnostic des compétences.
+2. Introduction ciblée d'une notion.
+3. Discrimination entre notions proches.
+4. Rappel actif sans indices.
+5. Réactivation espacée.
+6. Validation indépendante dans des situations inédites.
+
+### Adaptation
+
+Exemple : si l'utilisateur confond souvent m7 et dominante 7, le moteur doit :
+- détecter la confusion à partir de plusieurs réponses et contextes ;
+- isoler les caractéristiques auditives pertinentes ;
+- proposer des comparaisons ciblées ;
+- utiliser si utile un drone ou une référence tonale ;
+- faire varier les tonalités, registres, voicings et timbres ;
+- réintroduire les accords dans des progressions ;
+- tester à nouveau après un délai.
+
+Le moteur doit également savoir réduire la fréquence des notions maîtrisées pour laisser de la place aux compétences fragiles et aux nouvelles découvertes.
+
+La répétition espacée, la difficulté adaptative et les seuils de maîtrise devront être définis et validés par des essais. Ne pas prétendre mesurer directement une « intuition » sans indicateurs opérationnels.
+
+## 8. Drone Studio — espace central de pratique immersive
+
+Les drones sont une fonctionnalité centrale, pas un simple outil secondaire.
+
+Un drone maintient une référence tonale pendant que l'utilisateur explore des notes, intervalles, accords et degrés. Il permet de travailler les relations harmoniques dans la durée, plutôt que d'écouter uniquement des sons isolés.
+
+### Fonctions envisagées
+
+- Drone de fondamentale.
+- Drone de tonique et de dominante.
+- Basses continues.
+- Notes de référence.
+- Combinaisons de deux notes.
+- Drones polyphoniques.
+- Choix de tonalité.
+- Choix de registre.
+- Réglage d'intensité et de texture sonore.
+- Transposition instantanée.
+- Transitions audio propres et continues.
+
+### Expérience guidée : ressentir les degrés
+
+Exemple : maintenir Do comme référence et faire entendre successivement Ré, Mi, Fa, Sol et Si.
+
+L'utilisateur explore les sensations de chaque degré : stabilité, tension, attraction et envie de résolution. Dans un second temps, l'application révèle les noms et les fonctions (II, III, IV, V, VII).
+
+Le but est d'associer une expérience auditive à une compréhension musicale, pas de remplacer la théorie par des étiquettes émotionnelles.
+
+## 9. Pocket Mode — entraînement audio en mobilité
+
+Le Pocket Mode doit être une expérience autonome, conçue pour marcher ou se déplacer avec des écouteurs, sans devoir consulter l'écran.
+
+### Exercices adaptés
+
+- Reconnaître une direction mélodique.
+- Identifier une couleur d'accord.
+- Comparer deux intervalles.
+- Reconnaître une fonction harmonique.
+- Anticiper la résolution d'une progression.
+- Chanter une note ou une mélodie.
+- Reproduire mentalement un motif.
+
+### Exigences UX
+
+- Consignes vocales courtes et claires.
+- Réponses audio lorsque possible.
+- Réponses simples par boutons physiques uniquement si le casque et le système les prennent réellement en charge.
+- Sessions courtes et adaptées au contexte.
+- Reprise automatique de la séance.
+- Pause et arrêt immédiats.
+- Aucun besoin de regarder l'écran pendant les exercices essentiels.
+- Mode entièrement audio lorsqu'il est utilisé en déplacement.
+- Aucun exercice nécessitant une attention visuelle ou une interaction complexe pendant la marche.
+
+La reconnaissance vocale et les commandes de casque sont des possibilités à étudier, pas des capacités garanties sur tous les appareils. Le comportement doit être testé sur Android et avec différents casques.
+
+## 10. Gamification — une expérience de jeu musical
+
+S'inspirer de Duolingo pour la régularité, la lisibilité et le plaisir de progresser, tout en évitant une gamification superficielle.
+
+### Musical Journey — carte de progression
+
+Régions envisagées :
+- Sound Explorer — notes, hauteurs et premières sensations.
+- Interval World — relations et distances entre les notes.
+- Chord Galaxy — triades, couleurs et extensions.
+- Harmonic Universe — fonctions, degrés et progressions.
+
+Chaque région contient des missions, expériences auditives, défis et examens de validation. Les déblocages doivent suivre une progression pédagogique cohérente.
+
+### Mécaniques de jeu envisagées
+
+| Mécanique | Rôle |
+|---|---|
+| XP | Récompenser la pratique utile |
+| Streak | Encourager la régularité sans culpabiliser |
+| Hearts | Introduire une contrainte légère, sans punition excessive |
+| Boss challenges | Vérifier une compétence complète |
+| Daily quests | Entretenir les acquis |
+| Unlockables | Débloquer de nouvelles expériences |
+| Personal records | Comparer les performances dans le temps |
+
+Règle essentielle : les XP ne doivent pas devenir l'objectif principal. Il ne doit pas être possible de progresser artificiellement en répétant uniquement des exercices faciles. Les récompenses doivent valoriser la maîtrise, la rétention et le transfert.
+
+La gamification doit encourager, pas manipuler ni punir l'utilisateur pour une interruption.
+
+## 11. Confusion Laboratory — entraînement ciblé des confusions
+
+Un espace dédié aux difficultés personnelles.
+
+Exemples :
+- maj7 contre dominante 7 ;
+- m7 contre d'autres qualités proches ;
+- intervalles proches ;
+- degrés voisins ou fonctions confondues ;
+- reconnaissance d'un accord isolé contre reconnaissance dans une progression.
+
+Le laboratoire propose des paires contrastées, des séquences graduelles, des drones ou références tonales lorsque pertinents, puis des tests sans indice. Il doit expliquer ce qui distingue les éléments plutôt que seulement annoncer une mauvaise réponse.
+
+## 12. Musical Playground — exploration libre
+
+Un espace sans pression, sans score et sans parcours obligatoire.
+
+Fonctions envisagées :
+- Construire des progressions.
+- Superposer un drone et des accords.
+- Explorer les degrés d'une tonalité.
+- Comparer des voicings.
+- Jouer avec les tensions et les résolutions.
+- Changer les instruments.
+- Chanter ou jouer une note pour la retrouver.
+
+Deux expériences complémentaires structurent le produit :
+
+- **Training World :** le système guide, entraîne et évalue.
+- **Musical Playground :** l'utilisateur expérimente librement.
+
+## 13. Architecture UX — espaces principaux
+
+Navigation principale proposée :
+
+1. **Home** — diagnostic rapide, séance recommandée, objectifs et progression.
+2. **Training** — parcours, exercices, entraînements libres et séances adaptatives.
+3. **Assessments** — examens, validations, diagnostics et résultats.
+4. **Library** — connaissances, couleurs, exemples audio et références.
+5. **Profile** — Ear Profile, historique, objectifs et paramètres.
+
+Espaces fonctionnels complémentaires :
+- Drone Studio.
+- Pocket Mode.
+- Musical Playground.
+- Confusion Laboratory.
+
+Ces espaces peuvent être accessibles depuis la navigation, les parcours ou les recommandations du moteur. L'architecture de navigation finale reste à tester.
+
+### Direction UX
+
+- Interface premium, expressive et musicale.
+- Progression ludique inspirée de Duolingo, mais moins enfantine et plus profonde.
+- Animations audio vivantes et utiles.
+- Interactions tactiles soignées.
+- Visualisations qui aident à comprendre sans dévoiler systématiquement les réponses.
+- Cohérence visuelle entre Training, Drone Studio, Pocket Mode, Playground et Assessments.
+- Priorité à la clarté, à la concentration auditive et à la rapidité d'accès à l'exercice.
+- Éviter une interface faite de cartes décoratives, statistiques omniprésentes et boutons génériques « Start Training ».
+- Ne pas transformer chaque expérience en questionnaire à choix multiples.
+
+## 14. Fonctionnalités transversales et exigences d'usage
+
+| Fonction | Attente |
+|---|---|
+| Offline Mode | Exercices et séances téléchargés utilisables sans connexion |
+| Audio First | Activités essentielles utilisables sans regarder l'écran |
+| Adaptive Difficulty | Difficulté adaptée aux performances |
+| Smart Review | Réactivation automatique des compétences fragiles |
+| Audio Replay | Réécoute, ralentissement et comparaison |
+| Session Resume | Reprendre une séance là où elle s'est arrêtée |
+| Accessibility | Réglages de volume, tempo, registre et interactions |
+| Audio Calibration | Vérification des niveaux et de la latence audio |
+
+La prise en charge hors ligne doit être conçue explicitement : contenu audio téléchargeable, données locales, synchronisation ultérieure si un compte ou un service distant est retenu. La stratégie de compte et de synchronisation reste à décider.
+
+## 15. Audio Engine — socle technique à concevoir
+
+La qualité audio est une exigence produit majeure.
+
+Le moteur devra prendre en charge :
+- Génération fiable des notes, intervalles et accords.
+- Drones stables et continus.
+- Changements de tonalité et de registre sans coupures audibles.
+- Transpositions.
+- Contrôle de tempo et ralentissement.
+- Variations de voicings et d'inversions.
+- Plusieurs timbres et familles instrumentales.
+- Lecture de progressions et de séquences.
+- Variations contrôlées pour éviter la mémorisation d'un seul fichier audio.
+- Stimuli et réponses vérifiables.
+- Gestion de la latence et des interruptions audio Android.
+
+Les exercices devront être générés à partir de règles musicales contrôlées, avec une réponse attendue vérifiable et des variations reproductibles. Éviter les fichiers audio aléatoires et les ambiguïtés de correction.
+
+La stratégie de synthèse, les banques d'échantillons, les formats audio, les licences et l'éventuel traitement du microphone restent à étudier.
+
+## 16. Premier noyau produit — périmètre initial recommandé
+
+Ne pas développer tous les domaines en même temps. Construire un premier noyau pédagogique et technique solide :
+
+1. Intervalles et perception des hauteurs.
+2. Drones et exploration tonale.
+3. Triades et accords de septième.
+4. Degrés et fonctions harmoniques.
+5. Missions, parcours et progression ludique.
+6. Examens et Ear Profile.
+7. Pocket Mode.
+
+Extensions ultérieures :
+- Dictées musicales.
+- Rythme et polyrythmie.
+- Reconnaissance de timbres.
+- Progressions complexes.
+- Application musicale et improvisation.
+- Bibliothèque stylistique plus large.
+
+Le premier noyau doit déjà démontrer la boucle complète : ressentir, découvrir, reconnaître, appliquer, mémoriser et valider.
+
+## 17. Plan de conception et de réalisation
+
+Ordre de travail recommandé :
+
+| Phase | Livrable |
+|---|---|
+| 01 | Architecture pédagogique et critères de maîtrise |
+| 02 | Modèle d'évaluation, examens et diagnostic |
+| 03 | Moteur adaptatif et stratégie de mémorisation |
+| 04 | Architecture UX et parcours utilisateur |
+| 05 | Direction artistique et Design System |
+| 06 | Écrans, états et interactions |
+| 07 | Architecture audio et génération des exercices |
+| 08 | Prototype, tests utilisateurs et validation pédagogique |
+
+Trois expériences visuelles représentatives doivent être conçues avant de généraliser le Design System :
+
+1. **Home & Learning Journey** — expérience quotidienne et progression.
+2. **Training Experience** — cœur du jeu et des exercices.
+3. **Drone Studio** — expérience musicale immersive.
+
+Le Pocket Mode doit ensuite être conçu comme un parcours audio-first, et non comme un écran mobile ordinaire simplement simplifié.
+
+## 18. Critères de réussite
+
+Le produit ne doit pas être jugé uniquement sur le nombre d'exercices, la durée d'utilisation ou les XP.
+
+Critères à vérifier par des tests :
+- L'utilisateur distingue mieux les éléments entraînés.
+- Les temps de réponse évoluent sans sacrifier l'exactitude.
+- Les compétences persistent après un délai.
+- La reconnaissance se transfère à des tonalités, registres et timbres nouveaux.
+- Les utilisateurs savent expliquer ou appliquer ce qu'ils reconnaissent.
+- Le Pocket Mode fonctionne réellement sans attention visuelle.
+- Les drones et les expériences guidées sont compréhensibles et musicalement fiables.
+- Les séances restent engageantes sans devenir répétitives ou infantilisantes.
+
+## 19. Garde-fous de conception
+
+- Ne pas réduire l'Ear Training à des QCM.
+- Ne pas présenter les associations émotionnelles comme des vérités acoustiques universelles.
+- Ne pas confondre réussite dans un exercice connu et compétence transférable.
+- Ne pas faire de l'XP ou des streaks la finalité.
+- Ne pas pénaliser excessivement les erreurs ou les pauses.
+- Ne pas rendre le Pocket Mode dépendant de l'écran.
+- Ne pas laisser un seul timbre devenir le signal à mémoriser.
+- Ne pas sacrifier la qualité audio à la quantité de contenu.
+- Ne pas afficher des métriques qui ne conduisent à aucune décision pédagogique.
+
+## 20. Questions restant à spécifier
+
+Ces sujets n'ont pas encore fait l'objet d'une décision :
+- Nom commercial définitif et identité de marque.
+- Modèle de compte, sauvegarde et synchronisation.
+- Fonctionnement exact des commandes casque et de la réponse vocale.
+- Politique de téléchargement des banques audio.
+- Choix du moteur de synthèse et des instruments.
+- Modèle de progression et seuils quantitatifs de maîtrise.
+- Durée et fréquence recommandées des séances.
+- Structure détaillée des examens et niveaux de certification éventuels.
+- Politique de confidentialité pour le microphone, si des exercices vocaux sont ajoutés.
+- Modèle économique éventuel.
+
+---
+
+**État du document :** vision produit consolidée à partir des échanges initiaux. Les éléments marqués comme envisagés ou restant à spécifier ne doivent pas être traités comme des décisions techniques déjà prises.
