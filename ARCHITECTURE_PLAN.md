@@ -1539,3 +1539,106 @@ Un parcours type peut suivre cette séquence :
 - Le module fonctionne sur des appareils Android ciblés avec une consommation mémoire et batterie acceptable.
 - L'utilisateur garde le contrôle du fichier, de ses annotations et de leur suppression.
 
+## 31. Music Analysis Engine — détection harmonique et structurelle avancée
+
+### 31.1 Objectif et principe de fiabilité
+Faire évoluer le Music Listening Lab vers un moteur qui estime, sur un morceau réel, le centre tonal, les tonalités et modes candidats, les accords, la progression, la basse, le tempo, la pulsation, les sections et les événements harmoniques. « Ultra précis » est une ambition à valider par benchmarks, jamais une garantie universelle : le moteur doit pouvoir signaler l'incertitude, proposer plusieurs hypothèses et s'abstenir lorsqu'un segment est ambigu.
+
+### 31.2 Analyse multi-passes
+Le moteur combine plusieurs analyses complémentaires :
+1. Pré-analyse du signal : décodage, canaux, fréquence d'échantillonnage, niveau, clipping, silences et qualité.
+2. Analyse temporelle : tempo, pulsation, subdivisions, onset et segmentation.
+3. Analyse fréquentielle/harmonique : chroma, classes de hauteurs, profils de notes et évolution temporelle.
+4. Analyse de basse : notes graves, mouvements, pédales et changements possibles.
+5. Reconnaissance d'accords : fondamentale, qualité, renversement, extensions et omissions candidates.
+6. Analyse tonale : centre tonal, tonalité/mode candidats, emprunts et modulations possibles.
+7. Analyse de progression : succession d'accords, degrés/fonctions candidats, cadences et relations entre segments.
+8. Analyse structurelle : répétitions, sections, motifs et changements d'arrangement.
+9. Fusion contextuelle : combiner les indices tout en conservant les désaccords et hypothèses concurrentes.
+
+Les algorithmes, bibliothèques et modèles seront sélectionnés après benchmark sur les appareils Android ciblés. Une combinaison de DSP, modèles spécialisés embarqués et traitements optionnels plus lourds est envisageable ; aucun fournisseur ni modèle n'est présumé.
+
+### 31.3 Résultats synchronisés
+Chaque résultat est ancré à un intervalle temporel : début/fin, tempo et alternatives, pulsation, centre tonal et mode candidats, accord candidat, basse estimée, degré/fonction contextuels, changement harmonique, cadence/modulation possible, motif ou section. Une timeline harmonique synchronisée permet d'écouter, boucler, ralentir, comparer et corriger chaque segment.
+
+Distinguer explicitement :
+- contenu sonore estimé (notes, basse, accord) ;
+- interprétation théorique (degré, fonction, tonalité) ;
+- hypothèse automatique et annotation confirmée par l'utilisateur.
+
+La basse entendue, la fondamentale théorique et la note la plus grave ne sont pas nécessairement identiques.
+
+### 31.4 Incertitude et ambiguïtés
+- Utiliser des niveaux de confiance calibrés sur des données de test, jamais des pourcentages décoratifs.
+- Afficher plusieurs hypothèses lorsque c'est pertinent, ou « indéterminé / à vérifier ».
+- Ne pas forcer une tonalité globale sur un morceau modal, atonal ou à centres tonals changeants.
+- Ne pas forcer un accord unique en présence de superpositions, notes de passage, pédales, extensions ou arrangements ambigus.
+- Réduire la confiance sur les segments de mauvaise qualité ou très denses.
+- Permettre à l'utilisateur de confirmer, corriger ou ignorer une analyse ; une correction personnelle reste une annotation, pas automatiquement une vérité de référence.
+- Une estimation incertaine ne peut pas devenir seule la clé de correction d'un exercice.
+
+### 31.5 Benchmark de précision
+Mesurer séparément tonalité/centre tonal, tempo/pulsation, frontières de changements d'accords, qualité/fondamentale des accords, basse, degrés/fonctions et segmentation. Tester des styles, arrangements, qualités d'enregistrement, tonalités, métriques et densités instrumentales variés, avec des références annotées et légalement utilisables.
+
+Évaluer exactitude/rappel par tâche, tolérance temporelle, qualité de la confiance et de l'abstention, stabilité entre appareils, latence, mémoire, batterie et température. Séparer les données de développement des extraits de test jamais vus. Une moyenne globale ne doit pas masquer les faiblesses par style ou type d'accord. Toute promesse marketing de précision doit correspondre à des résultats mesurés.
+
+### 31.6 Usage pédagogique et contraintes Android
+L'analyse soutient l'écoute, elle ne la remplace pas : l'utilisateur peut répondre avant de voir les hypothèses, puis vérifier par comparaison sonore. Le moteur ne bloque pas la lecture. Les analyses sont asynchrones, annulables et reprenables ; proposer des niveaux rapide/approfondi selon les capacités de l'appareil. Privilégier le traitement local. Aucun morceau ne part vers un serveur sans consentement explicite. Documenter taille, licences et conditions de redistribution des modèles embarqués.
+
+### 31.7 Réalisation progressive et critères d'acceptation
+Prototype : benchmarker tempo/pulsation, tonalité/chroma et détection d'accords sur extraits annotés, puis afficher une timeline simple. Étape suivante : améliorer segmentation harmonique, basse, progression et changements de centre tonal. Étape avancée : séparation de sources, analyse des voicings/extensions et structure si les résultats justifient coût et complexité.
+
+Acceptation : résultats vérifiables par écoute, possibilité d'abstention, distinction entre accord/basse/fonction, évaluation par tâche et style, lecture non bloquée, comparaison reproductible entre versions et absence de promesse de précision non démontrée.
+
+## 32. Diagnostic adaptatif individuel et plan de progression personnalisé
+
+### 32.1 Objectif
+EarTraining doit repérer progressivement les difficultés réelles de l'utilisateur, comprendre dans quelles conditions elles apparaissent et générer un plan personnel pour les combler. Le diagnostic n'est pas une étiquette définitive ni un examen exhaustif unique : il évolue avec les nouvelles preuves.
+
+### 32.2 Diagnostic progressif
+Commencer par une calibration courte, puis approfondir les domaines pertinents : hauteur/référence, intervalles mélodiques et harmoniques, triades et accords de septième, fondamentale/renversements/voicings, degrés/fonctions, basse/progressions, rythme/pulsation, timbres/contexte, mémoire/reproduction/anticipation/application. Ne pas imposer un test complet à la première utilisation.
+
+Les tests utilisent des stimuli contrôlés, des réponses vérifiables, des variantes non mémorisables et des réévaluations différées. Distinguer réussite avec référence, sans référence, avec indices et autonome. Enregistrer réécoutes, temps de réponse, aides et conditions techniques. Autoriser « je ne sais pas ». Une erreur isolée ou un échantillon faible ne suffit pas à conclure à une lacune.
+
+### 32.3 Profil de compétences
+Pour chaque compétence, conserver performance estimée et incertitude, nombre/diversité des essais valides, précision, latence, stabilité entre séances, dépendance aux références/aides/visuels, confusions, rétention, transfert (tonalités, registres, voicings, timbres, contextes) et fraîcheur des preuves.
+
+États possibles : non évalué, en découverte, en apprentissage, fragile, stable, consolidé, transféré. Ce sont des catégories opérationnelles à calibrer, pas des jugements absolus.
+
+### 32.4 Détection des lacunes
+Identifier des motifs d'erreurs et leurs conditions, par exemple : tierce majeure/mineure confondue ; m7/7 confondus ; qualité reconnue mais fondamentale perdue ; degré reconnu avec drone mais pas sans ; accords suivis mais basse non suivie ; réussite au piano mais échec à la guitare ; réussite isolée mais échec en musique réelle ; réponse correcte avec choix visuels mais pas en rappel libre.
+
+Conserver les preuves et les hypothèses. Ne pas transformer une corrélation en explication psychologique ou diagnostic définitif.
+
+### 32.5 Construction du plan personnel
+Le moteur établit :
+1. Priorités selon les lacunes démontrées, prérequis et objectifs choisis.
+2. Objectifs auditifs observables et conditions de réussite.
+3. Séquences : découverte, contraste guidé, discrimination, rappel actif, application, transfert.
+4. Répartition en séances variées, rappels espacés et charge raisonnable.
+5. Difficulté adaptative en faisant varier un paramètre à la fois lorsque possible.
+6. Vérification sans aides, sur nouveaux stimuli et après délai.
+7. Révision du plan selon les résultats et l'efficacité réelle des stratégies.
+
+Le plan explique pourquoi chaque compétence est prioritaire et comment son amélioration sera vérifiée.
+
+### 32.6 Contrôle de l'utilisateur
+L'utilisateur choisit ses objectifs musicaux (accompagnement, improvisation, gospel, jazz, classique, composition, jeu d'ensemble, etc.), peut accepter, réordonner, mettre en pause ou ignorer les recommandations, créer des séances Custom indépendantes et demander une réévaluation. L'adaptation est explicable et désactivable ; les parcours libres restent accessibles. Les interruptions ne déclenchent ni culpabilisation ni punition.
+
+### 32.7 Exemple de plan adaptatif
+Si l'utilisateur reconnaît les accords majeurs/mineurs au piano mais confond m7 et 7, surtout dans les renversements et en contexte, le système peut :
+- comparer des paires m7/7 en voicings contrôlés ;
+- isoler la note caractéristique qui différencie les qualités ;
+- commencer avec basse/fondamentale explicites, puis les masquer ;
+- varier progressivement renversements et registres ;
+- intégrer les accords dans de courtes progressions ;
+- transférer vers EP, guitare ou orgue ;
+- retester plus tard avec stimuli nouveaux et sans indices.
+
+Ce scénario illustre la logique ; le plan réel dépend des résultats mesurés.
+
+### 32.8 Vérification de l'efficacité
+Comparer les résultats initiaux et ultérieurs dans des conditions comparables, mesurer rétention différée et transfert vers stimuli non pratiqués, tonalités, registres, voicings et timbres différents. Distinguer progrès sur les exercices entraînés et généralisation réelle. Le temps passé et le nombre de réponses ne prouvent pas à eux seuls une amélioration. Détecter les plans qui répètent sans progrès et changer de stratégie. Conserver l'historique des changements et leurs raisons.
+
+### 32.9 Critères d'acceptation
+Le diagnostic est progressif et ne surcharge pas le débutant ; les lacunes ne sont retenues qu'avec preuves suffisantes et incertitude explicite ; le plan cible des compétences et confusions précises ; les stimuli varient sans changer l'objectif mesuré ; les recommandations sont explicables et modifiables ; l'amélioration est vérifiée sur de nouveaux stimuli et à distance ; le système sait indiquer « non évalué » ou « données insuffisantes » ; les données et historiques restent sous le contrôle de l'utilisateur.
