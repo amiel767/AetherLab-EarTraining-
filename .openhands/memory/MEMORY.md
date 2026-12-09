@@ -100,13 +100,28 @@ toute décision de conception.
 - **Data** : forfait mobile payé — déployer le contexte lourd à la demande.
 
 ## Environnement de build (sandbox effacé à chaque session)
-- JDK 21 : `openjdk-21-jdk-headless` → `/usr/lib/jvm/java-21-openjdk-amd64`.
-- SDK : `/workspace/android-sdk` (cmdline-tools, platforms;android-36,
-  build-tools;36.0.0). `local.properties` = `sdk.dir=/workspace/android-sdk`.
+- JDK 21 Temurin : `/workspace/jdk/jdk-21.0.13.1+2` (pas de `sudo`, pas d'apt).
+- SDK : `/workspace/android-sdk` (platforms;android-36 et 36.1,
+  build-tools;36.0.0 et 36.1.0). `local.properties` = `sdk.dir=/workspace/android-sdk`.
+- Stack app : AGP 9.1.1, Kotlin 2.2.10 (intégré à AGP 9), Gradle 9.3.1,
+  Compose BOM 2024.09.00, minSdk 26 / targetSdk 36.
 - Toujours `--init-script tools/gradle-mirror.gradle` (mavenCentral renvoie 429).
-- `recordRoborazziDebug --tests "…CaptureTest"` écrit les PNG ; `testDebugUnitTest`
-  seul n'écrit rien. Pas d'émulateur : Robolectric + Roborazzi.
+- `testDebugUnitTest --tests "…CaptureTest" -Proborazzi.test.record=true` écrit
+  les PNG ; sans `--tests` ou sans record, aucun fichier. Pas d'émulateur :
+  Robolectric + Roborazzi.
 - Une seule build Gradle à la fois ; vérifier `pgrep -f gradle`.
+
+## App Android — coquille de base (2026-12-09)
+- Module `app/`, package `com.eartraining`. `MainActivity` ->
+  `EarTrainingTheme` -> `EmptyThemeScreen` : un `Box` plein écran `bgCanvas`,
+  **aucun élément**.
+- `./gradlew :app:assembleDebug --init-script tools/gradle-mirror.gradle` ->
+  BUILD SUCCESSFUL (35 tâches, ~1 min à chaud).
+- Capture `EmptyThemeCaptureTest` -> `app/build/screenshots/empty_theme.png` :
+  1233×2673 px, **une seule couleur** `#141B27`.
+- Piège : `captureToImage()` échoue sur un `Box` Compose vide en Robolectric
+  (`ComposeTimeoutException` dans `forceRedraw`). Utiliser directement
+  `onRoot().captureRoboImage(...)`.
 
 ## Pièges coûteux
 - Le shell du sandbox mange les guillemets **doubles** : utiliser des guillemets

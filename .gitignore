@@ -26,3 +26,6 @@ PROJECT_CONTEXT.md
 .openhands/skills.log
 work/
 /workspace/dl/pub/shots/
+
+# Android module outputs
+build/

@@ -22,14 +22,15 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 | `plugins/ear-toolkit/`, `ear-learning/`, `ear-ops/` | agents, commandes, checklists |
 | `tools/` | chaîne d'agents : sélection de skills, preuve design, mémoire, captures, veille |
 | `design/` | Design System Pack (thème AetherLab) : spec, tokens Kotlin, composants, analyse et page de rendu |
+| `app/` | Module Android `com.eartraining` : coquille vide thème AetherLab (`EmptyThemeScreen`) |
 | `.openhands/hooks/` + `hooks.json` | hooks de session, de message et d'usage |
 | `.openhands/memory/` | index, wiki daté, leçons, rétro, boîte d'échecs |
 | `docs/journal/` | journal verbatim des messages utilisateur |
 | `docs/DESIGN_SYSTEM_ANALYSIS.md` | audit du pack design et ordre d'intégration |
 
-Le code de l'application n'existe pas encore : le dépôt contient le plan et
-l'outillage agent. Ne pas inventer de chemins `app/src/...` ni de symboles Kotlin
-avant que le squelette Android ne soit créé.
+Le module `app/` existe depuis le 2026-12-09 : `com.eartraining`, thème AetherLab,
+écran de base `EmptyThemeScreen` (fond `bgCanvas` uniquement, aucun élément).
+Les composants du pack seront importés un par un, pas en bloc.
 
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session
 >
@@ -219,19 +220,23 @@ sel, pas le plat.
 ## Environnement de build
 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+export JAVA_HOME=/workspace/jdk/jdk-21.0.13.1+2
 export ANDROID_HOME=/workspace/android-sdk
-./gradlew :app:compileDebugKotlin --init-script tools/gradle-mirror.gradle
+./gradlew :app:assembleDebug --init-script tools/gradle-mirror.gradle
+./gradlew :app:testDebugUnitTest --tests "com.eartraining.EmptyThemeCaptureTest" \
+  -Proborazzi.test.record=true --init-script tools/gradle-mirror.gradle
 ```
 
-- JDK 21 : `apt-get install openjdk-21-jdk-headless` (Debian 13).
-- SDK : `/workspace/android-sdk` via `tools/install_sdk.sh`
-  (`platforms;android-36`, `build-tools;36.0.0`).
-- `local.properties` = `sdk.dir=/workspace/android-sdk` seulement.
+- JDK 21 Temurin sous `/workspace/jdk` (pas de `sudo`, pas d'apt).
+- SDK : `/workspace/android-sdk` (`platforms;android-36`, `android-36.1`,
+  `build-tools;36.0.0`). `local.properties` = `sdk.dir=/workspace/android-sdk`.
+- Stack : AGP 9.1.1, Kotlin 2.2.10 (Kotlin intégré à AGP 9), Gradle 9.3.1,
+  Compose BOM 2024.09.00, minSdk 26 / targetSdk 36.
 - **Maven Central renvoie 429** depuis la sandbox : toujours passer
   `--init-script tools/gradle-mirror.gradle`.
-- Captures : `recordRoborazziDebug --tests "…CaptureTest"` (jamais
-  `testDebugUnitTest` seul, jamais sans `--tests`). Qualifier paysage obligatoire.
+- Captures : `testDebugUnitTest --tests "…CaptureTest" -Proborazzi.test.record=true`
+  (jamais sans `--tests`). Qualifier adapté à l'orientation de l'écran : portrait
+  pour les écrans téléphone, paysage pour les vues studio.
 - Pas d'émulateur : Robolectric + Roborazzi. Tests par petits lots.
 
 ## Skills, plugins, hooks
