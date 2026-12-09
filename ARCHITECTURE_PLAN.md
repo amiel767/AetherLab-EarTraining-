@@ -2223,3 +2223,156 @@ Avant d'évaluer, vérifier que :
 
 **Critère final :** l'utilisateur doit pouvoir passer d'une progression synthétique contrôlée à une progression nouvelle, puis à un extrait musical réel, en conservant la capacité de suivre les changements, comprendre les relations et anticiper des possibilités. La réussite ne se résume ni à réciter des chiffres romains ni à reconnaître une suite déjà mémorisée.
 
+## 39. Rhythm Intelligence — pulsation, subdivision, groove et indépendance rythmique
+
+### 39.1 Objectif et périmètre
+Développer une perception rythmique utilisable en situation musicale : sentir et maintenir la pulsation, comprendre les subdivisions, reconnaître et reproduire des motifs, percevoir les accents et les syncopes, suivre le placement rythmique et coordonner plusieurs couches.
+
+Le domaine ne doit pas se limiter à lire des figures sur une portée ou à répondre à des quiz de durée. L'utilisateur doit apprendre à entendre, ressentir, prévoir, reproduire et utiliser le rythme avec le corps, la voix ou un instrument.
+
+Distinguer trois résultats qui ne sont pas équivalents :
+- **Exactitude rythmique** : les événements sont-ils placés aux positions attendues ?
+- **Stabilité temporelle** : l'utilisateur maintient-il le tempo et la pulsation sur la durée ?
+- **Sensation de groove et placement** : le motif produit-il le caractère rythmique visé dans le contexte donné ?
+
+Le système ne doit pas réduire le groove à une grille métronomique unique. Certains styles reposent sur des placements souples, des anticipations, des retards, du swing ou des micro-variations qui doivent être étudiés dans leur contexte.
+
+### 39.2 Compétences à entraîner séparément
+Le moteur doit pouvoir isoler puis combiner les dimensions suivantes :
+
+- **Pulse** : ressentir, identifier et maintenir une pulsation régulière.
+- **Tempo** : estimer la vitesse, reconnaître un changement de tempo et maintenir une vitesse cible.
+- **Beat placement** : repérer les temps forts, faibles et les regroupements métriques.
+- **Subdivision** : entendre et reproduire les divisions binaires, ternaires et leurs combinaisons.
+- **Durées et silences** : reconnaître les notes longues/courtes, les pauses et les espaces entre événements.
+- **Rhythmic patterns** : mémoriser, reconnaître et reproduire des motifs courts puis complexes.
+- **Accents** : distinguer accent métrique, accent dynamique et accent déplacé.
+- **Syncopation** : entendre les attaques sur les parties faibles ou entre les temps et leur relation avec la pulsation.
+- **Swing et feel** : comparer des subdivisions droites et inégales, avec des ratios adaptés au style et au tempo.
+- **Mètre et mesure** : reconnaître et sentir les regroupements réguliers ou composés, les changements de mesure et les métriques asymétriques.
+- **Polyrhythm et cross-rhythm** : entendre plusieurs organisations rythmiques simultanées.
+- **Microtiming** : percevoir les placements légèrement en avance ou en retard par rapport à une référence, sans les confondre avec une erreur technique.
+- **Coordination** : maintenir une pulsation pendant qu'une autre partie du corps ou de l'instrument produit un motif différent.
+- **Rythme musical en contexte** : suivre groove, batterie, basse, accompagnement, mélodie et interactions rythmiques dans un ensemble.
+
+Une compétence doit être évaluée selon la tâche réelle. Taper la pulsation ne prouve pas que l'utilisateur peut reproduire une subdivision ; reproduire un motif isolé ne prouve pas qu'il sait le maintenir dans un groove.
+
+### 39.3 Progression pédagogique
+Proposer une progression graduelle et réversible :
+
+1. **Ressentir la pulsation** : écouter une pulsation simple, la marquer avec le corps ou un instrument, puis continuer lorsque le son s'arrête brièvement.
+2. **Stabilité interne** : maintenir le tempo sans clic continu, puis comparer sa pulsation à la référence après une période silencieuse.
+3. **Découvrir les subdivisions** : sentir les divisions en deux, trois et quatre parties avant d'introduire leur notation.
+4. **Construire des motifs** : écouter, mémoriser et reproduire des combinaisons de sons et de silences.
+5. **Comprendre accents et syncopes** : déplacer les accents tout en maintenant la pulsation, puis identifier ce qui crée la sensation de tension rythmique.
+6. **Explorer le mètre** : sentir les regroupements, les temps forts et les cycles, puis comparer des mesures simples, composées et asymétriques.
+7. **Développer le feel** : comparer straight, swing, shuffle et autres placements dans des exemples musicaux contextualisés.
+8. **Coordonner plusieurs couches** : maintenir la pulsation ou une partie simple pendant qu'une seconde couche joue une autre subdivision ou un motif.
+9. **Transférer en musique** : appliquer les compétences à des grooves, accompagnements, phrases et morceaux nouveaux, puis réévaluer après un délai.
+
+La notation peut être introduite après l'expérience auditive ou utilisée comme aide facultative. Les utilisateurs qui lisent déjà la musique peuvent l'activer, mais certains tests doivent masquer la notation pour vérifier l'écoute réelle.
+
+### 39.4 Exercices et modes d'entraînement
+Prévoir des exercices ciblés, paramétrables et combinables :
+
+- **Pulse Lock** : marquer la pulsation sur une séquence, puis continuer pendant une coupure du métronome.
+- **Tempo Match** : reproduire ou estimer un tempo, avec variations graduelles.
+- **Subdivision Hearing** : comparer binaire, ternaire, doubles et triples subdivisions.
+- **Rhythm Echo** : écouter un motif puis le reproduire après un délai.
+- **Rhythm Dictation** : reconstruire un motif à partir de sons et de silences, avec notation facultative.
+- **Accent Shift** : entendre un même motif avec des accents déplacés.
+- **Syncopation Lab** : comparer motifs droits et syncopés sur une pulsation stable.
+- **Rest Awareness** : identifier et reproduire les silences, anticiper la reprise après une pause.
+- **Meter Explorer** : comparer les regroupements et sentir le cycle d'une mesure.
+- **Swing & Shuffle Lab** : comparer subdivisions droites, ternaires et placements swing selon le style.
+- **Polyrhythm Lab** : superposer des rapports simples (2:3, 3:4), d'abord séparément puis simultanément.
+- **Cross-Rhythm Challenge** : maintenir une pulsation pendant qu'une autre couche accentue un cycle différent.
+- **Microtiming Comparison** : comparer des placements légèrement en avance, centrés ou en arrière d'une référence, dans un cadre stylistique défini.
+- **Groove Reconstruction** : écouter une batterie ou une basse, puis reconstruire une partie rythmique complémentaire.
+- **Rhythm in Context** : repérer une subdivision, un accent ou une syncope dans un arrangement complet.
+- **Instrumental Application** : reproduire un motif sur clavier, guitare, percussion ou autre instrument lorsque l'entrée utilisateur le permet.
+
+Pour les exercices de production, prévoir plusieurs modalités : tapotement à l'écran, percussion virtuelle, clavier MIDI si disponible, microphone lorsque pertinent, ou réponse instrumentale. Chaque modalité doit être évaluée selon ses limites techniques.
+
+### 39.5 Groove, swing et contexte stylistique
+Le groove doit être abordé comme une interaction entre pulsation, subdivision, accents, durée, articulation, dynamique et placement des différentes parties.
+
+Prévoir des corpus et exemples distincts selon les traditions : gospel, funk, jazz, blues, rock, pop, musiques afro-diasporiques, musiques africaines et autres styles pertinents. Ne pas appliquer un seul modèle de swing ou de placement à toutes les musiques.
+
+Les exercices doivent comparer :
+- subdivisions droites et swing ;
+- shuffle et autres patterns ternaires ;
+- placements en avance, centrés ou en arrière ;
+- accents sur les temps et contretemps ;
+- interactions entre kick, caisse claire, charleston, basse et accompagnement ;
+- patterns répétitifs et variations d'interprétation.
+
+Les termes « laid-back », « driving », « tight » ou « relaxed » peuvent aider à décrire une sensation, mais restent des descriptions contextuelles. Ne pas déclarer un placement « meilleur » sans référence stylistique et objectif clairement définis.
+
+### 39.6 Mesure de la performance et limites techniques
+Pour chaque tentative de reproduction, enregistrer lorsque la modalité le permet :
+- différence temporelle entre attaque attendue et attaque détectée ;
+- dérive du tempo au fil de la séquence ;
+- régularité des intervalles ;
+- omissions, attaques supplémentaires et erreurs de subdivision ;
+- stabilité des accents ;
+- précision de reproduction après délai ;
+- tolérance aux variations de tempo et de timbre.
+
+Le système doit distinguer la précision moyenne et la stabilité : un utilisateur peut avoir un décalage constant mais régulier, ou une moyenne proche de zéro avec des variations importantes.
+
+Les mesures de tapotement et de microphone sont sensibles à la latence de l'appareil, au buffer audio, au traitement du signal, à la détection des transitoires, au bruit ambiant et au matériel. Calibrer les entrées et sorties ; enregistrer la modalité et les conditions ; prévoir une zone d'incertitude ; ne pas pénaliser une latence système comme une erreur musicale.
+
+Le microphone ne doit pas être requis pour le noyau du produit. Les exercices d'écoute et de choix peuvent fonctionner sans autorisation micro. Toute capture audio doit être explicite, limitée à l'exercice et traitée selon les règles de confidentialité retenues.
+
+### 39.7 Diagnostic des difficultés
+Distinguer des hypothèses telles que :
+- pulsation comprise mais non maintenue après retrait du clic ;
+- tempo stable mais subdivision imprécise ;
+- motif reconnu mais mal reproduit ;
+- sons correctement placés mais silences oubliés ;
+- accent métrique confondu avec accent dynamique ;
+- difficulté avec les syncopes malgré une pulsation stable ;
+- mesure ressentie en deux au lieu de trois ou quatre, ou inversement ;
+- swing reconnu à l'écoute mais non reproduit ;
+- polyrhythmie comprise séparément mais impossible à maintenir simultanément ;
+- groove isolé réussi mais perdu dans un mix ;
+- difficulté spécifique à un tempo, une articulation, un timbre ou une modalité de réponse.
+
+Ces catégories sont des pistes à vérifier avec des exercices contrôlés. Ne pas conclure à une faiblesse rythmique sur la base d'une seule tentative ou d'une entrée techniquement instable.
+
+### 39.8 Adaptation et rétention
+Le profil rythmique conserve des états distincts pour pulse, tempo, subdivisions, motifs, accents, syncopes, mètre, swing, polyrhythmie, microtiming et application.
+
+Le moteur adaptatif peut :
+- réduire le tempo sans modifier la structure du motif ;
+- conserver le tempo et simplifier la subdivision ;
+- isoler la couche de basse ou de percussion ;
+- retirer progressivement le métronome ;
+- augmenter la durée avant de tester la stabilité ;
+- introduire une nouvelle signature rythmique sans changer simultanément le timbre et la vitesse ;
+- réactiver une compétence après un délai ;
+- proposer un transfert vers un groove inédit ou un morceau réel.
+
+La difficulté doit évoluer dimension par dimension. Ne pas augmenter simultanément tempo, densité, complexité métrique et nombre de couches si l'objectif est de diagnostiquer précisément une faiblesse.
+
+### 39.9 Génération et validation des stimuli
+Chaque motif généré possède une représentation temporelle explicite : tempo, métrique, subdivision, positions d'attaque, durées, silences, accents, couches, swing ou microtiming éventuel, et tolérances de correction.
+
+Le générateur doit :
+- produire des motifs musicaux cohérents et reproductibles ;
+- vérifier que la consigne correspond au motif réellement joué ;
+- éviter les indices involontaires de timbre, volume ou durée ;
+- varier les motifs sans changer la dimension ciblée ;
+- contrôler les décalages temporels et la synchronisation des couches ;
+- fournir une référence stable pour les tests de précision ;
+- définir les réponses acceptables et les tolérances selon le tempo et le type d'exercice ;
+- exclure les stimuli dont le rendu audio est instable.
+
+Les ratios de swing et les placements microtemporels doivent être paramétrables et contextualisés. Une grille strictement quantifiée ne constitue pas une référence universelle de groove.
+
+### 39.10 Critères d'acceptation
+Le domaine doit permettre de tester indépendamment pulsation, tempo, subdivisions, motifs, silences, accents, syncopes, métrique, swing, polyrhythmie et application. Les exercices de production distinguent précision et stabilité ; le moteur retire les aides progressivement ; les styles ne sont pas réduits à une seule grille rythmique ; les mesures tiennent compte de la latence et des limites des entrées ; les stimuli sont reproductibles et vérifiés ; la maîtrise est confirmée sur des motifs nouveaux, dans plusieurs conditions et après un délai.
+
+**Critère final :** l'utilisateur doit pouvoir entendre et maintenir une pulsation, comprendre les subdivisions et le placement, reproduire des motifs et interagir rythmiquement avec une musique réelle. Le but n'est pas seulement de « taper juste », mais de développer une perception temporelle suffisamment stable et flexible pour jouer avec d'autres musiciens.
+
