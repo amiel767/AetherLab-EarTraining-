@@ -89,3 +89,14 @@ commande réellement lancée et son effet observé, pas une intention.
   qui attend `M048` en début de ligne ne trouve rien.
 - `design_evidence.py` : un `inspect` est invalidé dès que le fichier change.
   Éditer d'abord, puis enregistrer les `inspect`, puis `decision`, puis `verify`.
+
+## design_pack_page.py — rendu du Design System
+
+`python3 tools/design_pack_page.py` lit les tokens Kotlin de
+`design/ear_training_design_system/`, vérifie les références `EarTheme.*` et
+l'équilibre des accolades, puis écrit une page statique dans
+`/workspace/dl/pub/eartraining-design-system/`. Servir avec `tools/serve.py`.
+
+- `--check` : audit seulement, sans écrire la page.
+- La page montre les deux palettes, la typo, les espacements, le mouvement, les
+  composants, la mascotte et l'audit contraste/tactile.

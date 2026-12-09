@@ -21,9 +21,11 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 | `.agents/skills/` | 142 skills (Compose, Kotlin, audio, design, méthode) |
 | `plugins/ear-toolkit/`, `ear-learning/`, `ear-ops/` | agents, commandes, checklists |
 | `tools/` | chaîne d'agents : sélection de skills, preuve design, mémoire, captures, veille |
+| `design/` | Design System Pack : spec, tokens Kotlin, composants, analyse et page de rendu |
 | `.openhands/hooks/` + `hooks.json` | hooks de session, de message et d'usage |
 | `.openhands/memory/` | index, wiki daté, leçons, rétro, boîte d'échecs |
 | `docs/journal/` | journal verbatim des messages utilisateur |
+| `docs/DESIGN_SYSTEM_ANALYSIS.md` | audit du pack design et ordre d'intégration |
 
 Le code de l'application n'existe pas encore : le dépôt contient le plan et
 l'outillage agent. Ne pas inventer de chemins `app/src/...` ni de symboles Kotlin
@@ -218,7 +220,7 @@ export ANDROID_HOME=/workspace/android-sdk
 
 ## Référence détaillée (chargée à la demande)
 
-- `ARCHITECTURE_PLAN.md` — plan produit complet (26 sections).
+- `ARCHITECTURE_PLAN.md` — plan produit complet (40 sections).
 - `AGENTS/PROTOCOLE_AGENT_PRECISION.md` — protocole de précision.
 - `AGENTS/docs/ADAPTIVE_AGENT_ARCHITECTURE.md`,
   `ADAPTIVE_AGENT_OPERATING_PROTOCOL.md`, `ADAPTIVE_AGENT_EVALUATION.md`,

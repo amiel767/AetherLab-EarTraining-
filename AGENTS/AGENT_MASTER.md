@@ -30,9 +30,10 @@ projet: "EarTraining"
 objectif: "Application Android d'entrainement auditif musical — voir ARCHITECTURE_PLAN.md"
 stack: "Kotlin + Jetpack Compose, audio natif (moteur a concevoir)"
 commandes: {build: "./gradlew :app:compileDebugKotlin --init-script tools/gradle-mirror.gradle", test: "./gradlew :app:testDebugUnitTest", lint: "non defini", run: "app Android"}
+design_system: "design/DESIGN_SYSTEM.md + design/ear_training_design_system/ (tokens Kotlin)"
 chemins: {travail: ".", livrables: "/workspace/dl/pub", outils: "./tools", interdits: [".env", "secrets", "build/"]}
 contraintes_dures: ["pas de QCM-only", "qualite audio fondatrice", "Pocket Mode audio-first", "pas de workflow GitHub sans accord"]
-zones_litterales: ["couleurs et dimensions du DesignKit", "textes et libelles imposes"]
+zones_litterales: ["couleurs, typographie, espacements et rayons du Design System Pack", "textes et libelles imposes"]
 zones_creatives: ["animations des coachs", "micro-interactions des exercices"]
 langue: "francais (utilisateur)"
 ```

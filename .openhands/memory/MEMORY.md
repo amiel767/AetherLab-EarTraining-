@@ -56,6 +56,20 @@ toute décision de conception.
 - L'app n'existe pas encore en code : le dépôt contient le plan et l'outillage agent.
   Ne pas inventer de chemins `app/src/...` tant qu'ils n'existent pas.
 
+## Design System Pack (2026-12-09)
+- Source : `design/DESIGN_SYSTEM.md` + `design/EarTraining_DesignSystem_Pack.zip`,
+  extrait dans `design/ear_training_design_system/` (9 fichiers Kotlin, 730 lignes).
+  Package renommé `com.aetherlab.eartraining` -> `com.eartraining`.
+- Page de rendu : `python3 tools/design_pack_page.py` -> `/workspace/dl/pub/eartraining-design-system/`
+  (servie par `tools/serve.py`, port 12000). `--check` pour l'audit seul.
+- Audit : `textMuted` échoue AA (3.51 sombre / 3.29 clair) ; les `onAccent` du thème
+  clair échouent aussi (3.35–4.39). Corrections proposées dans
+  `docs/DESIGN_SYSTEM_ANALYSIS.md`.
+- Décision de plan : §40.3 (plus récent) dit **une seule mascotte en v1** ; §26
+  décrivait trois coachs. Le pack suit §40.3.
+- Le pack n'est pas encore compilé en Android : pas de module `app` ni de Gradle.
+  La « compilation » faite est statique (tokens, accolades, références).
+
 ## Préférences utilisateur
 - **Fuseau horaire : Madagascar (UTC+3, Indian/Antananarivo).** Le sandbox est en UTC.
 - **Captures** : WebP très léger, 1x, recadrage utile, qualité ~52 ; jamais un PNG brut.
