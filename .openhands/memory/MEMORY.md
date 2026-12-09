@@ -123,17 +123,18 @@ toute décision de conception.
   (`ComposeTimeoutException` dans `forceRedraw`). Utiliser directement
   `onRoot().captureRoboImage(...)`.
 
-## Navigation shell (2026-12-09)
-- `AppShell` : `SettingsButton` en haut à gauche (48 dp, gear vector 20 dp, press
-  scale 0.965, `indication = null`) puis `AetherTabRow` avec les 5 espaces du plan :
-  Home, Training, Assessments, Library, Profile.
-- `AetherTabRow` : `BoxWithConstraints`, `tabWidth = (maxWidth - 16.dp) / 5`,
-  indicateur 24×2 dp qui glisse via `motion.organicBubbleSpring()` (damping 0.78).
-  `selectable(selected, indication = null, role = Role.Tab)` : pas de ripple.
-- « Assessments » tient à 360 dp avec 11 sp, letter-spacing 0, sans padding interne.
-- Captures `TabsCaptureTest` : `tabs_home.png`, `tabs_training.png`, `tabs_360.png`.
-- Page de preuve `eartraining-tabs` : anti-slop **PASS severity 0** (après retrait
-  du tiret cadratin du `<title>` et de la police Inter).
+## Navigation EarTraining (2026-12-09)
+- **La barre haute est rejetée.** `AGENTS/DesignKit.md` §12 : navigation principale
+  en bas, `Tab row` haut réservé aux sous-sections. Ne pas réintroduire
+  `AetherTabRow` comme navigation principale.
+- Étude publique `/workspace/dl/pub/eartraining-tabs-research/` : 3 mockups PNG,
+  anti-slop PASS. Recommandation A = dock flottant + capsule active 1 px ;
+  B = dock + Training central ; C = barre pleine + trait.
+- `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press 0.965, sans ripple).
+- `AGENTS.md` mis à jour, commit docs sur `main`.
+- Conversation partagée : `GET https://app.all-hands.dev/api/shared-conversations?ids=<id>`
+  et `GET /api/shared-events/search?conversation_id=<id>&limit=100` avec
+  `$OPENHANDS_API_KEY` ; paginer via `next_page_id`.
 
 ## Pièges coûteux
 - Le shell du sandbox mange les guillemets **doubles** : utiliser des guillemets

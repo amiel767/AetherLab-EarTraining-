@@ -22,21 +22,23 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 | `plugins/ear-toolkit/`, `ear-learning/`, `ear-ops/` | agents, commandes, checklists |
 | `tools/` | chaîne d'agents : sélection de skills, preuve design, mémoire, captures, veille |
 | `design/` | Design System Pack (thème AetherLab) : spec, tokens Kotlin, composants, analyse et page de rendu |
-| `app/` | Module Android `com.eartraining` : coquille vide thème AetherLab (`EmptyThemeScreen`) |
+| `app/` | Module Android `com.eartraining` : `AppShell` thème AetherLab, Settings en haut à gauche, navigation en refonte |
 | `.openhands/hooks/` + `hooks.json` | hooks de session, de message et d'usage |
 | `.openhands/memory/` | index, wiki daté, leçons, rétro, boîte d'échecs |
 | `docs/journal/` | journal verbatim des messages utilisateur |
 | `docs/DESIGN_SYSTEM_ANALYSIS.md` | audit du pack design et ordre d'intégration |
 
 Le module `app/` existe depuis le 2026-12-09 : `com.eartraining`, thème AetherLab,
-écran de base `EmptyThemeScreen` (fond `bgCanvas` uniquement, aucun élément).
-Les composants du pack seront importés un par un, pas en bloc.
+`AppShell` avec `SettingsButton` et les 5 destinations du plan. La navigation est
+en refonte (voir ci-dessous). Les composants du pack sont importés un par un.
 
-Navigation posée : `AppShell` -> `SettingsButton` en haut à gauche (48 dp, gear 20 dp,
-press scale 0.965, sans ripple) + `AetherTabRow` (Home, Training, Assessments,
-Library, Profile). L'indicateur est un trait bleu de 24 dp qui glisse en spring ;
-aucune pilule par onglet, aucune indication ripple. Les labels font 11 sp,
-letter-spacing 0, sans padding interne : « Assessments » tient à 360 dp.
+Navigation en refonte (2026-12-09) : la première passe en `AetherTabRow` haute a
+été rejetée visuellement. La recherche Pinterest/Dribbble et `AGENTS/DesignKit.md`
+§12 placent la navigation principale en bas (barre d'onglets) ; le `Tab row` haut
+reste réservé aux sous-sections. Trois directions sont proposées : dock + capsule
+active, dock + Training central, barre basse + trait. Ne pas réutiliser la barre
+haute. `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press scale
+0.965, sans ripple).
 
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session
 >
