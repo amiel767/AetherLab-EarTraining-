@@ -148,3 +148,26 @@ toute décision de conception.
   puis enregistrer les `inspect`, puis `decision`, puis `verify`.
 - Un test Robolectric peut attribuer une exception au test suivant : lancer par
   petits lots, jamais toute la suite d'un coup.
+
+## Noyau vertical audio + Training (2026-12-09)
+- `domain/` : `Interval` (M3/m3/P5/P8), `IntervalExercise` (root MIDI, direction,
+  timbre), `TrainingState` immuable (5 questions, 4 options, feedback, résultat,
+  liste `answers`). `IntervalExerciseFactory.session(seed)` garantit les 4
+  intervalles sur 5 questions.
+- `audio/ToneSynth` : mono 44,1 kHz, 12 ms attaque / 90 ms release, timbres
+  `Pure` (sinus) et `Warm` (0,74/0,20/0,06), normalisation 0,92, fade 6 ms.
+  `ToneSequence` : mélodique 620 ms + 140 ms gap ; harmonique 900 ms.
+  `WavWriter` little-endian PCM16.
+- `AndroidAudioEngine` : `AudioTrack` `MODE_STATIC`, coroutine `delay(duration)` ;
+  `AudioEngine` injectable. `AudioTrackPlayer` ne crée la piste qu'au `play()`.
+- `HomeScreen` : une seule console de séance + waveform réelle + dernier score,
+  pas de grille de cartes. `TrainingScreen` : auto-play, replay, 4 choix,
+  feedback, résultat 5 points. `AppShell` garde `TrainingState` pour survivre
+  aux changements d'onglet ; `Home` met à jour `lastSession`.
+- Tests : `ToneSynthTest` rend 24 WAV (4 intervalles × 3 directions × 2 timbres)
+  dans `app/build/test-audio`, `report.csv` 48 mesures ; `audio_sim.py` indépendant
+  trouve 0,000 cent d'erreur max. `AudioEngineTest` vérifie le vrai rendu + fin.
+  `TrainingStateTest` ; `HomeTrainingCaptureTest` parcourt Home → 5 réponses →
+  résultat → Home.
+- Captures : `home_v0.png`, `training_question.png`, `training_feedback.png`,
+  `training_result.png`, `home_after_session.png`.

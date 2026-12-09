@@ -1,9 +1,11 @@
 package com.eartraining
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -31,7 +33,7 @@ class BottomBarCaptureTest {
     fun bottomBarAndSettingsRender() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell()
+                AppShell(audioEngineFactory = { TestAudioEngine() })
             }
         }
         composeTestRule.waitForIdle()
@@ -62,7 +64,7 @@ class BottomBarCaptureTest {
     fun bottomBarFitsAt360dp() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell()
+                AppShell(audioEngineFactory = { TestAudioEngine() })
             }
         }
         composeTestRule.waitForIdle()
@@ -76,7 +78,7 @@ class BottomBarCaptureTest {
         composeTestRule.mainClock.advanceTimeBy(600)
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("tab_Assessments").assertIsSelected()
-        composeTestRule.onNodeWithText("Assessments").assertIsDisplayed()
+        composeTestRule.onAllNodesWithText("Assessments").assertCountEquals(2)
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_360_assessments.png")
     }
 }

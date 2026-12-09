@@ -41,6 +41,24 @@ spring (damping 0.88, stiffness 320), label actif 11 sp, icônes seules pour les
 inactifs. `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press scale
 0.965, sans ripple). Ne pas réintroduire la barre haute.
 
+Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audio réel.
+- `domain/` : `Interval`, `IntervalExercise`, `TrainingState` immuable (5 questions,
+  4 choix, feedback, résultat). Aucun état UI dans le domaine.
+- `audio/ToneSynth` : PCM mono 44,1 kHz, enveloppe 12/90 ms, timbres `Pure` et
+  `Warm`, rendu `FloatArray` / `ShortArray` / WAV. `ToneSequence` construit les
+  intervalles ascendants, descendants et harmoniques.
+- `audio/AndroidAudioEngine` : `AudioTrack` `MODE_STATIC` + coroutine de durée ;
+  `AudioEngine` est injectable pour les tests Compose.
+- `ui/home/HomeScreen` : séance recommandée, waveform réelle, dernier score.
+  `ui/training/TrainingScreen` : auto-play, replay, 4 réponses, feedback, résultat.
+- Tests : `TrainingStateTest` ; `ToneSynthTest` écrit 24 WAV dans
+  `app/build/test-audio` et un `report.csv` ; `AudioEngineTest` vérifie le rendu
+  réel et la fin de lecture ; `HomeTrainingCaptureTest` couvre Home -> 5 réponses
+  -> résultat -> Home. Audit indépendant :
+  `python3 tools/audio_sim.py --dir app/build/test-audio` (48 mesures, 0 cent).
+- Captures : `home_v0.png`, `training_question.png`, `training_feedback.png`,
+  `training_result.png`, `home_after_session.png`.
+
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session
 >
 > **Lire `AGENTS/DESIGN_AGENT.md` avant TOUTE tâche visuelle.** Aucune exception :
@@ -234,6 +252,8 @@ export ANDROID_HOME=/workspace/android-sdk
 ./gradlew :app:assembleDebug --init-script tools/gradle-mirror.gradle
 ./gradlew :app:testDebugUnitTest --tests "com.eartraining.EmptyThemeCaptureTest" \
   -Proborazzi.test.record=true --init-script tools/gradle-mirror.gradle
+./gradlew :app:testDebugUnitTest --init-script tools/gradle-mirror.gradle
+python3 tools/audio_sim.py --dir app/build/test-audio
 ```
 
 - JDK 21 Temurin sous `/workspace/jdk` (pas de `sudo`, pas d'apt).

@@ -50,6 +50,7 @@ commande réellement lancée et son effet observé, pas une intention.
 | `tools/ascii_shot.py` | carte ASCII d'une image, sans vision |
 | `tools/curate_shots.py` | liste blanche des captures représentatives |
 | `tools/svg2vector.py` | traduit un SVG en VectorDrawable Android |
+| `tools/audio_sim.py` | audit indépendant des WAV de `ToneSynthTest` : pitch Goertzel, peak, durée, 48 mesures |
 
 ## Conversation, recherche, environnement
 
