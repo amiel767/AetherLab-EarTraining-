@@ -1642,3 +1642,44 @@ Comparer les résultats initiaux et ultérieurs dans des conditions comparables,
 
 ### 32.9 Critères d'acceptation
 Le diagnostic est progressif et ne surcharge pas le débutant ; les lacunes ne sont retenues qu'avec preuves suffisantes et incertitude explicite ; le plan cible des compétences et confusions précises ; les stimuli varient sans changer l'objectif mesuré ; les recommandations sont explicables et modifiables ; l'amélioration est vérifiée sur de nouveaux stimuli et à distance ; le système sait indiquer « non évalué » ou « données insuffisantes » ; les données et historiques restent sous le contrôle de l'utilisateur.
+
+## 33. Evidence-based Adaptive Planning — progression flexible, prudente et justifiée
+
+### 33.1 Principe directeur
+Le programme n'est jamais un calendrier rigide ni une succession automatique de niveaux. C'est une hypothèse de travail continuellement ajustée à partir de preuves observées. Le moteur n'accélère pas parce qu'un chapitre est terminé et ne ralentit pas définitivement après une mauvaise séance. Il estime ce qui est acquis, fragile, insuffisamment testé ou à vérifier. La vitesse est une conséquence de la maîtrise, jamais une finalité.
+
+### 33.2 Modèle de compétence multidimensionnel
+Une compétence ne reçoit pas un score unique. Pour « reconnaître les accords de septième », distinguer au minimum : qualité, fondamentale, renversements, registres, timbres, contexte isolé ou musical, rappel libre, stabilité différée, transfert vers stimuli nouveaux et application dans une progression. Un utilisateur peut être solide au piano en reconnaissance isolée et encore en apprentissage dans un contexte dense.
+
+### 33.3 Journal de preuves — Evidence Ledger
+Chaque tentative valide conserve : compétence et sous-compétence ; modèle/version d'exercice ; stimulus et paramètres musicaux ; réponse et type d'erreur ; tonalité, registre, timbre, voicing et contexte ; aides, références, affichages et réécoutes ; latence et durée du stimulus ; date et délai depuis le dernier entraînement ; validité technique ; origine de la preuve (diagnostic, entraînement, test différé, transfert ou morceau importé). Les tentatives invalidées par une interruption ou une anomalie audio ne sont pas des erreurs musicales. Les répétitions identiques ne comptent pas comme preuves indépendantes. Toute décision doit pouvoir être reliée aux observations qui l'ont motivée.
+
+### 33.4 Qualité et indépendance des preuves
+Distinguer réussite avec indices, avec référence sonore, rappel libre, stimulus déjà rencontré, stimulus inédit, autre registre/tonalité/timbre, contexte musical réel et réussite répétée lors d'une séance ultérieure. Une série de réponses dans une seule séance mesure surtout la performance immédiate ; elle ne prouve pas à elle seule la stabilité ou la rétention. Rechercher diversité et indépendance temporelle.
+
+### 33.5 États de maîtrise et incertitude
+Pour chaque dimension, stocker estimation de performance, incertitude, quantité/diversité des preuves et fraîcheur des observations. États possibles : non évalué, données insuffisantes, découverte, en apprentissage, fragile, stable, consolidé, transféré ou à réviser. Ne pas imposer un seuil universel ni un nombre magique de questions. Les seuils seront calibrés par prototypage, fiabilité et objectifs pédagogiques. « Consolidé » exige des preuves répétées et variées ; « transféré » exige des stimuli et conditions nouveaux.
+
+### 33.6 Graphe de dépendances
+Modéliser les compétences sous forme de graphe : les degrés nécessitent une référence tonale établie ; l'analyse fonctionnelle dépend de la perception des relations et du contexte ; les voicings complexes supposent une familiarité avec les qualités d'accords ; l'accompagnement combine harmonie, basse, rythme et anticipation. Distinguer prérequis bloquants, compétences utiles et objectifs parallèles. Ne jamais empêcher l'exploration libre au nom du graphe.
+
+### 33.7 Décision adaptative à chaque séance
+Examiner objectifs personnels, lacunes démontrées, prérequis utiles, compétences fragiles ou preuves anciennes, résultats récents, signes de surcharge, diversité des stimuli, temps disponible et mode choisi (court, approfondi, Pocket, Custom ou musique réelle). Choisir une combinaison justifiée : découverte, travail ciblé, révision espacée, test de stabilité, transfert ou exploration. Une preuve forte peut modifier la prochaine séance ; une réorientation majeure doit être confirmée si les données restent incertaines.
+
+### 33.8 Progression non linéaire et réversible
+Une compétence peut progresser quand une autre reste fragile. Le moteur peut simplifier temporairement une dimension, réactiver une compétence consolidée si un test différé révèle une faiblesse, ou alterner plusieurs domaines. Une bonne séance ne fait pas sauter des étapes de validation ; une erreur isolée ne provoque pas de rétrogradation automatique. Les adaptations sont explicables, historisées et modifiables.
+
+### 33.9 Incertitude et données manquantes
+Distinguer faiblesse démontrée, maîtrise probable, résultats contradictoires, données rares, conditions inadéquates et compétence jamais évaluée. Si les preuves sont insuffisantes, proposer un diagnostic court et ciblé plutôt que d'inventer un niveau. En cas de contradiction, examiner timbre, registre, aides, contexte, fatigue et latence avant de conclure à une régression.
+
+### 33.10 Allocation du temps
+Répartir dynamiquement le temps entre lacunes démontrées, prérequis, révision espacée, transfert et objectifs personnels. Ne pas consacrer toute une séance à la dernière erreur ni abandonner les acquis anciens. Respecter le temps disponible ; une interruption de pratique n'est pas un échec.
+
+### 33.11 Explication des décisions
+Toute recommandation importante doit expliquer pourquoi cette compétence est travaillée, quelles observations la justifient, quel aspect précis est visé et comment le progrès sera vérifié. Exemple : « Tu identifies les accords m7 au piano en position fondamentale, mais tes réponses sont moins stables en renversement. Cette séance isole cette difficulté avant un test à l'orgue. » Éviter les jugements vagues et les explications psychologiques non fondées.
+
+### 33.12 Validation du moteur adaptatif
+Tester qu'il ne déclare pas une maîtrise sur trop peu de réponses, ne sur-réagit pas à une mauvaise séance, distingue aides et transfert, réactive les compétences fragiles, évite les répétitions inutiles, respecte les objectifs personnels et différencie score entraîné et généralisation. Les seuils, poids et modèles statistiques restent à calibrer sur des données fiables ; ne pas figer prématurément une formule de score.
+
+### 33.13 Critères d'acceptation
+Chaque décision est justifiable par des preuves ; performance immédiate, stabilité, rétention et transfert sont distincts ; les compétences sont multidimensionnelles ; les données insuffisantes déclenchent une vérification ; le plan peut avancer, ralentir, alterner ou revenir sur une compétence sans pénalité ; les objectifs personnels restent modifiables ; les morceaux importés sont distingués des tests contrôlés ; les seuils sont validés empiriquement avant toute promesse de fiabilité.
