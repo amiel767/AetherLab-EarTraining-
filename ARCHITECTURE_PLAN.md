@@ -1312,3 +1312,230 @@ Ce noyau permet de tester le générateur, le rendu audio, la correction, les in
 
 Cette première bibliothèque définit les comportements attendus et le périmètre du prototype ; elle ne remplace pas les tests auditifs, pédagogiques et techniques nécessaires avant de figer les exercices.
 
+## 29. Custom Exercises — entraînements personnalisés et génération ouverte
+
+### 29.1 Objectif produit
+
+Custom Exercises est un espace de création et de pilotage d'entraînements. Il doit permettre à l'utilisateur de travailler une compétence précise, de combiner plusieurs domaines ou de construire une routine personnelle, sans être enfermé dans les parcours prédéfinis.
+
+Le catalogue livré avec l'application constitue une bibliothèque de modèles et de règles, pas une limite au nombre de séances possibles. Le système doit générer de nouvelles variantes à partir de paramètres musicaux contrôlés, de contraintes pédagogiques et du profil de l'utilisateur.
+
+« Variété sans limite » désigne une capacité d'expansion et de recombinaison, et non une promesse mathématique d'exercices tous uniques ou toujours pertinents. La validité musicale, la progression pédagogique et l'absence d'ambiguïté priment sur la quantité.
+
+### 29.2 Deux niveaux de personnalisation
+
+**A. Réglages rapides**
+
+L'utilisateur choisit une compétence, une difficulté et une durée ou un nombre de questions. Le moteur prend en charge les autres paramètres, en respectant les compétences déjà acquises, les confusions et les objectifs actifs.
+
+**B. Construction avancée**
+
+L'utilisateur peut régler explicitement les paramètres disponibles pour le type d'exercice :
+
+- Compétence(s) et objectif(s) : notes, intervalles, triades, accords de septième, degrés, fonctions, cadences, progressions, rythme, timbres, basse, mélodie et application.
+- Tonalité(s), mode(s), notes de référence et présence/absence de drone.
+- Registre, tessiture, direction mélodique et disposition harmonique.
+- Instruments, timbres, densité, articulation et contexte musical.
+- Tempo, durée, nombre de questions, répétitions et espacement.
+- Difficulté, nombre de distracteurs, aides, notation visible ou masquée.
+- Type de réponse : choix, comparaison, ordre, anticipation, chant/reproduction ou construction.
+- Conditions d'évaluation : avec aides, sans aides, timbre familier ou transfert vers un timbre moins familier.
+
+Les réglages affichés doivent dépendre du modèle choisi. Ne pas montrer des paramètres sans effet sur l'exercice.
+
+### 29.3 Exemples de recettes personnalisées
+
+- « Reconnaître les degrés I à VII en Do majeur avec un drone de tonique, au piano, sans afficher les noms avant ma réponse. »
+- « Distinguer IV et V dans des progressions courtes, dans quatre tonalités, avec piano et orgue. »
+- « Travailler les accords m7 et 7 qui sont souvent confondus, en positions variées et sans fondamentale systématique. »
+- « Identifier la note de basse puis la fonction de l'accord dans une progression gospel. »
+- « Comparer des intervalles harmoniques dans plusieurs registres, sans choix visuel de réponse. »
+- « Faire une séance mixte de 15 minutes : intervalles, degrés, triades et prédiction de résolution. »
+
+Ces formulations sont des exemples d'intention utilisateur. L'interface peut proposer des constructeurs guidés et des recettes préconfigurées ; une saisie en langage naturel pourra être envisagée ultérieurement, mais ne doit pas être une dépendance du MVP.
+
+### 29.4 Reconnaissance des degrés et entraînement harmonique
+
+La reconnaissance des degrés est une compétence centrale, avec des variantes distinctes :
+
+- Degré entendu par rapport à une tonique maintenue.
+- Degré entendu après une référence tonale brève, puis sans drone.
+- Comparaison de deux degrés et distinction de leur stabilité ou attraction.
+- Reconnaissance du degré dans une mélodie, une basse ou une voix intérieure.
+- Identification du degré dans un accord ou une progression.
+- Prédiction du mouvement ou de la résolution probable, sans présenter une seule continuation musicale comme universellement obligatoire.
+- Transposition de la même tâche dans plusieurs tonalités et modes.
+- Reconnaissance des fonctions tonique, prédominante/sous-dominante et dominante en contexte.
+- Distinction entre degré de la fondamentale, qualité de l'accord et fonction harmonique.
+
+Le moteur doit définir clairement la référence tonale utilisée. Une réponse de degré sans tonique perceptible ou établie par le contexte peut être sous-déterminée ; dans ce cas, l'exercice doit fournir une référence ou mesurer une autre compétence.
+
+### 29.5 Générateur de séances et variété contrôlée
+
+Le générateur combine des modèles validés et des paramètres compatibles. Il doit :
+
+- Construire une séance à partir d'un objectif et d'un budget de temps ou de questions.
+- Alterner les tâches selon une logique pédagogique : découverte, discrimination, rappel, application et transfert.
+- Pondérer les exercices selon le profil, les erreurs récurrentes, la stabilité et la rétention différée.
+- Varier tonalités, notes de départ, registres, rythmes, voicings, timbres et contextes sans changer plusieurs facteurs à la fois lorsque cela brouillerait l'évaluation.
+- Éviter les répétitions immédiates et les séries prévisibles.
+- Contrôler l'équilibre des bonnes réponses et des distracteurs.
+- Garantir qu'une génération respecte les règles de validité musicale du modèle.
+- Enregistrer la recette, la version des règles, les paramètres et la graine de génération afin de reproduire une tentative.
+- Séparer les variantes d'apprentissage des variantes utilisées pour vérifier le transfert.
+- Permettre de mettre en pause, reprendre, modifier ou régénérer une séance, en signalant ce qui change.
+
+La variété ne doit jamais devenir de l'aléatoire sans objectif : chaque variation doit servir une compétence identifiée.
+
+### 29.6 Sauvegarde et réutilisation
+
+L'utilisateur doit pouvoir :
+
+- Sauvegarder une recette sous un nom personnel.
+- Dupliquer, modifier, réordonner et supprimer ses recettes.
+- Relancer une recette avec de nouveaux stimuli.
+- Consulter les résultats des séances associées.
+- Épingler les recettes favorites et les ajouter à une routine.
+- Exporter ou partager ultérieurement la définition d'une recette, sans inclure de fichier audio protégé ni de données personnelles par défaut.
+
+Les recettes sauvegardées conservent leurs réglages et leur version. Une évolution du moteur ne doit pas modifier silencieusement le sens d'une ancienne recette.
+
+### 29.7 Garde-fous et mesure
+
+- Distinguer le score d'une séance personnalisée d'une évaluation standardisée : les conditions et la difficulté peuvent différer.
+- Indiquer les paramètres importants qui influencent l'interprétation du résultat.
+- Ne pas présenter un résultat sur un seul type de stimulus comme une maîtrise générale.
+- Détecter les recettes trop faciles, répétitives ou incohérentes et proposer une variation utile.
+- Laisser l'utilisateur contrôler les aides et la difficulté ; l'adaptation automatique reste explicable et désactivable.
+- Les exercices générés doivent passer les mêmes contrôles de validité que les exercices du catalogue officiel.
+
+### 29.8 Critères de validation
+
+- Un utilisateur peut construire et sauvegarder une séance ciblant précisément une confusion.
+- Une même recette peut produire des variantes musicales différentes tout en évaluant la même compétence.
+- Les degrés sont évalués avec une référence tonale explicite et cohérente.
+- Les résultats personnalisés restent séparés des mesures standardisées du profil.
+- Les paramètres incompatibles sont bloqués ou expliqués.
+- Les stimuli et leurs réponses sont reproductibles pour analyser une erreur.
+- Le moteur ne génère pas de questions ambiguës simplement pour augmenter la variété.
+
+## 30. Music Listening Lab — analyse active de musiques personnelles
+
+### 30.1 Vision
+
+Music Listening Lab permet à l'utilisateur d'importer un morceau audio disponible sur son téléphone et de transformer son écoute en activité d'entraînement. L'objectif est de transférer les compétences développées sur les exercices générés vers de la musique réelle, avec ses arrangements, ses timbres, ses changements harmoniques et ses couches simultanées.
+
+Ce module complète les exercices synthétiques ; il ne les remplace pas. Une chanson complète est un signal complexe et ses éléments ne sont pas toujours séparables ou identifiables avec certitude.
+
+### 30.2 Import, accès et confidentialité
+
+- Utiliser le sélecteur de fichiers/document Android pour laisser l'utilisateur choisir explicitement un fichier audio local, sans demander un accès général à toute sa bibliothèque lorsque ce n'est pas nécessaire.
+- Commencer par les formats réellement décodables sur les appareils ciblés ; afficher clairement les formats pris en charge et gérer les erreurs d'import.
+- Ne pas supposer qu'un service de streaming, un fichier protégé par DRM ou une URL distante peut être importé comme un fichier local ordinaire.
+- Traitement local sur l'appareil par défaut, lorsque les capacités techniques le permettent.
+- Aucun envoi automatique d'un morceau personnel vers un serveur ou un service d'IA. Tout traitement distant futur devra être facultatif, expliqué et soumis à un consentement explicite.
+- Ne pas conserver une copie supplémentaire si un accès temporaire au fichier sélectionné suffit. Si l'utilisateur choisit de conserver une copie dans l'application, lui fournir une commande claire de suppression.
+- Ne jamais redistribuer, intégrer au catalogue public ou partager le fichier importé sans autorisation. Le partage éventuel d'une analyse ou d'une recette ne doit pas inclure le morceau lui-même.
+- Respecter les droits d'auteur et les conditions d'utilisation applicables ; le module est conçu pour l'écoute et l'étude personnelles, pas pour contourner des protections.
+
+### 30.3 Modes d'écoute et d'entraînement
+
+**A. Écoute libre et annotée**
+
+L'utilisateur écoute le morceau, navigue dans sa forme d'onde et peut placer des marqueurs sur des moments à réécouter. Il peut nommer ses observations : changement d'accord, entrée de basse, motif mélodique, cadence, instrument, tension ou résolution.
+
+**B. Écoute guidée**
+
+L'application propose une mission ciblée, par exemple :
+- Suivre la basse et repérer ses changements.
+- Repérer les changements harmoniques.
+- Identifier la tonalité ou tester plusieurs hypothèses.
+- Entendre les degrés d'une mélodie par rapport à une référence.
+- Repérer une cadence, une tension ou une résolution.
+- Identifier un motif mélodique et le reproduire.
+- Distinguer les couches instrumentales et leurs rôles.
+- Repérer le rythme, la pulsation, les subdivisions ou les changements de mesure.
+- Prédire la suite d'une phrase ou d'une progression avant de relancer la lecture.
+
+**C. Défi à l'aveugle**
+
+L'application sélectionne une portion du morceau et pose une question avant de révéler les outils visuels ou les hypothèses d'analyse. L'utilisateur répond d'abord à l'oreille, puis peut vérifier et annoter.
+
+**D. Exploration par segments**
+
+L'utilisateur peut sélectionner une région, créer une boucle A/B, répéter un passage, ralentir la lecture et comparer deux moments. Le changement de vitesse doit préserver la hauteur lorsque le traitement le permet ; sinon l'application doit signaler clairement que la hauteur change également.
+
+### 30.4 Outils d'écoute
+
+- Lecture, pause, déplacement dans le morceau et affichage de la durée.
+- Forme d'onde avec sélection de région et marqueurs.
+- Boucle d'un segment et répétition A/B.
+- Réglage de vitesse avec option de préservation de hauteur si disponible.
+- Contrôle de volume et normalisation prudente, sans écrêtage.
+- Métadonnées disponibles (titre, durée, format) sans exiger de métadonnées complètes.
+- Annotations personnelles synchronisées avec la position de lecture.
+- Réécoute d'un passage avec une référence générée par l'Instrument Engine, par exemple une tonique ou un accord de comparaison.
+
+### 30.5 Analyse assistée : capacités et limites
+
+Des outils automatiques pourront proposer des estimations de tempo, pulsation, tonalité, tonal centres, segments, changements harmoniques, notes dominantes ou couches sonores. Chaque résultat doit être présenté comme une hypothèse avec un niveau de confiance ou un état « incertain », jamais comme une vérité garantie.
+
+Points de vigilance :
+
+- La détection d'accords sur un mix complet peut se tromper à cause des inversions, extensions, notes de passage, réverbérations, distorsions, superpositions et accords ambigus.
+- La tonalité estimée peut différer de la tonalité perçue ou changer au cours du morceau.
+- La séparation de sources (voix, basse, batterie, instruments) est une fonction avancée, coûteuse en calcul et potentiellement imparfaite ; elle ne doit pas être une dépendance du premier prototype.
+- Une estimation automatique ne doit jamais servir de seule clé de correction pour un exercice si elle n'a pas été validée.
+- L'utilisateur doit pouvoir corriger, confirmer ou ignorer les annotations automatiques.
+- Quand l'analyse est incertaine, proposer une écoute comparative ou une annotation manuelle plutôt que d'inventer une réponse.
+
+### 30.6 Parcours pédagogique sur un morceau
+
+Un parcours type peut suivre cette séquence :
+
+1. **Écouter :** entendre le morceau sans analyse préalable.
+2. **Observer :** repérer les sections, changements et événements.
+3. **Choisir une mission :** basse, harmonie, mélodie, rythme, timbre ou forme.
+4. **Prédire :** répondre avant de consulter les hypothèses automatiques.
+5. **Vérifier :** comparer avec une référence sonore, une visualisation ou une analyse assistée.
+6. **Décortiquer :** isoler un segment et travailler une relation musicale.
+7. **Transférer :** refaire la tâche sur un autre passage ou un autre morceau.
+8. **Consolider :** relier les découvertes aux compétences du profil et proposer un exercice généré complémentaire.
+
+### 30.7 Lien avec Custom Exercises et le profil
+
+- Une difficulté observée dans le morceau peut générer une recette Custom ciblée, sans supposer que l'analyse automatique a raison.
+- Une compétence maîtrisée dans les exercices synthétiques doit être vérifiée sur des passages réels avant d'être considérée comme transférée.
+- Les résultats du Listening Lab sont identifiés comme contexte « musique réelle importée » et séparés des évaluations standardisées.
+- Le profil peut distinguer réussite sur stimuli contrôlés, réussite sur morceaux personnels et capacité à reproduire ou appliquer ce qui a été entendu.
+- Les morceaux et annotations restent privés ; les statistiques peuvent être conservées sans conserver le fichier audio, selon le choix de l'utilisateur.
+
+### 30.8 Périmètre de réalisation progressif
+
+**Premier prototype :**
+- Import local via le sélecteur Android.
+- Lecture, pause, navigation et forme d'onde.
+- Sélection et boucle d'un segment.
+- Annotations manuelles.
+- Missions guidées sans dépendre d'une extraction automatique parfaite : repérer un changement, suivre la basse à l'oreille, reproduire un motif, comparer deux passages.
+- Génération d'une référence sonore (tonique, intervalle ou accord) pour aider à vérifier une hypothèse.
+
+**Étapes ultérieures :**
+- Estimation du tempo et de la pulsation.
+- Estimation de tonalité et propositions de changements harmoniques.
+- Détection/annotation assistée de segments et de motifs.
+- Ralentissement avec préservation de hauteur.
+- Séparation de sources si la qualité, les performances et les licences des modèles le permettent.
+- Exercices automatiques contextualisés à partir des passages analysés, avec validation et contrôle utilisateur.
+
+### 30.9 Critères de réussite
+
+- L'utilisateur peut importer et étudier un fichier local sans compte ni envoi distant obligatoire.
+- Les commandes de lecture et de boucle sont fiables et réactives.
+- Il peut annoter et retrouver ses observations.
+- Les missions développent une écoute active plutôt qu'une simple consultation de résultats automatiques.
+- Les estimations automatiques sont accompagnées de limites et ne sont jamais présentées comme infaillibles.
+- Les résultats du morceau personnel ne sont pas confondus avec les scores des exercices contrôlés.
+- Le module fonctionne sur des appareils Android ciblés avec une consommation mémoire et batterie acceptable.
+- L'utilisateur garde le contrôle du fichier, de ses annotations et de leur suppression.
+
