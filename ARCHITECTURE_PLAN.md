@@ -1683,3 +1683,160 @@ Tester qu'il ne déclare pas une maîtrise sur trop peu de réponses, ne sur-ré
 
 ### 33.13 Critères d'acceptation
 Chaque décision est justifiable par des preuves ; performance immédiate, stabilité, rétention et transfert sont distincts ; les compétences sont multidimensionnelles ; les données insuffisantes déclenchent une vérification ; le plan peut avancer, ralentir, alterner ou revenir sur une compétence sans pénalité ; les objectifs personnels restent modifiables ; les morceaux importés sont distingués des tests contrôlés ; les seuils sont validés empiriquement avant toute promesse de fiabilité.
+
+## 34. Adaptive Decision & Planning Engine — architecture opérationnelle
+
+### 34.1 Séparer les responsabilités
+Le système adaptatif est composé de modules distincts, afin qu'une erreur d'estimation ne devienne pas automatiquement une mauvaise décision pédagogique :
+1. **Evidence Store** : conserve les tentatives valides, conditions, provenance et historique.
+2. **Skill State Estimator** : estime l'état de chaque compétence et son incertitude à partir des preuves.
+3. **Skill Dependency Graph** : décrit prérequis, dépendances partielles et compétences parallèles.
+4. **Goal & Priority Manager** : combine objectifs déclarés, besoins démontrés et révisions nécessaires.
+5. **Session Planner** : construit une séance réaliste selon le temps, le mode, la charge et les exercices disponibles.
+6. **Exercise Generator** : produit les stimuli conformes à l'objectif et aux contraintes de mesure.
+7. **Outcome Evaluator** : mesure l'effet de la séance et transmet les nouvelles preuves au cycle suivant.
+
+Ces responsabilités ne doivent pas être fusionnées dans un score opaque. Le moteur audio et le moteur d'analyse musicale restent des services séparés.
+
+### 34.2 Boucle de décision
+À chaque préparation de séance et après chaque bloc significatif :
+1. Collecter les nouvelles observations et vérifier leur validité technique.
+2. Mettre à jour les estimations de compétences, leur incertitude et la fraîcheur des preuves.
+3. Repérer les lacunes confirmées, les résultats contradictoires, les compétences fragiles et les objectifs de l'utilisateur.
+4. Déterminer si une courte vérification est nécessaire avant de décider.
+5. Construire les objectifs candidats en tenant compte des dépendances et des possibilités de progression parallèle.
+6. Prioriser et composer une séance réalisable.
+7. Générer des exercices qui mesurent réellement les dimensions ciblées.
+8. Évaluer les résultats, expliquer les changements et préparer la prochaine décision.
+
+Le cycle est continu : il ne dépend pas uniquement de la fin d'un niveau ou d'un chapitre.
+
+### 34.3 Priorisation sans formule prématurée
+Les facteurs de décision comprennent : importance pour l'objectif choisi, niveau de difficulté démontré, confiance dans les preuves, ancienneté de la dernière vérification, risque d'oubli, rôle de prérequis, potentiel de transfert, variété récente, charge cognitive, durée disponible et préférence exprimée.
+
+Ne pas fixer maintenant des coefficients arbitraires ni une formule universelle. Commencer par des règles explicites, testables et traçables ; calibrer ensuite les poids ou modèles à partir de données de validation. Une compétence mal évaluée ne doit pas être classée automatiquement comme faible.
+
+### 34.4 Objectifs personnels et recommandations
+Distinguer :
+- **Objectif choisi** : ce que l'utilisateur veut apprendre ou savoir faire.
+- **Besoin démontré** : ce que les observations indiquent comme lacune.
+- **Recommandation système** : proposition argumentée du moteur.
+- **Contrainte pratique** : temps, disponibilité, mode, fatigue déclarée ou accessibilité.
+
+En cas de conflit, ne pas ignorer silencieusement l'intention de l'utilisateur. Expliquer le compromis et proposer une séance qui respecte autant que possible son objectif tout en intégrant une courte activité de consolidation si elle est pertinente. L'utilisateur peut refuser, reporter ou remplacer la recommandation.
+
+### 34.5 Plan glissant à plusieurs horizons
+Ne pas construire un programme rigide de plusieurs mois. Maintenir :
+- **Prochaine séance** : objectifs, durée estimée, exercices, aides autorisées et critère de réussite.
+- **Cycle court** : quelques séances articulant découverte, pratique ciblée, révision et transfert.
+- **Cap à moyen terme** : compétences et applications musicales visées, avec état et incertitude.
+
+Le plan se recalcule à partir des preuves récentes. Les objectifs à moyen terme restent des directions, pas des promesses de date.
+
+### 34.6 Composition et contraintes de séance
+Le planificateur vérifie les prérequis réellement nécessaires, la disponibilité des exercices et des sons, le temps demandé, les transitions, la diversité des tâches, le niveau de difficulté, les révisions dues et le mode choisi (standard, court, Pocket, Custom ou Listening Lab). Il évite les séances monotones et les changements simultanés de trop nombreuses variables lorsqu'une mesure précise est recherchée.
+
+Prévoir une sortie propre si un exercice, un timbre ou une ressource audio n'est pas disponible : proposer une variante équivalente en indiquant ce qui change, ou reporter la tâche. Ne jamais prétendre avoir testé une dimension qui n'a pas été présentée.
+
+### 34.7 Quand diagnostiquer, pratiquer ou transférer
+- **Diagnostiquer** lorsque les données sont insuffisantes, contradictoires ou techniquement douteuses et que la décision en dépend.
+- **Découvrir** lorsque la compétence ou une de ses dimensions n'a pas encore été enseignée.
+- **Pratiquer de façon ciblée** lorsqu'une difficulté est suffisamment établie.
+- **Réviser** lorsque les preuves deviennent anciennes ou qu'un test différé révèle une fragilité.
+- **Tester la stabilité** lorsque la réussite immédiate semble bonne mais n'a pas été confirmée dans le temps.
+- **Transférer** lorsque les bases nécessaires sont assez solides pour varier les tonalités, registres, timbres, voicings ou contextes.
+- **Explorer** lorsque l'utilisateur privilégie la curiosité ou la pratique libre.
+
+Ces décisions peuvent être combinées dans une même séance, sans imposer une séquence identique à tous.
+
+### 34.8 Anti-boucle et efficacité pédagogique
+Détecter les séances qui répètent les mêmes stimuli ou la même stratégie sans amélioration démontrée. Dans ce cas, changer une dimension pédagogique : référence sonore, contraste, explication, registre, contexte, type de réponse ou difficulté. Ne pas augmenter simplement le volume de questions. Mesurer si la stratégie modifiée améliore la stabilité et le transfert, pas seulement le score immédiat.
+
+### 34.9 Explicabilité, historique et contrôle
+Pour chaque changement important, enregistrer l'état précédent, les nouvelles preuves, la décision, sa confiance, les alternatives écartées et la raison. Présenter une explication courte et compréhensible. Permettre de consulter le plan, modifier les objectifs, remplacer une activité et revenir à un parcours libre. L'utilisateur ne doit pas être enfermé dans une recommandation automatique.
+
+### 34.10 Validation du planificateur
+Évaluer séparément la qualité des recommandations et les performances musicales : pertinence perçue, acceptation/refus, réalisation des séances, progrès par compétence, rétention, transfert, répétitions inutiles, surcharge, diversité des parcours et équité selon niveau, style musical, appareil et qualité audio. Ne pas optimiser uniquement le taux de complétion ou le temps passé.
+
+### 34.11 Critères d'acceptation
+Le moteur distingue estimation, priorisation, planification et génération ; chaque séance est faisable et traçable ; les objectifs de l'utilisateur sont pris en compte ; l'incertitude peut déclencher un diagnostic ciblé ; les plans sont glissants et réversibles ; les recommandations expliquent leur raison ; les stratégies inefficaces sont remplacées ; aucun seuil ou poids non validé n'est présenté comme scientifiquement établi.
+
+
+## 35. Degree Color Modules — étude approfondie et individualisée de chaque degré
+
+### 35.1 Intention pédagogique
+Créer des modules dédiés à chaque degré par rapport à une tonique de référence : I, II, III, IV, V, VI, VII, ainsi que les degrés altérés ou empruntés pertinents selon le parcours (bII, bIII, #IV, bVI, bVII, etc.). L'objectif est de développer une reconnaissance auditive autonome de l'identité et du comportement de chaque degré, et non de mémoriser une étiquette ou une chanson-repère.
+
+Les exemples « 1, 5, 4, 2, b3 » désignent des cibles d'apprentissage distinctes. Le système doit pouvoir proposer un module isolé pour un seul degré, un parcours comparatif entre plusieurs degrés et des exercices personnalisés centrés sur les confusions réelles.
+
+### 35.2 Distinguer degré mélodique, note de basse et fonction harmonique
+Ne jamais traiter ces notions comme interchangeables :
+- **Degré mélodique** : hauteur entendue relativement à la tonique, dans une ligne mélodique.
+- **Degré de basse** : note de basse entendue relativement à la tonique, éventuellement sous un accord.
+- **Accord construit sur un degré** : qualité et renversement de l'accord dont la fondamentale est ce degré.
+- **Fonction harmonique** : rôle de l'accord dans le contexte et la progression ; elle ne se déduit pas toujours du seul chiffre du degré.
+
+Chaque module précise laquelle de ces dimensions est entraînée. Les combiner ensuite dans des tâches intégrées, sans ambiguïté sur la réponse attendue.
+
+### 35.3 Parcours interne d'un module
+Un module de degré peut suivre ces étapes, adaptées aux résultats réels :
+1. **Ancrage tonal** : établir une tonique claire, la faire entendre et la conserver en mémoire ; utiliser un drone si nécessaire.
+2. **Découverte sensorielle** : écouter le degré dans plusieurs positions et relations musicales, sans imposer immédiatement une terminologie.
+3. **Contrastes ciblés** : comparer le degré cible à ceux avec lesquels il est souvent confondu.
+4. **Discrimination** : identifier le degré dans des stimuli contrôlés, d'abord avec aides puis sans aides.
+5. **Rappel actif** : produire, chanter, jouer ou nommer le degré sans choix de réponse, selon les capacités et périphériques disponibles.
+6. **Comportement musical** : écouter son mouvement vers la tonique, ses résolutions possibles, sa stabilité ou sa tension dans un contexte donné.
+7. **Transfert** : changer de tonalité, octave, direction, timbre, registre, rythme et contexte harmonique.
+8. **Rétention** : retester après un délai sur des stimuli nouveaux.
+
+Les étapes ne sont ni obligatoirement linéaires ni toutes nécessaires à chaque séance.
+
+### 35.4 Étudier la couleur sans en faire une vérité universelle
+La « couleur » d'un degré est une expérience auditive à explorer, pas une émotion universelle ni une propriété isolée du contexte. Des mots comme stable, ouvert, suspendu, lumineux, sombre, tendu ou attiré peuvent servir de repères personnels ou de portes d'entrée, mais doivent être confrontés à l'écoute et reliés à des faits musicaux : distance à la tonique, mouvement mélodique, note de basse, accord sous-jacent, mode, résolution et contexte.
+
+L'application peut laisser l'utilisateur choisir ou annoter ses propres associations sensorielles. Elle ne doit pas imposer qu'un degré signifie toujours une émotion précise.
+
+### 35.5 Variations et conditions d'écoute
+Pour chaque degré, prévoir des variations contrôlées :
+- tonalités et hauteurs de tonique différentes ;
+- plusieurs octaves et registres ;
+- mouvement ascendant, descendant, répété ou tenu ;
+- note seule, drone + note, mélodie, basse ou accord ;
+- timbres de référence puis piano, EP, guitare, orgue, basse, cordes et synthés disponibles ;
+- pulsation, rythme et placement différents ;
+- contexte tonal clair, progression, cadence ou extrait musical ;
+- réponse avec choix, réponse libre, chant ou jeu lorsque le microphone ou l'entrée instrumentale sont fiables.
+
+Ne changer qu'un nombre limité de paramètres à la fois pendant les exercices de diagnostic afin de savoir ce qui explique une réussite ou une erreur. Le transfert avancé peut ensuite varier plusieurs paramètres.
+
+### 35.6 Modules de contraste et confusions
+Permettre des séances comparatives telles que I vs V, IV vs V, II vs IV, II vs VI, III vs bIII, VII vs bVII, ou toute paire identifiée dans le profil. Ces exemples ne constituent pas une liste universelle de difficultés : les confusions sont estimées à partir des réponses de chaque utilisateur.
+
+Le moteur doit également distinguer une confusion de degré d'une difficulté à retenir la tonique, d'un problème de registre, de timbre, de mémoire, de qualité audio ou de compréhension de la consigne. Si l'ancrage tonal est instable, le module revient à l'établissement de la tonique au lieu de conclure que tous les degrés sont mal reconnus.
+
+### 35.7 Reconnaissance par fonction et résolution
+Après la reconnaissance isolée, faire entendre les degrés dans leur comportement musical : maintien, départ, approche de la tonique, résolution, mouvement vers un autre degré, préparation d'accord et rôle dans une progression. Proposer des expériences où l'utilisateur anticipe la suite, compare plusieurs résolutions ou joue une ligne d'accompagnement.
+
+Ne pas réduire la fonction à une règle simpliste : le comportement dépend du mode, de l'harmonie, de la conduite des voix et du contexte.
+
+### 35.8 Personnalisation et planification adaptative
+Chaque degré possède son propre état multidimensionnel dans le profil : reconnaissance mélodique, basse, rappel libre, stabilité de la tonique, comportement/résolution, reconnaissance en contexte, transfert et rétention. Un utilisateur peut être avancé sur I et V mais débutant sur II ou bIII ; le moteur ne doit pas imposer un niveau global unique.
+
+Le planificateur peut :
+- créer un module ciblé sur un degré précis ;
+- comparer deux ou plusieurs degrés ;
+- reprendre uniquement une dimension fragile (par exemple bIII en basse, mais pas en mélodie) ;
+- varier les tonalités ou timbres sans réenseigner ce qui est déjà solide ;
+- alterner modules dédiés et musique réelle ;
+- retester plus tard et modifier les priorités selon les preuves.
+
+Les degrés non encore évalués restent « non évalués », jamais automatiquement faibles.
+
+### 35.9 Contenu de chaque module et générateur
+Un module contient une définition de la cible, les prérequis, les stimuli autorisés, les contrastes pertinents, les étapes possibles, les réponses acceptées, les critères de validité, les variantes de transfert et les tests différés. Le générateur doit conserver une référence tonale cohérente et garantir que la réponse possède une vérité de référence calculable. Il doit éviter les stimuli ambigus, les accords ou contextes qui rendent plusieurs réponses plausibles et les indices visuels ou sonores qui révèlent la réponse.
+
+Les recettes d'exercices sont versionnées et reproductibles pour permettre de comparer les performances. Les exercices personnalisés ne sont pas automatiquement assimilés aux évaluations standardisées.
+
+### 35.10 Critères d'acceptation
+L'utilisateur peut travailler un degré seul ou en comparaison ; le système distingue degré mélodique, degré de basse, accord sur degré et fonction ; les couleurs sensorielles sont explorées sans être présentées comme universelles ; chaque degré évolue indépendamment dans le profil ; les exercices couvrent découverte, contraste, rappel, comportement, transfert et rétention ; les confusions ciblées sont justifiées par les preuves ; les tonalités et timbres varient sans ambiguïté de réponse ; la reconnaissance est testée sur des stimuli nouveaux et différés.
+
