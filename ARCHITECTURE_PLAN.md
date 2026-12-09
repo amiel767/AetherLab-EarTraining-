@@ -710,3 +710,27 @@ Prévoir notamment :
 
 Les mascottes deviennent un élément transversal du système UX et du langage visuel d'EarTraining. Elles doivent renforcer l'attachement à l'application et rendre l'apprentissage vivant, sans infantiliser le contenu musical ni compromettre la qualité de l'entraînement auditif.
 
+### Précision visuelle du troisième coach — créature-esprit chromatique
+
+Les deux images de référence fournies par l'utilisateur précisent fortement la conception de l'esprit musical :
+
+- Petite créature compacte, non humanoïde, à mi-chemin entre un animal stylisé et un esprit.
+- Silhouette très simple, immédiatement reconnaissable, pouvant évoquer un petit chat stylisé sans devoir être un chat réaliste.
+- Grandes formes lisibles, oreilles pointues possibles, queue expressive et surtout de très grands yeux capables de porter l'essentiel des émotions.
+- Graphisme 2D stylisé, aplats de couleur et contours/silhouette nets ; éviter les détails anatomiques, textures réalistes et ornements superflus.
+- Les références servent à comprendre la simplicité de la silhouette et son expressivité, pas à reproduire exactement un personnage existant.
+
+#### Couleur évolutive
+
+La créature doit pouvoir changer de couleur de manière visible et fluide, avec une inspiration générale des âmes colorées du film *Soul* :
+
+- La couleur du personnage peut évoluer selon son état expressif, son énergie et le contexte musical.
+- Les changements peuvent être doux ou plus marqués selon l'événement : découverte, curiosité, écoute attentive, tension, détente, surprise, réussite ou célébration.
+- La couleur peut être accompagnée d'une légère variation de luminosité ou d'un halo discret, sans rendre l'effet lumineux obligatoire ni surcharger le dessin.
+- Définir une palette cohérente et une logique de transition pour éviter des changements arbitraires ou purement décoratifs.
+- La couleur ne doit jamais servir d'indice involontaire sur la bonne réponse pendant un exercice ou une évaluation.
+
+La créature peut aussi adopter des poses musicales — jouer d'un instrument, battre la mesure, danser ou effectuer de petites chorégraphies — tout en conservant une silhouette simple et une animation lisible.
+
+Cette précision complète la direction artistique de la section 26 : l'esprit musical est une mascotte chromatique, minimaliste et extrêmement expressive, distincte des deux coachs humains.
+
