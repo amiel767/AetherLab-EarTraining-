@@ -920,3 +920,395 @@ Les seuils numériques définitifs restent à définir après prototypage et col
 
 Cette architecture est une première proposition de curriculum. Elle doit être confrontée à des scénarios d'apprentissage réels avant de devenir la spécification pédagogique définitive.
 
+## 28. Catalogue d'exercices — intervalles et accords
+
+**Statut : catalogue fonctionnel initial, à prototyper et à valider.** Cette section décrit les premières familles d'exercices que le moteur devra pouvoir générer. Les identifiants sont stables afin de faciliter leur référence dans les futurs écrans, données, tests et outils d'analyse. Les exemples de séquences ne constituent pas encore un programme de leçons définitif.
+
+### 28.1 Contrat commun à tous les exercices
+
+Chaque exercice généré doit être une instance vérifiable d'un modèle d'exercice. Il ne suffit pas de choisir aléatoirement des notes ou un fichier audio.
+
+Chaque modèle doit définir :
+
+- **Identifiant et version :** identifiant stable, version du modèle et domaine de compétence.
+- **Objectif :** capacité auditive précise que l'exercice cherche à développer ou évaluer.
+- **Prérequis :** notions nécessaires, ou niveau de guidage à prévoir si elles ne sont pas encore acquises.
+- **Consigne :** instruction courte, compréhensible et adaptée au mode de pratique.
+- **Recette du stimulus :** paramètres musicaux et règles de génération du son.
+- **Réponse attendue :** réponse canonique, variantes acceptées et logique de correction explicite.
+- **Interaction :** choix, comparaison, réponse libre, clavier, reproduction ou autre action.
+- **Aides :** répétition, référence tonale, représentation visuelle, choix proposés ou explication ; chaque aide utilisée doit être enregistrée.
+- **Variantes :** dimensions que le moteur peut modifier sans changer l'objectif de l'exercice.
+- **Feedback :** réaction immédiate, explication éventuelle et possibilité de réécoute.
+- **Mesures :** exactitude, temps de réponse, nombre de réécoutes, aides utilisées, hésitations et erreurs typiques.
+- **Conditions de validité :** contrôles empêchant un stimulus ambigu, inaudible, trop masqué ou incompatible avec la consigne.
+
+Le moteur doit séparer le **contenu musical** de sa **réalisation sonore** : une même question musicale peut être rendue par plusieurs instruments, tandis que la réponse attendue reste identique.
+
+### 28.2 Famille A — intervalles, hauteur et relations entre notes
+
+Le parcours des intervalles doit progresser de l'écoute d'une différence vers la reconnaissance autonome, puis vers la réutilisation dans des contextes musicaux. Il ne doit pas présupposer l'oreille absolue : la plupart des exercices portent sur des relations entre sons, pas sur l'identification d'une note sans référence.
+
+#### INT-001 — Même note ou note différente
+
+- **Objectif :** détecter une répétition ou un changement de hauteur.
+- **Stimulus :** deux notes successives, avec timbre et durée contrôlés.
+- **Action :** répondre « identiques » ou « différentes ».
+- **Progression :** commencer par des écarts nets, puis rapprocher les hauteurs ; faire varier le registre et, dans une étape séparée, le timbre.
+- **Vérification :** éviter que le changement de timbre, de volume ou d'enveloppe sonore soit le seul indice de réponse.
+- **Confusions suivies :** tendance à déclarer différentes deux notes identiques rendues par des sons différents ; difficulté avec les petits écarts.
+
+#### INT-002 — Direction mélodique
+
+- **Objectif :** entendre si la seconde note monte, descend ou reste identique.
+- **Stimulus :** deux notes jouées successivement.
+- **Action :** choisir ascendant, descendant ou stable.
+- **Progression :** utiliser d'abord des écarts faciles à percevoir, puis réduire l'écart et varier les registres.
+- **Extension :** demander de reproduire le mouvement avec la voix ou une interface de notes lorsque cette interaction est disponible.
+- **Confusions suivies :** inversion du sens, confusion entre répétition et petit mouvement.
+
+#### INT-003 — Comparer la taille de deux intervalles
+
+- **Objectif :** comparer des distances auditives sans exiger leur nom.
+- **Stimulus :** deux intervalles successifs, présentés avec des départs contrôlés.
+- **Action :** dire lequel est le plus large, ou s'ils ont la même taille.
+- **Progression :** commencer avec des distances très contrastées, puis utiliser des intervalles voisins.
+- **Garde-fou :** neutraliser les différences de volume, de durée et de registre qui pourraient donner un indice non pertinent.
+- **Confusions suivies :** jugement fondé sur la hauteur finale plutôt que sur la distance parcourue.
+
+#### INT-004 — Intervalles mélodiques : discrimination identique ou différente
+
+- **Objectif :** reconnaître si deux mouvements mélodiques ont la même distance.
+- **Stimulus :** deux paires de notes jouées l'une après l'autre ; la seconde paire peut être transposée.
+- **Action :** répondre identique ou différent.
+- **Progression :** commencer avec le même registre et la même direction, puis introduire transposition, directions différentes et timbres variés.
+- **Garde-fou :** une transposition ne doit pas transformer une réponse identique en réponse différente ; la tâche porte sur la relation, pas sur la hauteur absolue.
+
+#### INT-005 — Intervalle mélodique à reconnaître
+
+- **Objectif :** associer une relation entendue à une catégorie d'intervalle.
+- **Stimulus :** deux notes successives, ascendantes ou descendantes.
+- **Action :** sélectionner ou nommer l'intervalle.
+- **Progression :** démarrer avec un petit ensemble de catégories clairement différenciées ; élargir ensuite aux intervalles voisins et aux octaves composées.
+- **Aides graduelles :** choix limités au début, puis réponse libre ou rappel sans liste.
+- **Confusions suivies :** catégories voisines, dépendance à une seule mélodie de référence, réussite uniquement dans une direction.
+
+#### INT-006 — Intervalle harmonique à reconnaître
+
+- **Objectif :** identifier la relation entre deux notes entendues simultanément.
+- **Stimulus :** deux notes simultanées, avec registre, durée et équilibre des voix contrôlés.
+- **Action :** choisir ou nommer l'intervalle.
+- **Progression :** commencer avec des intervalles suffisamment séparés et lisibles ; rapprocher ensuite les registres et varier les renversements de registre.
+- **Garde-fou :** éviter les sons trop denses ou les timbres qui masquent une des deux notes. Le volume relatif des notes doit rester contrôlé.
+- **Confusions suivies :** confusion entre intervalle mélodique et harmonique, écoute de la note supérieure seulement ou de la note inférieure seulement.
+
+#### INT-007 — Identifier avec et sans note de référence
+
+- **Objectif :** distinguer la reconnaissance relative avec ancrage de la reconnaissance sans aide de référence.
+- **Stimulus :** un intervalle précédé, dans la variante guidée, d'une note ou d'un drone de référence.
+- **Action :** identifier la relation, puis refaire une tâche comparable sans référence.
+- **Progression :** retirer progressivement la référence, sans confondre cette progression avec un test d'oreille absolue.
+- **Mesure :** enregistrer explicitement la condition « référence présente » ou « référence absente ».
+
+#### INT-008 — Reconnaître un intervalle dans une courte mélodie
+
+- **Objectif :** repérer une relation connue au milieu d'une phrase musicale.
+- **Stimulus :** motif de quelques notes contenant un intervalle cible, avec possibilité de distracteurs.
+- **Action :** identifier le mouvement ou l'intervalle demandé, éventuellement en choisissant sa position.
+- **Progression :** motif court et isolé, puis phrase plus longue, rythme varié et notes de contexte.
+- **Garde-fou :** le rythme ou l'articulation ne doit pas suffire à deviner la réponse si l'objectif est la hauteur.
+
+#### INT-009 — Intervalles sur drone et repère tonal
+
+- **Objectif :** percevoir les relations d'une note ou d'un intervalle avec un centre tonal.
+- **Stimulus :** drone stable de référence, suivi d'une note ou d'un intervalle.
+- **Action :** comparer la sensation de stabilité, de tension ou de mouvement, puis identifier la relation demandée lorsque le vocabulaire est introduit.
+- **Progression :** exploration libre guidée, comparaison de quelques relations, puis identification sans affichage des noms.
+- **Garde-fou :** les qualificatifs sensoriels servent de descriptions personnelles ou de repères exploratoires, pas de propriétés universelles imposées.
+
+#### INT-010 — Rappel et reproduction d'intervalles
+
+- **Objectif :** retrouver activement une relation entendue.
+- **Stimulus :** note de départ ou motif court, suivi d'une demande de reproduction.
+- **Action :** chanter, fredonner, jouer sur un clavier virtuel ou sélectionner les notes reproduites, selon les capacités disponibles.
+- **Variantes :** reproduction avec référence, sans référence, après un délai, ou après une courte activité distractrice.
+- **Microphone :** toute analyse vocale doit être optionnelle, expliquée et soumise à une politique de confidentialité distincte ; une alternative sans enregistrement doit exister.
+- **Mesure :** ne pas confondre justesse de reproduction et capacité à nommer l'intervalle.
+
+#### INT-011 — Transfert d'intervalle entre timbres et registres
+
+- **Objectif :** vérifier que la compétence ne dépend pas d'un son ou d'une octave connus.
+- **Stimulus :** intervalle déjà étudié, rendu par un timbre ou dans un registre différent.
+- **Action :** réaliser une tâche de comparaison ou d'identification déjà maîtrisée dans un contexte familier.
+- **Progression :** varier un paramètre à la fois, puis plusieurs paramètres lorsque le niveau le permet.
+- **Garde-fou :** les nouveaux timbres doivent rester suffisamment lisibles et ne pas modifier la relation musicale cible.
+
+#### INT-012 — Identifier une note avec référence (extension distincte)
+
+- **Objectif :** retrouver une hauteur à partir d'une référence donnée, sans supposer l'oreille absolue.
+- **Stimulus :** note d'ancrage puis note cible, ou drone et note cible.
+- **Action :** trouver la note cible sur un clavier, parmi des choix ou par reproduction.
+- **Statut :** extension du parcours de hauteur ; ne doit pas être confondue avec la reconnaissance d'intervalles ni devenir un prérequis universel pour l'entraînement relatif.
+
+### 28.3 Progression proposée pour les intervalles
+
+| Niveau fonctionnel | Exercices dominants | Ce qui est vérifié |
+|---|---|---|
+| Écoute initiale | INT-001, INT-002 | Détecter un changement et sa direction |
+| Discrimination | INT-003, INT-004 | Comparer des distances et des relations |
+| Reconnaissance | INT-005, INT-006 | Identifier les intervalles mélodiques et harmoniques |
+| Référence et contexte | INT-007, INT-008, INT-009 | Utiliser une référence puis reconnaître en contexte |
+| Rappel et application | INT-010 | Reproduire une relation entendue |
+| Transfert | INT-011 | Généraliser à des timbres et registres variés |
+| Extension de hauteur | INT-012 | Retrouver une note avec un ancrage |
+
+Cette progression peut être réorganisée par le moteur adaptatif : un utilisateur expérimenté peut passer les premières étapes après diagnostic, et une confusion récurrente peut ramener temporairement à une activité de discrimination.
+
+### 28.4 Famille B — accords, qualités, renversements et voicings
+
+Le parcours des accords doit séparer plusieurs questions souvent mélangées : entendre qu'il y a plusieurs notes, reconnaître une qualité, retrouver la fondamentale, distinguer un renversement, comprendre un voicing et reconnaître une fonction dans un contexte. Un exercice ne doit pas demander tout cela à la fois sans l'avoir explicitement annoncé.
+
+#### CHD-001 — Son unique ou accord
+
+- **Objectif :** différencier une note seule d'une superposition simultanée de plusieurs notes.
+- **Stimulus :** note isolée ou accord simple, avec durée et niveau sonore contrôlés.
+- **Action :** répondre « note » ou « plusieurs notes ».
+- **Progression :** commencer par des accords ouverts et lisibles ; introduire ensuite des voicings plus serrés.
+- **Garde-fou :** éviter qu'un simple niveau sonore plus élevé révèle les accords.
+
+#### CHD-002 — Même accord ou accord différent
+
+- **Objectif :** détecter si deux événements harmoniques conservent la même identité ou changent.
+- **Stimulus :** deux accords successifs ; la variante peut conserver la qualité en changeant de fondamentale, ou conserver la fondamentale en changeant de qualité. Ces deux objectifs doivent être distingués.
+- **Action :** répondre identique ou différent selon la consigne explicite.
+- **Progression :** commencer avec une dimension modifiée à la fois ; proposer ensuite des variations de registre et de voicing.
+- **Garde-fou :** ne pas mélanger « même qualité » et « même accord exact » dans une seule réponse.
+
+#### CHD-003 — Explorer et comparer les couleurs des triades
+
+- **Objectif :** apprendre à entendre les contrastes entre triades sans exiger immédiatement leur nom.
+- **Stimulus :** triades majeures, mineures, diminuées et augmentées, dans des conditions contrôlées.
+- **Action :** écouter, comparer et décrire librement ou choisir un contraste demandé.
+- **Progression :** présenter d'abord deux catégories, puis élargir le nombre de catégories.
+- **Feedback :** faire réécouter les deux exemples et attirer l'attention sur la différence pertinente, sans imposer un adjectif émotionnel universel.
+
+#### CHD-004 — Reconnaissance de la qualité d'une triade
+
+- **Objectif :** identifier majeure, mineure, diminuée ou augmentée.
+- **Stimulus :** triade dont la fondamentale, le registre et le voicing sont générés de façon contrôlée.
+- **Action :** sélectionner la qualité, puis répondre sans liste lorsque la compétence progresse.
+- **Progression :** deux qualités contrastées, trois qualités, puis les quatre ; introduire ensuite des voicings et tonalités variés.
+- **Confusions suivies :** catégories proches, dépendance à une seule disposition, confusion entre qualité et hauteur globale de l'accord.
+
+#### CHD-005 — Distinguer la fondamentale et la qualité
+
+- **Objectif :** séparer l'identification de la fondamentale de celle de la qualité.
+- **Stimulus :** accord avec ou sans fondamentale renforcée à la basse, selon la variante.
+- **Action :** répondre à une seule question à la fois : « quelle qualité ? » ou « quelle fondamentale ? ».
+- **Progression :** fondamentale clairement audible, puis basse moins évidente et contexte harmonique.
+- **Garde-fou :** la fondamentale ne doit pas être déduite uniquement de la note la plus grave si l'exercice porte sur un renversement.
+
+#### CHD-006 — Reconnaître les renversements
+
+- **Objectif :** entendre la position de l'accord et le mouvement de sa basse sans confondre cela avec sa qualité.
+- **Stimulus :** même triade présentée à l'état fondamental, premier renversement ou deuxième renversement.
+- **Action :** identifier la position, ou dire si deux versions ont la même qualité mais une basse différente.
+- **Progression :** une qualité et une tonalité au départ ; augmenter ensuite les qualités et les registres.
+- **Mesure :** suivre séparément la reconnaissance de qualité et celle du renversement.
+
+#### CHD-007 — Reconnaître une qualité dans plusieurs voicings
+
+- **Objectif :** reconnaître l'identité harmonique lorsque l'espacement et l'ordre des notes changent.
+- **Stimulus :** même accord dans plusieurs dispositions : serrée, ouverte, doublée, répartie entre registres.
+- **Action :** identifier la qualité ou comparer deux voicings.
+- **Progression :** formes simples, puis dispositions plus espacées et doublées.
+- **Garde-fou :** contrôler les notes doublées et les omissions ; la clé de réponse doit refléter exactement les notes réellement présentes.
+
+#### CHD-008 — Distinguer les accords de septième
+
+- **Objectif :** reconnaître les principales qualités d'accords de quatre sons.
+- **Stimulus :** familles introduites progressivement : maj7, dominante 7, m7, demi-diminué et diminué 7 selon le niveau.
+- **Action :** discriminer d'abord deux qualités, puis identifier parmi plusieurs possibilités.
+- **Progression :** les contrastes proches sont introduits après une familiarisation séparée avec chaque famille.
+- **Confusions suivies :** maj7 / dominante 7, m7 / demi-diminué, demi-diminué / diminué 7, selon les familles effectivement étudiées.
+
+#### CHD-009 — Laboratoire de confusions d'accords
+
+- **Objectif :** corriger une confusion personnelle détectée par plusieurs essais.
+- **Stimulus :** paire ciblée, par exemple maj7 / dominante 7, rendue dans des conditions comparables.
+- **Action :** comparaison A/B, discrimination, identification, puis rappel sans choix.
+- **Progression :** contraste clair, variations de voicing, déplacement de tonalité, contexte et timbre, puis test différé.
+- **Règle :** ne sélectionner une confusion comme difficulté personnelle qu'à partir de données suffisantes ; une erreur isolée ne suffit pas.
+
+#### CHD-010 — Extensions et tensions
+
+- **Objectif :** distinguer les extensions et altérations ajoutées à une structure connue.
+- **Stimulus :** accord de référence et variante comportant une note ajoutée, modifiée ou altérée.
+- **Action :** détecter le changement, puis identifier la famille de tension lorsque le niveau le permet.
+- **Progression :** comparaison avec une seule note modifiée, puis voicings plus complexes et tensions multiples.
+- **Garde-fou :** annoncer si l'exercice porte sur la détection d'un changement ou sur l'identification théorique de l'extension ; ces objectifs sont différents.
+
+#### CHD-011 — Accords sans fondamentale explicite
+
+- **Objectif :** reconnaître une structure harmonique dont la fondamentale n'est pas jouée.
+- **Stimulus :** voicing rootless contrôlé, avec ou sans contexte de basse ou de progression.
+- **Action :** identifier la qualité ou déduire la fonction selon le contexte demandé.
+- **Progression :** introduction après maîtrise des qualités et voicings de base.
+- **Garde-fou :** un voicing isolé peut permettre plusieurs interprétations ; fournir le contexte nécessaire ou accepter plusieurs analyses musicales valides.
+
+#### CHD-012 — Reconnaître un accord dans une progression
+
+- **Objectif :** retrouver une qualité ou un changement harmonique au sein d'un contexte tonal.
+- **Stimulus :** courte progression avec accords précédents et suivants contrôlés.
+- **Action :** identifier l'accord cible, son changement de qualité ou son rôle selon la consigne.
+- **Progression :** progression lente et claire, puis contexte plus musical, voicings variés et basses moins explicites.
+- **Garde-fou :** distinguer l'identification d'une qualité de l'identification d'une fonction ; un même accord peut remplir des rôles différents selon le contexte.
+
+#### CHD-013 — Comparer deux progressions ou deux résolutions
+
+- **Objectif :** entendre les différences entre deux enchaînements harmoniques.
+- **Stimulus :** deux progressions partageant une partie du matériau mais différant sur un accord, un voicing ou une résolution.
+- **Action :** identifier si elles sont identiques, où elles diffèrent ou laquelle satisfait la consigne.
+- **Progression :** une différence localisée, puis plusieurs événements et contextes plus longs.
+
+#### CHD-014 — Rappel et reconstruction d'accords
+
+- **Objectif :** reconstruire une structure entendue plutôt que la reconnaître parmi des choix.
+- **Stimulus :** accord joué puis masqué, ou référence de fondamentale suivie d'une demande de construction.
+- **Action :** sélectionner les notes sur un clavier, construire l'accord, le chanter ou le jouer si le matériel le permet.
+- **Progression :** triades simples, renversements, septièmes, puis voicings.
+- **Mesure :** distinguer reconstruction correcte, qualité reconnue et reproduction approximative.
+
+#### CHD-015 — Transfert des accords entre timbres
+
+- **Objectif :** vérifier que l'utilisateur reconnaît une qualité au-delà du son instrumental familier.
+- **Stimulus :** même famille d'accords rendue par piano, EP, guitare, orgue, pad ou autres timbres validés.
+- **Action :** réaliser une tâche de reconnaissance déjà entraînée.
+- **Progression :** timbres familiers, puis timbres moins familiers ; varier un paramètre à la fois avant de combiner timbre, registre et voicing.
+- **Garde-fou :** aucun timbre ne doit être systématiquement associé à une seule réponse.
+
+### 28.5 Progression proposée pour les accords
+
+| Niveau fonctionnel | Exercices dominants | Ce qui est vérifié |
+|---|---|---|
+| Premiers contrastes | CHD-001, CHD-002 | Entendre une superposition et détecter un changement |
+| Découverte des qualités | CHD-003 | Explorer les couleurs sans pression de nomenclature |
+| Triades | CHD-004, CHD-005 | Reconnaître qualité et fondamentale séparément |
+| Structure et voicings | CHD-006, CHD-007 | Distinguer renversement et disposition |
+| Septièmes | CHD-008 | Identifier et différencier les familles |
+| Confusions personnelles | CHD-009 | Corriger les contrastes difficiles |
+| Extensions | CHD-010, CHD-011 | Entendre tensions et structures sans fondamentale |
+| Contexte harmonique | CHD-012, CHD-013 | Reconnaître dans les progressions |
+| Rappel et transfert | CHD-014, CHD-015 | Reconstruire et généraliser |
+
+### 28.6 Règles musicales de validité et d'absence d'ambiguïté
+
+Ces règles sont essentielles pour éviter qu'un exercice prétende mesurer une capacité qu'il ne peut pas isoler.
+
+- **Hauteur absolue et intervalle relatif :** ne pas demander d'identifier une note absolue lorsqu'aucune référence n'est fournie et que l'exercice vise l'écoute relative. Les deux compétences doivent être séparées.
+- **Direction et taille :** le sens montant ou descendant ne doit pas être confondu avec la taille de l'intervalle.
+- **Mélodique et harmonique :** une relation jouée successivement et la même relation jouée simultanément sont deux tâches différentes ; leurs résultats sont enregistrés séparément.
+- **Enharmonie :** en tempérament égal, certains intervalles écrits différemment peuvent sonner à la même hauteur (par exemple seconde augmentée et tierce mineure). Un exercice purement auditif ne peut pas toujours départager leur orthographe. La correction doit alors accepter l'équivalence sonore, ou fournir un contexte tonal/noté si l'objectif porte sur l'orthographe musicale.
+- **Qualité et fondamentale :** reconnaître « majeur » ne signifie pas connaître la note fondamentale ; ces résultats doivent être mesurés séparément.
+- **Qualité et inversion :** un renversement conserve la qualité de l'accord tout en changeant la basse ; ne pas considérer ce changement comme un changement de qualité.
+- **Voicing et identité harmonique :** une disposition différente ne constitue pas automatiquement un accord différent.
+- **Accord rootless :** sans fondamentale ni contexte, plusieurs analyses peuvent être possibles ; l'exercice doit définir les interprétations acceptées.
+- **Fonction harmonique :** la fonction dépend du contexte tonal et de la progression, pas uniquement du nom de l'accord isolé.
+- **Timbre :** les différences de timbre ne doivent pas révéler la réponse ni modifier la catégorie musicale attendue.
+
+### 28.7 Génération contrôlée des stimuli
+
+Le générateur doit construire les stimuli à partir d'une représentation musicale explicite, puis demander au moteur audio de la rendre.
+
+Pour les intervalles, les paramètres pertinents incluent notamment :
+- notes de départ et d'arrivée ;
+- distance et orthographe si elle est pertinente ;
+- direction ascendante, descendante ou simultanée ;
+- registre et octave ;
+- durée, articulation et espacement ;
+- référence tonale présente ou absente ;
+- timbre et niveau sonore ;
+- contexte isolé ou motif musical.
+
+Pour les accords, les paramètres pertinents incluent notamment :
+- fondamentale et qualité ;
+- notes réellement présentes ;
+- renversement et note de basse ;
+- voicing, espacement, doublures et omissions ;
+- registre et durée ;
+- contexte isolé ou progression ;
+- timbre et équilibre des voix.
+
+Chaque génération doit produire une clé de réponse calculée à partir de la structure musicale, et non déduite du nom du fichier audio ou d'une position de réponse dans l'interface.
+
+Le générateur doit aussi :
+- pouvoir reproduire exactement un stimulus pour analyser une erreur ou comparer une réécoute ;
+- éviter les répétitions trop proches et les biais de séquence ;
+- contrôler la distribution des bonnes réponses et des distracteurs ;
+- enregistrer la graine et les paramètres nécessaires à la reproductibilité ;
+- vérifier que les choix proposés sont musicalement plausibles et non ambigus ;
+- produire des stimuli de validation différents de ceux utilisés pour l'apprentissage.
+
+### 28.8 Données à enregistrer pour chaque tentative
+
+En plus du résultat correct ou incorrect, chaque tentative doit conserver au minimum :
+
+- identifiant et version du modèle d'exercice ;
+- identifiant de la compétence ciblée ;
+- stimulus généré et paramètres musicaux pertinents ;
+- réponse attendue et réponse fournie ;
+- moment de présentation et temps de réponse ;
+- nombre de réécoutes et répétitions ;
+- aides affichées ou utilisées ;
+- mode de réponse et représentation visuelle active ;
+- timbre, registre, tonalité et contexte ;
+- type d'erreur lorsqu'une confusion connue peut être identifiée ;
+- conditions techniques utiles à l'interprétation (interruption audio, latence anormale ou stimulus non joué correctement).
+
+Les données techniques ne doivent pas être interprétées comme des erreurs musicales : si l'audio n'a pas été joué correctement, la tentative doit pouvoir être invalidée ou exclue des métriques.
+
+### 28.9 Règles de feedback et rôle des coachs
+
+- Pendant une étape « Feel », laisser d'abord écouter et comparer avant d'afficher les noms théoriques.
+- Après une réponse, donner un feedback lié à l'objectif précis de l'exercice ; éviter un simple « correct / incorrect » sans information utile.
+- Lors d'une erreur, proposer si pertinent une réécoute contrastée ou une comparaison ciblée.
+- Révéler progressivement les explications : perception, relation musicale, puis nomenclature.
+- Le coach à l'écran peut encourager ou poser une question, mais ne doit pas annoncer la bonne réponse avant la tentative.
+- Pendant une évaluation autonome, réduire ou neutraliser les interventions qui pourraient fournir des indices.
+- Les animations, expressions et vocalisations doivent réagir aux événements sans perturber l'écoute ni masquer le stimulus.
+
+### 28.10 Périmètre de réalisation recommandé
+
+Pour le premier prototype pédagogique, implémenter un petit ensemble représentatif plutôt que les quinze modèles de chaque domaine en même temps :
+
+**Intervalles :**
+1. INT-001 — même note / note différente.
+2. INT-002 — direction mélodique.
+3. INT-003 — comparaison de tailles.
+4. INT-005 — reconnaissance d'intervalles mélodiques.
+5. INT-006 — reconnaissance d'intervalles harmoniques.
+
+**Accords :**
+1. CHD-001 — note seule / accord.
+2. CHD-003 — exploration des couleurs des triades.
+3. CHD-004 — reconnaissance de la qualité d'une triade.
+4. CHD-006 — reconnaissance des renversements.
+5. CHD-008 — reconnaissance des accords de septième, après validation des triades.
+
+Ce noyau permet de tester le générateur, le rendu audio, la correction, les interactions, les confusions et les mesures avant d'étendre le catalogue. Les autres modèles restent définis comme cibles fonctionnelles, mais ne doivent pas être considérés comme déjà implémentés.
+
+### 28.11 Points à valider par prototypage
+
+- Lisibilité auditive des intervalles et accords avec les timbres retenus.
+- Choix des registres et des voicings adaptés à chaque exercice.
+- Longueur et rythme des consignes.
+- Nombre de catégories simultanément proposées à chaque niveau.
+- Utilité réelle des références tonales et des drones selon les compétences.
+- Fiabilité de la correction et des réponses alternatives acceptées.
+- Mesure pertinente du temps de réponse, en tenant compte de la durée du stimulus et des réécoutes.
+- Acceptabilité des exercices de reproduction vocale et disponibilité d'une alternative sans microphone.
+- Absence d'indices involontaires dans l'interface, les coachs et les timbres.
+- Robustesse du générateur face aux répétitions, aux cas ambigus et aux interruptions audio Android.
+
+Cette première bibliothèque définit les comportements attendus et le périmètre du prototype ; elle ne remplace pas les tests auditifs, pédagogiques et techniques nécessaires avant de figer les exercices.
+
