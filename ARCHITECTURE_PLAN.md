@@ -1968,3 +1968,118 @@ Les extraits musicaux importés peuvent enrichir l'écoute et l'application, mai
 ### 36.9 Critères d'acceptation
 Un module V ou II peut être suivi du début à la validation avec des stimuli reproductibles ; les notes de degré et les accords/fonctions sont explicitement séparés ; les aides diminuent progressivement selon les preuves ; les erreurs sont classées sans surinterprétation ; la difficulté varie dimension par dimension ; les descriptions sensorielles restent personnelles et contextualisées ; la maîtrise est vérifiée par rappel, transfert et rétention, pas seulement par score immédiat.
 
+## 37. Chord Color Learning — reconnaissance des couleurs, tensions et identités d'accords
+
+### 37.1 Objectif
+Construire des parcours dédiés à la reconnaissance auditive des familles et qualités d'accords, depuis les triades jusqu'aux accords enrichis. L'utilisateur doit apprendre à distinguer ce qui définit la qualité d'un accord, ce qui relève de son voicing, de son renversement, de son registre, de son timbre et de sa fonction dans une progression.
+
+La « couleur » d'un accord désigne ici un ensemble de caractéristiques perceptibles et contextualisées : intervalles constitutifs, notes caractéristiques, densité, tensions, conduite des voix et comportement harmonique. Elle ne correspond pas à une émotion universelle.
+
+### 37.2 Dimensions à apprendre séparément
+Le moteur doit pouvoir entraîner et évaluer indépendamment :
+- **Fondamentale** : identifier la note racine ou reconnaître la qualité sans connaître la fondamentale.
+- **Qualité** : majeur, mineur, diminué, augmenté, sus2, sus4 et autres familles validées.
+- **Septième** : maj7, 7 dominante, m7, mMaj7, demi-diminué, diminué septième.
+- **Extensions et couleurs ajoutées** : add9, 6, m6, 9, maj9, m9, 11, 13, altérations et omissions.
+- **Renversement et basse** : reconnaître la qualité indépendamment de la note la plus grave ; distinguer fondamentale et basse.
+- **Voicing et disposition** : notes rapprochées/écartées, doublures, omissions, drop voicings, positions ouvertes/fermées et rootless voicings.
+- **Contexte** : accord isolé, enchaînement, progression, cadence, accompagnement ou morceau.
+- **Fonction** : tonique, prédominante, dominante, emprunt modal ou autre rôle selon le contexte.
+
+Un test de qualité d'accord ne doit pas être invalidé parce que la fondamentale n'est pas demandée ; inversement, une réponse correcte sur la qualité ne prouve pas l'identification de la fondamentale.
+
+### 37.3 Progression pédagogique par familles
+Organiser la bibliothèque en familles qui peuvent être ouvertes séparément :
+1. Triades majeures, mineures, diminuées et augmentées.
+2. Accords suspendus et accords sans tierce explicite.
+3. Accords de sixième et de septième : maj7, 7, m7, mMaj7, m7♭5 et dim7.
+4. Accords add et extensions : add9, 9, maj9, m9, 11, 13.
+5. Tensions et altérations : ♭9, ♯9, ♯11, ♭13, autres couleurs dominantes.
+6. Voicings avancés : rootless, quartaux, espacés, clusters contrôlés et dispositions propres aux instruments.
+7. Couleurs en contexte : accords empruntés, substitutions, dominantes secondaires et harmonies modales.
+
+Cette organisation est une bibliothèque, pas un cursus obligatoire. Les exercices avancés ne doivent apparaître que lorsque les prérequis pertinents sont suffisamment établis ou lorsque l'utilisateur choisit librement de les explorer.
+
+### 37.4 Parcours interne d'une couleur d'accord
+Pour une qualité cible, par exemple maj7 ou m7 :
+1. **Écoute de référence** : présenter plusieurs exemples propres et musicalement cohérents, avec fondamentale et voicing contrôlés.
+2. **Description sensorielle** : laisser l'utilisateur noter ce qu'il perçoit (ouvert, doux, dense, suspendu, lumineux, instable, etc.) sans imposer une association universelle.
+3. **Décomposition guidée** : faire entendre les notes ou intervalles caractéristiques séparément, puis dans l'accord.
+4. **Contraste ciblé** : comparer la cible avec une ou deux qualités proches ou fréquemment confondues.
+5. **Reconnaissance assistée** : choix limité ou comparaison A/B, puis retrait des indices.
+6. **Rappel autonome** : identifier la qualité sans liste, puis éventuellement la fondamentale.
+7. **Production** : construire ou jouer la qualité sur un instrument, ou chanter une voix caractéristique si les capacités le permettent.
+8. **Application** : reconnaître la couleur dans une progression et anticiper les mouvements possibles.
+9. **Transfert et rétention** : nouveaux voicings, tonalités, registres, timbres et test différé.
+
+Le moteur peut revenir à une étape antérieure ou sauter une étape déjà maîtrisée selon les preuves.
+
+### 37.5 Exemple de contraste maj7 / dominante 7 / m7
+Construire un module comparatif précis qui maintient la fondamentale et le voicing aussi constants que possible afin d'isoler la différence de qualité :
+- maj7 : tierce majeure et septième majeure ;
+- dominante 7 : tierce majeure et septième mineure ;
+- m7 : tierce mineure et septième mineure.
+
+Faire entendre les accords dans le même registre et avec le même timbre, puis isoler les notes caractéristiques et reconstruire l'accord. Ensuite, masquer progressivement la fondamentale ou modifier le voicing pour tester la reconnaissance de la qualité indépendamment de la position.
+
+Le module doit éviter de laisser une seule note, un volume ou une différence de registre devenir un indice involontaire. Les stimuli doivent être égalisés autant que possible en niveau perçu et contrôlés techniquement.
+
+### 37.6 Reconnaître une qualité malgré les renversements et voicings
+La qualité d'accord doit rester la cible lorsque le renversement ou la disposition change. Prévoir une progression contrôlée :
+- position fondamentale avec fondamentale audible ;
+- premiers renversements ;
+- basse différente de la fondamentale ;
+- voicing ouvert et notes espacées ;
+- notes doublées ou omises si la qualité reste identifiable ;
+- rootless voicings lorsque la cible et la réponse attendue sont définies sans ambiguïté.
+
+Séparer les tests de reconnaissance de qualité, d'identification de basse et d'identification de fondamentale. Un rootless voicing peut rendre l'identification de la fondamentale ambiguë dans certains contextes ; le moteur doit alors évaluer la qualité ou la fonction prévue, ou accepter plusieurs analyses justifiées.
+
+### 37.7 Tensions et notes caractéristiques
+Pour les accords enrichis, apprendre à reconnaître ce que chaque extension ajoute à la couleur sans réduire l'exercice à une mémorisation de noms :
+- comparer triade et accord enrichi ;
+- isoler la note ajoutée puis la réintégrer ;
+- comparer add9 et 9 lorsque la septième change la qualité ;
+- distinguer maj9, m9 et dominante 9 ;
+- comparer les tensions dominantes (♭9, ♯9, ♯11, ♭13) sur une base harmonique contrôlée ;
+- écouter les frottements, espacements, registres et résolutions possibles.
+
+Les symboles et règles d'orthographe harmonique doivent être cohérents avec la tonalité et la fonction. Une couleur altérée n'est pas évaluée par une étiquette si plusieurs interprétations sont possibles.
+
+### 37.8 De l'accord isolé à la fonction harmonique
+Après la reconnaissance de qualité, placer les accords dans des contextes musicaux :
+- même accord avec plusieurs fonctions possibles selon le contexte ;
+- même fonction réalisée par plusieurs qualités ou voicings ;
+- progressions où la basse et la conduite des voix sont entendues séparément ;
+- anticipation de la résolution ou du prochain accord ;
+- comparaison entre harmonie diatonique, emprunt modal et dominante secondaire.
+
+Distinguer trois questions : « quelle qualité entends-tu ? », « quelle est la fondamentale/basse ? », « quel rôle cet accord joue-t-il ici ? ». Ne pas faire passer une réponse à l'une pour une réponse aux autres.
+
+### 37.9 Diagnostic des confusions d'accords
+Suivre des confusions concrètes et conditionnelles : maj7 vs 7 ; m7 vs 7 ; m7 vs mMaj7 ; sus4 vs add4 ou accord sans tierce ; add9 vs 9 ; demi-diminué vs diminué ; qualité reconnue mais fondamentale perdue ; position fondamentale réussie mais renversement échoué ; piano réussi mais orgue/guitare échoué ; accord isolé reconnu mais progression non comprise.
+
+Tester les hypothèses en maintenant les autres paramètres constants. Vérifier également l'ancrage tonal, la mémoire, le timbre, la densité, le registre, le niveau audio et la qualité du rendu avant d'attribuer l'erreur à la perception de la qualité.
+
+### 37.10 Profil de maîtrise indépendant par dimension
+Pour chaque qualité et famille, conserver séparément : qualité, fondamentale, basse, renversements, voicings, extensions, contexte, fonction, rappel libre, production, rétention et transfert. L'utilisateur peut maîtriser les triades majeures et mineures mais pas les accords de septième ; reconnaître m7 en position fondamentale mais pas en rootless ; entendre la qualité sans identifier la fonction.
+
+Les états et preuves suivent le modèle adaptatif des sections 32 à 34. Ne pas agréger toutes les dimensions dans une note unique ni déclarer une famille entière acquise à partir d'une seule sous-compétence.
+
+### 37.11 Génération et validation des stimuli
+Chaque exercice possède une définition harmonique explicite : tonalité/mode, fondamentale, qualité, notes réelles, basse, voicing, omissions/doublures, contexte, cible évaluée et réponses acceptées. Le générateur vérifie que le stimulus correspond à la consigne et que l'identité attendue est réellement perceptible.
+
+Prévoir :
+- variations contrôlées et reproductibles ;
+- contrôle du volume perçu et des transitoires ;
+- absence de clics, coupures ou notes manquantes ;
+- égalisation prudente sans effacer les caractéristiques harmoniques ;
+- validation des accords enharmoniques et de leur orthographe ;
+- détection des stimuli ambigus ou mal adaptés au niveau ;
+- possibilité d'exclure un voicing ou une famille d'instruments défectueuse.
+
+Les fichiers audio, synthèses et échantillons doivent être testés sur les appareils ciblés. Une erreur de rendu n'est jamais comptabilisée comme une erreur de reconnaissance.
+
+### 37.12 Critères d'acceptation
+L'utilisateur peut ouvrir un module sur une couleur précise ou une famille ; les qualités sont séparées des fondamentales, basses, renversements, voicings et fonctions ; les contrastes isolent réellement les notes caractéristiques ; les extensions sont introduites progressivement ; la reconnaissance est testée en contexte et sur de nouveaux voicings ; les confusions sont diagnostiquées sous conditions contrôlées ; les preuves et états restent indépendants par dimension ; les stimuli sont validés et reproductibles.
+
