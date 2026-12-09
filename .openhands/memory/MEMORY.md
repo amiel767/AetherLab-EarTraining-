@@ -170,4 +170,6 @@ toute décision de conception.
   `TrainingStateTest` ; `HomeTrainingCaptureTest` parcourt Home → 5 réponses →
   résultat → Home.
 - Captures : `home_v0.png`, `training_question.png`, `training_feedback.png`,
-  `training_result.png`, `home_after_session.png`.
+  `training_result.png`, `home_after_session.png`. Page filtrée :
+  `https://work-1-ehlmdovzjtndpjcp.prod-runtime.all-hands.dev/shots/eartraining-training-v0/`.
+- Commit : `6ad4482`.
