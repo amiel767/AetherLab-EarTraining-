@@ -76,6 +76,9 @@ toute décision de conception.
   5.21–6.26:1. Restent WARN : cible 36 dp du `RepresentationSwitcher`, polices
   placeholders, mapping M3 partiel, mouvement réduit système, sémantique d'onglet,
   haptique `TextHandleMove`.
+- Piège contraste : `textMuted #8893A7` passe AA sur `bgCanvas`/`surface1`/
+  `surface2` (4.51:1 sur `#232C3E`) mais **pas sur `surface3 #2B3548` (3.97:1)**.
+  Sur `surface3`, utiliser `textSecondary`.
 - Décision de plan : §40.3 (plus récent) dit **une seule mascotte en v1** ; §26
   décrivait trois coachs. Le pack suit §40.3.
 - Le pack n'est pas encore compilé en Android : pas de module `app` ni de Gradle.
