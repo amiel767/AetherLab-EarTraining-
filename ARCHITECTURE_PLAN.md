@@ -1840,3 +1840,131 @@ Les recettes d'exercices sont versionnées et reproductibles pour permettre de c
 ### 35.10 Critères d'acceptation
 L'utilisateur peut travailler un degré seul ou en comparaison ; le système distingue degré mélodique, degré de basse, accord sur degré et fonction ; les couleurs sensorielles sont explorées sans être présentées comme universelles ; chaque degré évolue indépendamment dans le profil ; les exercices couvrent découverte, contraste, rappel, comportement, transfert et rétention ; les confusions ciblées sont justifiées par les preuves ; les tonalités et timbres varient sans ambiguïté de réponse ; la reconnaissance est testée sur des stimuli nouveaux et différés.
 
+## 36. Degree Module Pedagogy — scénarios pédagogiques concrets et progression par couleur
+
+### 36.1 Une fiche pédagogique standard pour chaque degré
+Chaque module de degré est construit à partir d'un même schéma de conception, sans imposer un parcours identique à tous :
+- **Identité cible** : degré, qualité diatonique/altérée, système tonal ou modal et référence utilisée.
+- **Dimension entraînée** : mélodique, basse, accord construit sur le degré, fonction harmonique ou combinaison explicitement définie.
+- **Ancrage** : méthode de présentation et de maintien de la tonique.
+- **Signature auditive à explorer** : relations intervalliques, notes voisines, direction, stabilité/tension relative et comportements possibles.
+- **Contrastes** : degrés proches ou confondus par l'utilisateur.
+- **Contextes** : note isolée, phrase, basse, accord, progression, musique réelle.
+- **Progression d'aides** : drone, tonique préalable, comparaison, choix de réponse, puis retrait progressif des indices.
+- **Production** : chanter, jouer, fredonner ou construire une réponse lorsque le dispositif le permet.
+- **Transfert et rétention** : nouveaux stimuli, tonalités, registres, timbres et tests différés.
+- **Critères de validité** : référence tonale stable, stimulus non ambigu, audio correctement rendu et réponse vérifiable.
+
+La fiche conserve les variantes déjà maîtrisées et les difficultés individuelles ; elle n'est pas une simple liste fixe de niveaux.
+
+### 36.2 Exemple de module V — quinte juste mélodique
+**Cible initiale** : entendre le cinquième degré d'une tonalité majeure ou mineure naturelle selon le contexte annoncé. En Do majeur, la cible de départ est Sol. Cette référence n'est qu'un exemple : le module doit transposer la tonique et la cible.
+
+**Découverte** :
+1. Faire entendre Do comme tonique, puis maintenir un drone discret.
+2. Présenter Sol au-dessus de la tonique, puis dans d'autres octaves.
+3. Faire écouter Do–Sol, Sol–Do et Sol tenu sur le drone, sans exiger immédiatement le nom.
+4. Laisser l'utilisateur décrire sa sensation et comparer ses propres descriptions sur plusieurs écoutes.
+5. Relier ensuite l'expérience à la relation de quinte juste et à la position du degré dans la tonalité.
+
+**Discrimination** :
+- Comparer V à I, IV, II et VI, avec des stimuli de même durée et de même timbre.
+- Alterner présentation ascendante, descendante et note cible précédée d'une courte phrase.
+- Commencer avec tonique audible, puis réduire les aides et tester la mémoire de la référence.
+- Introduire des tonalités inédites après une réussite suffisamment stable dans la tonalité de départ.
+
+**Comportement musical** :
+- Comparer V mélodique tenu, V qui revient vers I et V qui poursuit vers un autre degré.
+- Faire anticiper plusieurs suites possibles plutôt que d'enseigner une seule résolution obligatoire.
+- Distinguer cette note V de l'accord de dominante V, dont la tierce et la septième éventuelle produisent des tensions supplémentaires.
+
+**Validation** : test de rappel libre, tonalité nouvelle, registre nouveau, timbre nouveau et réévaluation différée. Une bonne reconnaissance du V mélodique ne valide pas automatiquement la reconnaissance de l'accord V ni la fonction dominante.
+
+### 36.3 Exemple de module II — seconde majeure mélodique
+**Cible initiale** : entendre le deuxième degré par rapport à une tonique clairement établie. En Do majeur, la cible est Ré. La cible est définie relativement à la tonique, et non comme une fréquence absolue.
+
+**Découverte** :
+1. Établir Do et le maintenir avec un drone.
+2. Faire entendre Ré comme note voisine supérieure, puis revenir vers Do.
+3. Comparer Do–Ré, Ré–Do et Ré tenu au-dessus du drone.
+4. Écouter Ré dans de courtes phrases où les autres notes changent, afin d'éviter la mémorisation d'un seul motif.
+5. Faire décrire la relation entendue avant d'introduire le nom « deuxième degré ».
+
+**Discrimination** :
+- Comparer II à I, III, IV et VI selon les erreurs observées.
+- Varier la durée, le rythme et le contour tout en gardant d'abord le même registre et le même timbre.
+- Tester ensuite II en registre grave et aigu, en mouvement ascendant et descendant, puis sans drone.
+- Si l'utilisateur perd la tonique, réévaluer l'ancrage tonal au lieu d'accumuler des questions sur les degrés.
+
+**Comportement musical** :
+- Entendre II comme note mélodique dans plusieurs phrases et observer ses mouvements possibles.
+- Séparer cette expérience de l'accord construit sur II (par exemple ii en contexte majeur) et de sa fonction harmonique fréquente de préparation, sans présenter cette fonction comme obligatoire dans tous les styles ou contextes.
+- Comparer la note II seule, la basse II et l'accord ii pour identifier ce que l'utilisateur reconnaît réellement.
+
+**Validation** : rappel libre, mélodies inédites, transposition, timbre différent, contexte harmonique puis test différé. La réussite sur la note II ne prouve pas à elle seule la maîtrise de l'accord ii ou de sa fonction.
+
+### 36.4 Comparer les couleurs de plusieurs degrés
+Quand plusieurs degrés sont travaillés ensemble, l'application utilise des contrastes progressifs :
+- **I vs V** : centre tonal et quinte, avec distinction entre stabilité de la tonique et relation de quinte.
+- **IV vs V** : deux degrés importants dans de nombreuses progressions, à comparer sans réduire leur identité à une formule émotionnelle.
+- **II vs IV** : proximité de certaines fonctions pré-dominantes dans des contextes courants, mais différences de hauteur et de conduite mélodique.
+- **III vs bIII** : contraste de tierce majeure et mineure, en précisant le mode et le contexte.
+- **VII vs bVII** : sensible et septième abaissée, dont le comportement dépend fortement du système tonal/modal et de l'harmonie.
+
+Ne présenter que les paires pertinentes au niveau et aux confusions observées. Éviter les comparaisons simultanées trop nombreuses qui rendent l'objectif de l'exercice opaque.
+
+### 36.5 Progression de difficulté par dimension
+La difficulté n'est pas un niveau global unique. Elle peut évoluer indépendamment selon :
+1. **Référence** : tonique constamment audible, tonique initiale, puis rappel interne sans drone.
+2. **Stimulus** : note seule, intervalle, motif, phrase, basse, progression.
+3. **Réponse** : choix assisté, comparaison, identification libre, chant/jeu.
+4. **Variabilité** : même tonalité, tonalité transposée, octave, registre, timbre, rythme et contexte.
+5. **Densité** : note isolée, accompagnement simple, texture polyphonique puis extrait musical.
+6. **Autonomie** : reconnaissance guidée, rappel autonome, anticipation et application musicale.
+
+Le moteur n'augmente pas toutes les dimensions à la fois lorsqu'il cherche à identifier l'origine d'une difficulté. Il peut maintenir un registre facile tout en retirant le drone, ou conserver le drone tout en changeant de timbre.
+
+### 36.6 Diagnostic des erreurs dans les modules de degré
+Classer les erreurs de façon informative, par exemple :
+- tonique oubliée ou mal identifiée ;
+- degré voisin confondu ;
+- contour mélodique reconnu mais degré non identifié ;
+- réponse correcte seulement avec drone ;
+- réussite en registre aigu mais pas grave ;
+- réussite sur note seule mais échec en phrase ;
+- difficulté liée au timbre ou à la densité ;
+- réponse correcte en choix multiple mais impossible en rappel libre ;
+- confusion entre note mélodique, note de basse et fondamentale d'accord ;
+- difficulté de compréhension ou de saisie de réponse.
+
+Ces catégories sont des hypothèses opérationnelles. Le moteur ne conclut à une difficulté auditive spécifique que si les conditions de test l'étayent. Une erreur de microphone, de latence ou de lecture audio ne doit pas être classée comme erreur musicale.
+
+### 36.7 Quand considérer un degré comme maîtrisé
+Ne pas déclarer un degré maîtrisé sur la base d'un seul score ou d'une série répétitive. Vérifier séparément :
+- reconnaissance assistée et autonome ;
+- stabilité dans plusieurs séances ;
+- stimuli non répétés ;
+- plusieurs tonalités et registres ;
+- au moins un transfert de timbre ou de contexte pertinent ;
+- rappel libre lorsque cette capacité est visée ;
+- rétention différée.
+
+Les exigences exactes et seuils sont calibrés par les essais pédagogiques et techniques. Le statut « reconnu en mélodie » ne doit jamais être étendu automatiquement à « reconnu en basse » ou « compris en fonction harmonique ».
+
+### 36.8 Bibliothèque de contenus et contrôle qualité
+Les modules reposent sur des familles de stimuli documentées : notes, intervalles, motifs, lignes de basse, accords, progressions et extraits synthétiques contrôlés. Chaque stimulus possède une vérité de référence, une tonalité, un mode, un contexte, une dimension évaluée et une version.
+
+Avant publication, vérifier :
+- justesse des hauteurs et de la transposition ;
+- cohérence du drone et de la tonique ;
+- absence de clics, coupures et latence excessive ;
+- absence d'indice visuel ou sonore involontaire ;
+- unicité ou pluralité des réponses acceptables selon le contexte ;
+- diversité réelle des stimuli ;
+- cohérence entre consigne, réponse attendue et correction.
+
+Les extraits musicaux importés peuvent enrichir l'écoute et l'application, mais ne deviennent pas automatiquement des questions notées à vérité unique lorsque l'analyse est incertaine.
+
+### 36.9 Critères d'acceptation
+Un module V ou II peut être suivi du début à la validation avec des stimuli reproductibles ; les notes de degré et les accords/fonctions sont explicitement séparés ; les aides diminuent progressivement selon les preuves ; les erreurs sont classées sans surinterprétation ; la difficulté varie dimension par dimension ; les descriptions sensorielles restent personnelles et contextualisées ; la maîtrise est vérifiée par rappel, transfert et rétention, pas seulement par score immédiat.
+
