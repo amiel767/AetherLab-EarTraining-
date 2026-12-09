@@ -1,6 +1,7 @@
 package com.eartraining.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,7 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.eartraining.ui.navigation.AetherTabRow
+import com.eartraining.ui.navigation.AetherBottomBar
 import com.eartraining.ui.navigation.AppTab
 import com.eartraining.ui.navigation.SettingsButton
 import com.eartraining.ui.theme.EarTheme
@@ -33,21 +34,19 @@ fun AppShell(
             .background(EarTheme.colors.bgCanvas)
             .statusBarsPadding()
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(spacing.minTouchTarget)
-                    .padding(start = spacing.xxs, end = spacing.sm),
-                horizontalAlignment = Alignment.Start,
-            ) {
-                SettingsButton(onClick = onSettingsClick)
-            }
-            AetherTabRow(
-                selectedTab = selectedTab,
-                onTabSelected = { selectedTab = it },
-            )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(spacing.minTouchTarget)
+                .padding(start = spacing.xxs),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            SettingsButton(onClick = onSettingsClick)
         }
         EmptyThemeScreen(modifier = Modifier.weight(1f))
+        AetherBottomBar(
+            selectedTab = selectedTab,
+            onTabSelected = { selectedTab = it },
+        )
     }
 }

@@ -22,7 +22,7 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 | `plugins/ear-toolkit/`, `ear-learning/`, `ear-ops/` | agents, commandes, checklists |
 | `tools/` | chaîne d'agents : sélection de skills, preuve design, mémoire, captures, veille |
 | `design/` | Design System Pack (thème AetherLab) : spec, tokens Kotlin, composants, analyse et page de rendu |
-| `app/` | Module Android `com.eartraining` : `AppShell` thème AetherLab, Settings en haut à gauche, navigation en refonte |
+| `app/` | Module Android `com.eartraining` : `AppShell` thème AetherLab, Settings en haut à gauche, navigation basse (dock + capsule remplie) |
 | `.openhands/hooks/` + `hooks.json` | hooks de session, de message et d'usage |
 | `.openhands/memory/` | index, wiki daté, leçons, rétro, boîte d'échecs |
 | `docs/journal/` | journal verbatim des messages utilisateur |
@@ -30,15 +30,16 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 
 Le module `app/` existe depuis le 2026-12-09 : `com.eartraining`, thème AetherLab,
 `AppShell` avec `SettingsButton` et les 5 destinations du plan. La navigation est
-en refonte (voir ci-dessous). Les composants du pack sont importés un par un.
+en bas (voir ci-dessous). Les composants du pack sont importés un par un.
 
-Navigation en refonte (2026-12-09) : la première passe en `AetherTabRow` haute a
-été rejetée visuellement. La recherche Pinterest/Dribbble et `AGENTS/DesignKit.md`
-§12 placent la navigation principale en bas (barre d'onglets) ; le `Tab row` haut
-reste réservé aux sous-sections. Trois directions sont proposées : dock + capsule
-active, dock + Training central, barre basse + trait. Ne pas réutiliser la barre
-haute. `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press scale
-0.965, sans ripple).
+Navigation posée (2026-12-09) : la barre haute `AetherTabRow` a été rejetée. La
+recherche Pinterest/Dribbble et `AGENTS/DesignKit.md` §12 placent la navigation
+principale en bas ; le `Tab row` haut reste réservé aux sous-sections. La direction
+retenue est A : dock flottant `AetherBottomBar`, capsule active **remplie** en
+`accentBlue` (pas un contour), largeur 108 dp, glissement et croissance sur un
+spring (damping 0.88, stiffness 320), label actif 11 sp, icônes seules pour les
+inactifs. `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press scale
+0.965, sans ripple). Ne pas réintroduire la barre haute.
 
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session
 >

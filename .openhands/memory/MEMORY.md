@@ -124,14 +124,16 @@ toute décision de conception.
   `onRoot().captureRoboImage(...)`.
 
 ## Navigation EarTraining (2026-12-09)
-- **La barre haute est rejetée.** `AGENTS/DesignKit.md` §12 : navigation principale
-  en bas, `Tab row` haut réservé aux sous-sections. Ne pas réintroduire
-  `AetherTabRow` comme navigation principale.
-- Étude publique `/workspace/dl/pub/eartraining-tabs-research/` : 3 mockups PNG,
-  anti-slop PASS. Recommandation A = dock flottant + capsule active 1 px ;
-  B = dock + Training central ; C = barre pleine + trait.
-- `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press 0.965, sans ripple).
-- `AGENTS.md` mis à jour, commit docs sur `main`.
+- **Barre haute rejetée.** `AGENTS/DesignKit.md` §12 : navigation principale en bas,
+  `Tab row` haut réservé aux sous-sections. Ne pas réintroduire `AetherTabRow`.
+- Direction A retenue et implémentée : `AetherBottomBar` (dock flottant) + capsule
+  active **remplie** `accentBlue`, 108 dp, spring 0.88/320, label 11 sp, inactifs
+  icône seule. `SettingsButton` en haut à gauche.
+- Captures `BottomBarCaptureTest` : `bottom_home.png`, `bottom_training.png`,
+  `bottom_360.png`, `bottom_360_assessments.png`.
+- Étude publique `/workspace/dl/pub/eartraining-tabs-research/` : A/B/C, A = filled
+  capsule ; anti-slop PASS 0.
+- `AGENTS.md` mis à jour.
 - Conversation partagée : `GET https://app.all-hands.dev/api/shared-conversations?ids=<id>`
   et `GET /api/shared-events/search?conversation_id=<id>&limit=100` avec
   `$OPENHANDS_API_KEY` ; paginer via `next_page_id`.

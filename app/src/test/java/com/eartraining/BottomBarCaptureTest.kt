@@ -22,13 +22,13 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h891dp-xxhdpi", sdk = [36])
-class TabsCaptureTest {
+class BottomBarCaptureTest {
 
     @get:Rule
     val composeTestRule = createComposeRule()
 
     @Test
-    fun tabsAndSettingsRender() {
+    fun bottomBarAndSettingsRender() {
         composeTestRule.setContent {
             EarTrainingTheme {
                 AppShell()
@@ -40,23 +40,26 @@ class TabsCaptureTest {
         composeTestRule.onNodeWithTag("settings_button")
             .assertHasClickAction()
             .performClick()
+        composeTestRule.onNodeWithTag("bottom_bar").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("tab_capsule").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("tab_Home").assertIsSelected().assertIsDisplayed()
         composeTestRule.onNodeWithText("Home").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Assessments").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("tab_Home").assertIsSelected()
+        composeTestRule.onNodeWithTag("tab_Assessments").assertIsDisplayed()
 
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/tabs_home.png")
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_home.png")
 
         composeTestRule.onNodeWithTag("tab_Training").performClick()
-        composeTestRule.mainClock.advanceTimeBy(500)
+        composeTestRule.mainClock.advanceTimeBy(600)
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("tab_Training").assertIsSelected()
+        composeTestRule.onNodeWithText("Training").assertIsDisplayed()
 
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/tabs_training.png")
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_training.png")
     }
 
     @Test
     @Config(qualifiers = "w360dp-h800dp-xxhdpi")
-    fun tabsFitAt360dp() {
+    fun bottomBarFitsAt360dp() {
         composeTestRule.setContent {
             EarTrainingTheme {
                 AppShell()
@@ -64,7 +67,16 @@ class TabsCaptureTest {
         }
         composeTestRule.waitForIdle()
 
+        composeTestRule.onNodeWithTag("tab_Home").assertIsSelected()
+        composeTestRule.onNodeWithTag("tab_Assessments").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("tab_Profile").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_360.png")
+
+        composeTestRule.onNodeWithTag("tab_Assessments").performClick()
+        composeTestRule.mainClock.advanceTimeBy(600)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("tab_Assessments").assertIsSelected()
         composeTestRule.onNodeWithText("Assessments").assertIsDisplayed()
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/tabs_360.png")
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_360_assessments.png")
     }
 }
