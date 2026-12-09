@@ -2083,3 +2083,143 @@ Les fichiers audio, synthèses et échantillons doivent être testés sur les ap
 ### 37.12 Critères d'acceptation
 L'utilisateur peut ouvrir un module sur une couleur précise ou une famille ; les qualités sont séparées des fondamentales, basses, renversements, voicings et fonctions ; les contrastes isolent réellement les notes caractéristiques ; les extensions sont introduites progressivement ; la reconnaissance est testée en contexte et sur de nouveaux voicings ; les confusions sont diagnostiquées sous conditions contrôlées ; les preuves et états restent indépendants par dimension ; les stimuli sont validés et reproductibles.
 
+## 38. Harmonic Ear in Real Musical Situations — entendre les progressions, les basses et les mouvements harmoniques
+
+### 38.1 Objectif et périmètre
+Développer la capacité à comprendre une séquence harmonique comme un mouvement musical continu : percevoir les changements d'accords, suivre la basse, entendre les relations entre les accords, reconnaître les comportements de tension et de résolution et anticiper plusieurs suites plausibles.
+
+Ce domaine relie les compétences de degrés (sections 35–36) et de couleurs d'accords (section 37) à leur usage réel. Il ne les remplace pas : reconnaître la qualité d'un accord isolé, identifier un degré mélodique et comprendre le rôle d'un accord dans une progression sont trois compétences distinctes.
+
+L'objectif n'est pas de faire mémoriser des suites de chiffres romains. L'utilisateur doit progressivement entendre ce qui change, ce qui reste commun, où la musique semble aller et quelles possibilités sont cohérentes avec le contexte.
+
+### 38.2 Dimensions auditives à distinguer
+Le moteur doit pouvoir entraîner séparément, puis combiner :
+
+- **Détection des changements** : entendre le moment où l'harmonie change, même sans identifier l'accord.
+- **Basse harmonique** : suivre les fondamentales, les notes de basse réelles, les mouvements conjoints, les sauts et les pédales.
+- **Intervalles de basse** : reconnaître la relation entre deux notes successives de basse sans confondre cette compétence avec l'identification de leur fonction.
+- **Identité des accords** : reconnaître la qualité ou la famille d'accords, avec ou sans fondamentale explicite.
+- **Degrés et fonctions** : comprendre le rôle relatif d'un accord dans le centre tonal établi.
+- **Conduite des voix** : suivre les notes communes, les mouvements par demi-ton ou ton, les résolutions et les lignes intérieures.
+- **Rythme harmonique** : percevoir la fréquence et le placement des changements d'accords par rapport à la pulsation et à la phrase.
+- **Cadences et trajectoires** : entendre les fins de phrase, suspensions, départs, retours et résolutions possibles.
+- **Anticipation** : prédire une ou plusieurs suites plausibles à partir des indices disponibles, sans imposer une réponse unique lorsque la musique en autorise plusieurs.
+- **Application** : accompagner, retrouver la basse, proposer un voicing ou jouer une réponse adaptée à la progression.
+
+Un exercice doit annoncer clairement la dimension ciblée. Une réponse correcte sur la basse ne prouve pas que l'utilisateur connaît la qualité des accords ; identifier une cadence ne prouve pas qu'il peut nommer chaque accord.
+
+### 38.3 Progression pédagogique
+Organiser l'apprentissage du plus lisible au plus musical, sans imposer une séquence rigide :
+
+1. **Entendre qu'il se passe quelque chose** : comparer une harmonie maintenue et une progression simple ; repérer les changements sans les nommer.
+2. **Suivre la basse** : écouter une ligne de basse isolée, puis la même ligne sous les accords ; repérer les notes tenues, les mouvements conjoints et les sauts.
+3. **Sentir les relations** : comparer deux accords successifs, les notes communes et les mouvements des voix ; observer la direction harmonique.
+4. **Établir un centre tonal** : entendre la tonique et utiliser une référence lorsque nécessaire ; identifier les relations de degrés dans un contexte contrôlé.
+5. **Reconnaître des fonctions** : comparer des rôles harmoniques fréquents dans le style et le contexte annoncés, sans supposer qu'une même qualité d'accord implique toujours la même fonction.
+6. **Comprendre les cadences** : écouter des fins de phrase et comparer résolution, demi-cadence, cadence plagale, cadence rompue ou autres comportements pertinents.
+7. **Anticiper** : interrompre une progression à un point musical pertinent et demander une suite plausible, puis faire entendre plusieurs continuations cohérentes.
+8. **Réutiliser** : jouer une basse, choisir un accompagnement, chanter une voix intérieure ou retrouver la progression sur un instrument.
+9. **Transférer** : travailler sur d'autres tonalités, tempos, voicings, timbres, styles et extraits inédits ; réévaluer après un délai.
+
+Les aides (tonique, drone, basse isolée, clavier visuel, choix de réponses) sont retirées progressivement en fonction des preuves, et non selon un calendrier fixe.
+
+### 38.4 Bibliothèque de progressions et de contextes
+Créer une bibliothèque de progressions contrôlées, classées par difficulté, comportement harmonique, style et objectif pédagogique. Elle peut inclure, à titre d'exemples et non de formules universelles :
+
+- mouvements entre I, IV et V ;
+- progressions incluant vi et ii ;
+- cycles de quintes et séquences ;
+- progressions pop courantes, dont I–V–vi–IV ;
+- cadences classiques et variations de phrase ;
+- blues et formes harmoniques associées ;
+- turnarounds et mouvements fréquents en jazz ;
+- progressions gospel, dominantes secondaires, substitutions et mouvements chromatiques ;
+- emprunts modaux, accords de passage et changements de centre tonal ;
+- pédales de basse, basses descendantes ou ascendantes et harmonies à faible mouvement de fondamentale.
+
+Chaque exemple doit être traité selon son contexte stylistique. Ne pas réduire le gospel, le jazz, le blues ou la musique classique à quelques progressions standardisées : les conventions, le rythme harmonique, les voicings et les comportements de voix diffèrent selon les traditions et les morceaux.
+
+La bibliothèque doit proposer des variantes contrôlées : transposition, durée, tempo, renversements, densité, voicings, ligne de basse, timbre et longueur de phrase. La variation ne doit pas changer accidentellement la compétence évaluée.
+
+### 38.5 Exercices ciblés
+Prévoir plusieurs familles d'exercices, indépendantes et combinables :
+
+- **Harmonic Change Detection** : indiquer si et quand l'accord change.
+- **Bass Tracking** : retrouver ou chanter la ligne de basse, d'abord seule puis dans le mix.
+- **Bass Movement** : comparer deux mouvements de basse et identifier leur relation.
+- **Root vs Bass** : distinguer la fondamentale théorique de la note réellement jouée à la basse.
+- **Function Hearing** : reconnaître un rôle harmonique à partir d'une tonique et d'un contexte établis.
+- **Progression Recognition** : reconnaître une structure harmonique parmi des possibilités réellement distinctes, puis en rappel libre.
+- **Cadence Recognition** : identifier le comportement d'une fin de phrase et son degré de résolution.
+- **Next-Chord Prediction** : proposer plusieurs suites plausibles, puis expliquer les indices qui les rendent cohérentes.
+- **Voice-Leading Listening** : suivre une voix supérieure ou intérieure et repérer les notes communes et résolutions.
+- **Harmonic Rhythm** : repérer le placement des changements par rapport à la pulsation.
+- **Accompaniment Response** : choisir ou jouer une réponse d'accompagnement adaptée à la basse et à la fonction.
+- **Blind Continuation** : écouter le début d'une progression, imaginer sa suite, puis comparer avec plusieurs continuations possibles.
+
+Les modes de réponse peuvent être auditifs, tactiles, visuels ou instrumentaux. La notation en degrés et les noms d'accords peuvent être masqués pendant certains tests afin de mesurer l'écoute plutôt que la lecture.
+
+### 38.6 Anticipation et pluralité des réponses
+L'anticipation harmonique ne doit pas être corrigée comme une devinette à réponse unique lorsque plusieurs suites sont musicalement possibles.
+
+Pour chaque exercice, définir :
+- le contexte tonal ou modal réellement établi ;
+- les indices disponibles (basse, voix, accord précédent, mélodie, rythme, style) ;
+- la question exacte : fonction attendue, mouvement de basse, résolution, ou continuation libre ;
+- les réponses acceptables et les conditions qui les rendent cohérentes ;
+- les continuations volontairement surprenantes ou non fonctionnelles, lorsqu'elles servent de contraste.
+
+Si le contexte est insuffisant, accepter plusieurs analyses, demander une réponse moins spécifique ou signaler que l'information ne permet pas de trancher. Ne pas confondre « probable dans ce style » avec « obligatoire en théorie ».
+
+### 38.7 Diagnostic des difficultés
+Le profil doit distinguer notamment :
+- changements d'accords entendus mais non localisés ;
+- basse suivie correctement seule mais perdue dans le mix ;
+- basse reconnue mais fondamentale théorique confondue ;
+- accords identifiés isolément mais relations entre eux non perçues ;
+- centre tonal instable ;
+- fonction reconnue uniquement avec tonique ou drone ;
+- cadence reconnue mais progression non identifiée ;
+- progression mémorisée par son contour ou son timbre plutôt que par ses relations ;
+- anticipation dépendante d'une formule apprise ;
+- conduite des voix non suivie ;
+- rythme harmonique confondu avec le rythme de la mélodie ;
+- transfert difficile vers une autre tonalité, un autre voicing ou un autre style.
+
+Ces diagnostics restent des hypothèses à tester. Une mauvaise balance, une basse masquée, un mix dense, une latence ou un rendu audio défectueux ne doivent pas être interprétés comme une faiblesse de perception harmonique.
+
+### 38.8 Lien avec le Music Listening Lab
+Le Music Listening Lab (section 30) devient un terrain d'application : l'utilisateur peut importer un morceau depuis son appareil, sélectionner un passage, boucler une progression et annoter les changements qu'il entend.
+
+Les activités guidées peuvent demander de suivre la basse, compter les changements, repérer une cadence, chanter une voix intérieure ou comparer deux interprétations. L'utilisateur doit pouvoir écouter d'abord sans analyse automatique, puis consulter des hypothèses générées par le moteur lorsqu'elles sont disponibles.
+
+Les analyses automatiques de morceaux réels restent incertaines selon le mix, les instruments, les accords incomplets, les substitutions et les ambiguïtés harmoniques. Elles doivent afficher leur niveau de confiance et des alternatives, et ne pas devenir automatiquement une vérité de correction ou une preuve de maîtrise.
+
+### 38.9 Profil de compétence et adaptation
+Suivre séparément la détection des changements, le suivi de basse, les intervalles de basse, les degrés, les fonctions, les cadences, la conduite des voix, le rythme harmonique, l'anticipation et l'accompagnement.
+
+Le moteur adaptatif (sections 33–34) sélectionne ensuite le bon type de séance :
+- renforcer une compétence de base si elle bloque la compréhension ;
+- isoler basse, harmonie ou conduite des voix pour diagnostiquer une confusion ;
+- revenir à une progression plus simple sans pénaliser les compétences déjà stables ;
+- réintroduire des progressions connues après un délai ;
+- tester une progression inédite pour vérifier le transfert ;
+- proposer une application instrumentale lorsque l'écoute est suffisamment stable ;
+- laisser l'utilisateur explorer librement une progression ou un style.
+
+Les recommandations doivent expliquer leur raison à partir d'éléments observés. Un résultat sur une seule progression ne doit pas déclencher une réorientation majeure du parcours.
+
+### 38.10 Critères de validité et d'acceptation
+Chaque stimulus synthétique possède une référence vérifiable : tonalité ou centre, mode, accords, notes réelles, basse, voicings, rythme harmonique, conduite des voix, style ou convention annoncée, dimension ciblée et réponses acceptées.
+
+Avant d'évaluer, vérifier que :
+- la progression est musicalement cohérente avec la consigne ;
+- la basse et les voix sont audibles pour la tâche ;
+- le mix ne masque pas l'indice essentiel ;
+- les variantes conservent la compétence ciblée ;
+- les réponses alternatives justifiées sont reconnues ;
+- les extraits et analyses incertains ne sont pas notés comme des vérités absolues ;
+- les problèmes techniques sont exclus du score auditif.
+
+**Critère final :** l'utilisateur doit pouvoir passer d'une progression synthétique contrôlée à une progression nouvelle, puis à un extrait musical réel, en conservant la capacité de suivre les changements, comprendre les relations et anticiper des possibilités. La réussite ne se résume ni à réciter des chiffres romains ni à reconnaître une suite déjà mémorisée.
+
