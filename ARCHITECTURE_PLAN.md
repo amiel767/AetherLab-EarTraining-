@@ -2376,3 +2376,48 @@ Le domaine doit permettre de tester indépendamment pulsation, tempo, subdivisio
 
 **Critère final :** l'utilisateur doit pouvoir entendre et maintenir une pulsation, comprendre les subdivisions et le placement, reproduire des motifs et interagir rythmiquement avec une musique réelle. Le but n'est pas seulement de « taper juste », mais de développer une perception temporelle suffisamment stable et flexible pour jouer avec d'autres musiciens.
 
+
+
+## 40. Direction visuelle et expérience mobile
+
+### 40.1 Format et composition générale
+L'application est conçue prioritairement en **portrait**, avec une expérience mobile continue inspirée par la lisibilité et la progression accessibles de Duolingo, sans reprendre son identité graphique ni reproduire ses écrans.
+
+- Concevoir d'abord les parcours essentiels pour le format portrait et une utilisation confortable à une main.
+- Organiser les écrans autour d'une hiérarchie claire, d'un contenu principal identifiable et d'actions accessibles ; éviter les dashboards génériques, les empilements de cartes et l'esthétique de quiz scolaire.
+- Préserver une identité propre à EarTraining : les choix de couleurs, formes, typographie, illustrations, composants et animations doivent former un langage cohérent.
+- Le paysage n'est pas le format de référence de la navigation générale. Un écran spécialisé pourra néanmoins adopter une autre disposition si une tâche musicale le justifie réellement.
+
+### 40.2 Navigation et transitions
+Les changements d'onglet doivent avoir une signature animée reconnaissable : transitions organiques inspirées de bulles souples et de matière fluide.
+
+- Les éléments peuvent se dilater, se contracter, se déformer légèrement et se recomposer pour donner une continuité entre les espaces.
+- Les animations doivent rester courtes, lisibles et fluides ; elles ne doivent pas retarder l'accès au contenu ni perturber les exercices audio.
+- Prévoir une réduction ou désactivation des mouvements lorsque les préférences d'accessibilité du système le demandent.
+- Éviter les transitions standard appliquées partout sans intention. Chaque mouvement doit aider à comprendre le changement d'espace ou renforcer l'identité de l'application.
+- Les animations de navigation ne doivent jamais interrompre, redémarrer ou désynchroniser une lecture audio en cours.
+
+### 40.3 Mascotte principale — première version
+La première version utilise **une seule mascotte**, sans duo de coachs humains ni multiplication de personnages à ce stade.
+
+La direction de référence est celle des images partagées : une petite créature organique, simple et immédiatement reconnaissable, entre esprit, blob et silhouette animale stylisée. Les références montrent notamment des volumes arrondis et souples, des formes évoquant un petit chat, des silhouettes très simplifiées, ainsi que des poses expressives.
+
+- Corps compact, formes douces et légèrement asymétriques ; éviter une anatomie rigide ou trop détaillée.
+- Possibilité d'une apparence sombre presque silhouettée, avec contour lumineux, dégradés colorés ou matière irisée ; d'autres états peuvent prendre une apparence plus colorée et fluide.
+- La couleur peut évoluer selon le contexte, l'état ou l'expression, sans devenir un code pédagogique obligatoire ni suggérer une émotion universelle.
+- Conserver des signes distinctifs stables (silhouette générale, visage, proportions ou détail reconnaissable) pour que le personnage reste identifiable malgré ses variations.
+- Le personnage peut changer de posture, de forme et d'expression ; prévoir une bibliothèque cohérente de poses et d'états plutôt qu'une illustration statique réutilisée partout.
+- Il communique sans voix parlée : expressions, gestes, petites chorégraphies, réactions et bulles de texte courtes si nécessaire.
+- Son rôle est d'accompagner, de réagir et de donner du caractère à l'expérience, sans envahir l'écran ni infantiliser l'apprentissage.
+
+Les images sont des références de direction artistique, pas des modèles à recopier. Le design final doit produire un personnage original adapté à l'univers musical d'EarTraining.
+
+### 40.4 Expressions, animations et usage pédagogique
+Prévoir progressivement des états utiles à l'expérience : curiosité, écoute attentive, découverte, réussite, hésitation, encouragement, surprise, concentration et célébration. Ces états doivent être exprimés par des variations de posture, de regard, de forme et de mouvement, pas uniquement par un changement de couleur.
+
+Les animations peuvent inclure de petits rebonds, étirements, oscillations, rotations, danses ou réactions synchronisées à un événement de l'interface. Elles doivent rester discrètes pendant l'écoute et ne pas masquer les informations musicales.
+
+Ne pas utiliser la mascotte pour commenter chaque action. Sa présence doit être intentionnelle : onboarding, découverte d'une notion, retour utile après un exercice, progression importante ou moments de respiration.
+
+### 40.5 Cohérence et critères d'acceptation
+Le format portrait doit rester confortable sur les tailles d'écran Android ciblées ; la navigation doit être immédiatement compréhensible ; les transitions organiques doivent rester fluides et non bloquantes ; l'audio doit continuer sans interruption lors des changements d'onglet ; la mascotte doit rester reconnaissable dans ses différentes formes et couleurs ; les expressions doivent être lisibles à petite taille ; l'identité globale ne doit pas ressembler à une copie de Duolingo ni à une interface éducative générique.
