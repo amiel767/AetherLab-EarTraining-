@@ -734,3 +734,189 @@ La créature peut aussi adopter des poses musicales — jouer d'un instrument, b
 
 Cette précision complète la direction artistique de la section 26 : l'esprit musical est une mascotte chromatique, minimaliste et extrêmement expressive, distincte des deux coachs humains.
 
+## 27. Architecture pédagogique — première structuration du curriculum
+
+**Statut : proposition de travail à valider.** Cette section transforme les six domaines de compétences déjà retenus en une architecture d'apprentissage exploitable. Elle ne fixe pas encore les seuils chiffrés de maîtrise ni la totalité des leçons.
+
+### 27.1 Principe d'organisation : un curriculum en réseau, pas une seule ligne
+
+EarTraining ne doit pas imposer le même parcours à tous les utilisateurs. Le programme est organisé en domaines et en compétences reliées par des prérequis. Le diagnostic estime le point de départ de chaque compétence ; le moteur construit ensuite un parcours adapté.
+
+Trois règles structurent le curriculum :
+
+- **Un socle commun, plusieurs points d'entrée :** les débutants peuvent commencer par les fondations ; les musiciens expérimentés peuvent passer un diagnostic et accéder directement aux compétences pertinentes.
+- **Des domaines parallèles :** le rythme, l'écoute des timbres et certaines activités de perception peuvent être introduits tôt, sans attendre la maîtrise complète de l'harmonie.
+- **Des dépendances explicites :** une compétence avancée ne doit pas être proposée comme acquise que si les prérequis nécessaires ont été vérifiés, ou si un diagnostic démontre qu'ils sont déjà maîtrisés.
+
+### 27.2 Les grandes étapes de progression
+
+Ces étapes décrivent une progression de complexité, pas des niveaux rigides ni des durées fixes.
+
+| Étape | Objectif | Compétences principales |
+|---|---|---|
+| 0. Calibration | Comprendre le point de départ et les conditions d'écoute | Consignes, volume, latence, familiarité musicale, diagnostic initial |
+| 1. Écouter | Développer l'attention auditive et les repères | Hauteur, grave/aigu, contour mélodique, répétition, contraste, pulsation |
+| 2. Discriminer | Entendre les différences entre éléments proches | Intervalles simples, mouvement mélodique, qualités d'accords, motifs rythmiques |
+| 3. Identifier | Associer une perception à une catégorie musicale | Noms d'intervalles, triades, septièmes, degrés et fonctions élémentaires |
+| 4. Relier | Comprendre les éléments dans un contexte | Tonalité, basse, progression, cadence, résolution, relations entre accords |
+| 5. Anticiper | Prévoir auditivement ce qui peut suivre | Direction mélodique, fonction, mouvement de basse, résolution, continuité rythmique |
+| 6. Appliquer | Utiliser l'écoute dans une situation musicale | Accompagnement, reproduction, choix de voicings, transcription guidée, improvisation |
+| 7. Transférer | Vérifier une compétence hors de son contexte d'apprentissage | Nouvelles tonalités, registres, timbres, dispositions, tempos et contextes musicaux |
+
+Le passage d'une étape à la suivante dépend des résultats observés, et non du seul nombre de leçons terminées ou de l'XP accumulée.
+
+### 27.3 Les parcours de compétences
+
+#### A. Hauteur, notes et intervalles
+
+1. Distinguer grave et aigu.
+2. Repérer une note répétée ou différente.
+3. Reconnaître un mouvement ascendant, descendant ou stable.
+4. Comparer deux distances sonores sans devoir les nommer.
+5. Discriminer les intervalles mélodiques.
+6. Discriminer les intervalles harmoniques.
+7. Identifier les intervalles avec une référence, puis sans référence.
+8. Retrouver un intervalle dans une mélodie ou un contexte instrumental.
+9. Reproduire ou chanter une note, un intervalle ou un motif lorsque le matériel le permet.
+10. Transférer la reconnaissance à d'autres tonalités, octaves et timbres.
+
+#### B. Intelligence des accords
+
+1. Distinguer un son isolé de plusieurs sons simultanés.
+2. Comparer une sonorité stable, sombre, lumineuse ou tendue sans imposer ces qualificatifs comme des vérités universelles.
+3. Discriminer les triades majeures, mineures, diminuées et augmentées.
+4. Identifier fondamentale et qualité lorsque l'exercice le demande.
+5. Reconnaître les renversements et les changements de disposition.
+6. Introduire les accords de septième et leurs contrastes.
+7. Discriminer les qualités proches, notamment maj7 et dominante 7, m7 et autres couleurs voisines.
+8. Reconnaître les extensions, tensions et altérations progressivement.
+9. Reconnaître des accords sans fondamentale explicite et dans des voicings variés.
+10. Retrouver les mêmes qualités dans une progression et avec plusieurs timbres.
+
+#### C. Tonalité et intelligence harmonique
+
+1. Entendre une note de référence et un centre tonal.
+2. Explorer les notes autour d'une tonique avec un drone.
+3. Ressentir et comparer stabilité, tension, attraction et résolution.
+4. Introduire les degrés et leur nomenclature.
+5. Distinguer les grandes fonctions : tonique, sous-dominante et dominante.
+6. Reconnaître les mouvements harmoniques simples.
+7. Identifier les cadences et progressions courantes.
+8. Relier accords, degrés, basse et fonction.
+9. Explorer les emprunts modaux et les changements de centre tonal.
+10. Anticiper et expliquer des mouvements harmoniques dans des contextes variés.
+
+L'expérience par drone doit précéder ou accompagner l'introduction des étiquettes théoriques lorsque cela améliore la compréhension auditive.
+
+#### D. Intelligence rythmique — parcours parallèle
+
+1. Sentir et maintenir une pulsation.
+2. Distinguer pulsation et rythme joué.
+3. Comparer des durées et subdivisions.
+4. Reconnaître et reproduire des motifs courts.
+5. Comprendre les accents et les mesures.
+6. Discriminer des motifs plus complexes et des syncopes.
+7. Travailler les changements de tempo et les mesures composées.
+8. Introduire progressivement les polyrythmies.
+9. Maintenir une pulsation tout en écoutant une autre partie.
+10. Appliquer le rythme à des contextes musicaux et instrumentaux variés.
+
+Le rythme ne doit pas être relégué à une phase tardive : il peut être entraîné dès les premières séances, avec une difficulté adaptée.
+
+#### E. Timbres et contexte musical — parcours transversal
+
+1. Découvrir les différences de familles sonores.
+2. Distinguer les paramètres de timbre sans confondre timbre et hauteur.
+3. Reconnaître une même note ou structure avec plusieurs instruments.
+4. Repérer un élément dans un contexte simple, puis dans un mélange.
+5. Réduire progressivement la familiarité du timbre utilisé.
+6. Vérifier le transfert sans faire du timbre un indice de réponse.
+
+Les styles (gospel, jazz, blues, classique et autres) servent de contextes d'application et de découverte, pas de catégories de niveau obligatoires.
+
+#### F. Application musicale — intégration progressive
+
+1. Retrouver une note ou un motif entendu.
+2. Reproduire une ligne simple.
+3. Identifier une basse ou un changement d'accord.
+4. Anticiper un changement harmonique.
+5. Choisir des notes ou accords compatibles avec un contexte donné.
+6. Accompagner une progression avec des choix guidés.
+7. Comparer des voicings et des mouvements de voix.
+8. Compléter ou reproduire une progression.
+9. Improviser à partir de contraintes auditives simples.
+10. Réutiliser les compétences dans des contextes nouveaux et moins guidés.
+
+### 27.4 Structure commune d'une compétence
+
+Chaque compétence du curriculum doit être décrite avec la même fiche de référence :
+
+- Identifiant stable et nom de la compétence.
+- Domaine et compétences prérequises.
+- Objectif auditif observable.
+- Expérience de découverte (« Feel »).
+- Explication et vocabulaire introduits (« Discover »).
+- Exercices de reconnaissance et de discrimination.
+- Exercices de rappel sans aide.
+- Exercices d'application en contexte.
+- Variantes contrôlées : tonalité, registre, voicing, timbre, tempo et densité.
+- Erreurs et confusions que le moteur doit détecter.
+- Critères de maîtrise et conditions de réévaluation différée.
+- Critères de transfert vers des stimuli non rencontrés.
+- Aides visuelles et auditives autorisées ou masquées selon le type d'évaluation.
+
+Cette structure doit permettre d'ajouter de nouvelles compétences sans inventer un format pédagogique différent à chaque fois.
+
+### 27.5 Progression à l'intérieur d'une compétence
+
+Une compétence ne doit pas être déclarée maîtrisée après une seule bonne réponse. Le moteur doit distinguer au minimum :
+
+1. **Découverte :** l'utilisateur explore la notion, avec guidage.
+2. **Familiarisation :** il commence à reconnaître les contrastes.
+3. **Reconnaissance assistée :** il réussit avec des indices ou des choix proposés.
+4. **Reconnaissance autonome :** il identifie sans aide déterminante.
+5. **Stabilité :** il réussit de manière répétée, dans plusieurs essais comparables.
+6. **Rétention :** il conserve la compétence après un délai.
+7. **Transfert :** il réussit avec des variations et des contextes non familiers.
+8. **Application :** il sait réutiliser la compétence dans une situation musicale.
+
+Ces états ne sont pas nécessairement tous strictement linéaires : certaines compétences peuvent être appliquées avec guidage avant d'atteindre une reconnaissance autonome complète. Le profil doit conserver cette distinction.
+
+### 27.6 Diagnostic initial et placement
+
+Le diagnostic ne doit pas être un examen long et intimidant. Il doit estimer progressivement les compétences utiles au placement :
+
+- proposer des tâches courtes issues de plusieurs domaines ;
+- commencer avec des stimuli accessibles et ajuster la difficulté ;
+- distinguer absence de connaissance théorique et difficulté perceptive ;
+- éviter de conclure à une faiblesse sur la base d'un petit nombre de réponses ;
+- repérer les compétences déjà solides pour éviter de faire recommencer inutilement tout le programme ;
+- identifier les zones incertaines à vérifier lors des premières séances.
+
+Le placement est révisable : les performances observées pendant les entraînements peuvent corriger l'estimation initiale.
+
+### 27.7 Principes de maîtrise et de validation
+
+Les seuils numériques définitifs restent à définir après prototypage et collecte de données. Les règles de fond sont néanmoins les suivantes :
+
+- Une réussite isolée ne suffit pas à valider une compétence.
+- L'exactitude doit être interprétée avec le temps de réponse et la taille de l'échantillon.
+- Les aides, choix multiples et indices visuels doivent être enregistrés pour qualifier le niveau d'autonomie.
+- Les variations de stimuli doivent être contrôlées afin de mesurer une vraie compétence et non la mémorisation d'un exemple.
+- La rétention doit être mesurée sur des essais différés.
+- Le transfert doit employer des variations non utilisées dans l'apprentissage.
+- Une compétence fragile peut être réactivée sans effacer les acquis précédents.
+- Les critères doivent être adaptés au type de compétence : les seuils d'une tâche rythmique ne se déduisent pas automatiquement de ceux d'une tâche de reconnaissance d'accords.
+
+### 27.8 Décisions encore nécessaires pour finaliser le curriculum
+
+- Déterminer le niveau de granularité des leçons et la taille des unités de progression.
+- Établir les prérequis exacts entre compétences et les exceptions possibles.
+- Définir les variantes minimales nécessaires pour valider chaque compétence.
+- Fixer les intervalles de réévaluation et les règles de répétition espacée.
+- Définir les seuils quantitatifs à partir de prototypes et de tests, et non arbitrairement.
+- Établir la liste complète des exercices disponibles pour chaque compétence.
+- Déterminer les compétences incluses dans le premier MVP et celles reportées aux versions suivantes.
+
+Cette architecture est une première proposition de curriculum. Elle doit être confrontée à des scénarios d'apprentissage réels avant de devenir la spécification pédagogique définitive.
+
