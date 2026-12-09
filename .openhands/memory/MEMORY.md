@@ -123,6 +123,18 @@ toute décision de conception.
   (`ComposeTimeoutException` dans `forceRedraw`). Utiliser directement
   `onRoot().captureRoboImage(...)`.
 
+## Navigation shell (2026-12-09)
+- `AppShell` : `SettingsButton` en haut à gauche (48 dp, gear vector 20 dp, press
+  scale 0.965, `indication = null`) puis `AetherTabRow` avec les 5 espaces du plan :
+  Home, Training, Assessments, Library, Profile.
+- `AetherTabRow` : `BoxWithConstraints`, `tabWidth = (maxWidth - 16.dp) / 5`,
+  indicateur 24×2 dp qui glisse via `motion.organicBubbleSpring()` (damping 0.78).
+  `selectable(selected, indication = null, role = Role.Tab)` : pas de ripple.
+- « Assessments » tient à 360 dp avec 11 sp, letter-spacing 0, sans padding interne.
+- Captures `TabsCaptureTest` : `tabs_home.png`, `tabs_training.png`, `tabs_360.png`.
+- Page de preuve `eartraining-tabs` : anti-slop **PASS severity 0** (après retrait
+  du tiret cadratin du `<title>` et de la police Inter).
+
 ## Pièges coûteux
 - Le shell du sandbox mange les guillemets **doubles** : utiliser des guillemets
   **simples** et vérifier l'effet sur disque, pas le code de sortie.

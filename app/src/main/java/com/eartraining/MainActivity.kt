@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.eartraining.ui.EmptyThemeScreen
+import com.eartraining.ui.AppShell
 import com.eartraining.ui.theme.EarTrainingTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             EarTrainingTheme {
-                EmptyThemeScreen()
+                AppShell()
             }
         }
     }

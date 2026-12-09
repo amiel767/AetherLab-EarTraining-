@@ -32,6 +32,12 @@ Le module `app/` existe depuis le 2026-12-09 : `com.eartraining`, thème AetherL
 écran de base `EmptyThemeScreen` (fond `bgCanvas` uniquement, aucun élément).
 Les composants du pack seront importés un par un, pas en bloc.
 
+Navigation posée : `AppShell` -> `SettingsButton` en haut à gauche (48 dp, gear 20 dp,
+press scale 0.965, sans ripple) + `AetherTabRow` (Home, Training, Assessments,
+Library, Profile). L'indicateur est un trait bleu de 24 dp qui glisse en spring ;
+aucune pilule par onglet, aucune indication ripple. Les labels font 11 sp,
+letter-spacing 0, sans padding interne : « Assessments » tient à 360 dp.
+
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session
 >
 > **Lire `AGENTS/DESIGN_AGENT.md` avant TOUTE tâche visuelle.** Aucune exception :
