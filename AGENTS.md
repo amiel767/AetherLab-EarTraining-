@@ -21,7 +21,7 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 | `.agents/skills/` | 142 skills (Compose, Kotlin, audio, design, méthode) |
 | `plugins/ear-toolkit/`, `ear-learning/`, `ear-ops/` | agents, commandes, checklists |
 | `tools/` | chaîne d'agents : sélection de skills, preuve design, mémoire, captures, veille |
-| `design/` | Design System Pack : spec, tokens Kotlin, composants, analyse et page de rendu |
+| `design/` | Design System Pack (thème AetherLab) : spec, tokens Kotlin, composants, analyse et page de rendu |
 | `.openhands/hooks/` + `hooks.json` | hooks de session, de message et d'usage |
 | `.openhands/memory/` | index, wiki daté, leçons, rétro, boîte d'échecs |
 | `docs/journal/` | journal verbatim des messages utilisateur |
@@ -80,6 +80,18 @@ Le plan `ARCHITECTURE_PLAN.md` est la référence. Points structurants à ne pas
 contredire sans demande explicite :
 
 - **Android natif**, entraînement auditif musical pour tous les niveaux.
+- **Langue de l'app : anglais (US).** Tous les textes visibles par l'utilisateur
+  — titres, libellés, boutons, messages, onboarding, erreurs, exemples des packs
+  de design — sont écrits en anglais. Les identifiants Kotlin et les clés sont en
+  anglais. La documentation interne et les échanges avec l'utilisateur restent en
+  français.
+- **Thème visuel : AetherLab** (*Slate & Soft Blue*). On réutilise les tokens de
+  l'app AetherLab (`AppColors.kt`) : fond `#141B27` → `#0F141D`, panneaux
+  `#1A2230` / `#232C3E`, encre `#E9EDF5`, accent bleu `#8FB2E8`, sauge
+  `#86A394`, ambre `#D8A24A`, rose `#C2587A`, danger `#E8708F`. Polices Plus
+  Jakarta Sans + JetBrains Mono, rayons 18/16/12 dp. Ne pas introduire une autre
+  palette ; toute valeur dérivée ne change que la luminance et se documente dans
+  `design/DESIGN_SYSTEM.md`.
 - **Promesse** : apprendre à entendre et comprendre la musique en jouant, pas une
   succession de QCM.
 - **Principes** : *Feel before naming* ; *Play to learn* ; *Learn anywhere* ;
@@ -137,7 +149,7 @@ contredire sans demande explicite :
 - Ne pas confondre avec `.openhands/memory/` (leçons et wiki) ni avec un historique
   de sessions.
 
-## Raisonnement visible dans l'UI
+## Raisonnement visible dans l'UI — mode Cool
 
 Le raisonnement natif reste actif — ne rien désactiver. Mais l'UI web n'affiche pas
 `responses_reasoning_item` : le CoT arrive dans `ActionEvent.responses_reasoning_item.content`
@@ -145,6 +157,25 @@ alors que l'UI rend `ActionEvent.thought`. **Règle : écrire 1-2 phrases de rai
 en texte visible AVANT chaque appel d'outil.** Un appel sans texte laisse `thought=[]`
 → tour muet, donc défaut. Relire le CoT complet : `python3 tools/reasoning_show.py
 <conversation_id> --raw`.
+
+**Mode Cool (demande utilisateur, 2026-12-09)** : ces textes sont activés et écrits
+dans un ton d'agent cool, dynamique et complice, en français. Un à deux phrases
+maximum, puis l'action. Un **emoji d'expression** (un seul, jamais une pluie)
+peut ouvrir ou fermer la phrase pour donner le tempo :
+
+- 🔍 j'inspecte / je vérifie un fait ;
+- 🧩 je corrige / j'assemble ;
+- 🎨 je touche au design ;
+- ⚙️ je lance un outil ou un build ;
+- ✅ je prouve / je valide ;
+- ⚠️ un risque ou une limite ;
+- 📝 je documente / je commit ;
+- 🚀 je livre.
+
+Le style reste sobre et utile : pas d'emoji dans le code, les chemins, les
+commandes, les messages de commit ni les noms de fichiers. Pas d'emoji si le tour
+est purement conversationnel. Le contenu technique prime ; l'emoji est le
+sel, pas le plat.
 
 ## Preuves visuelles et captures
 
@@ -168,8 +199,10 @@ en texte visible AVANT chaque appel d'outil.** Un appel sans texte laisse `thoug
 
 ## Conventions
 
-- **Langue** : répondre en français ; les identifiants et messages de commit suivent
-  le style `[EarTraining] <résumé> — Compile: OK`.
+- **Langue** : répondre en français, ton Cool et dynamique (voir « Raisonnement
+  visible ») ; l'interface de l'app et tous ses textes visibles sont en anglais.
+  Les identifiants et messages de commit suivent le style
+  `[EarTraining] <résumé> — Compile: OK`.
 - **Commits** : un commit par étape qui compile, avec
   `Co-authored-by: openhands <openhands@all-hands.dev>`. Ne pas pousser vers le
   remote sans demande explicite de l'utilisateur.

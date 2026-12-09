@@ -21,7 +21,7 @@ data class EarSpacing(
 
 @Immutable
 data class EarShapes(
-    val containerLarge: RoundedCornerShape = RoundedCornerShape(24.dp),
+    val containerLarge: RoundedCornerShape = RoundedCornerShape(18.dp),
     val cardMedium: RoundedCornerShape = RoundedCornerShape(16.dp),
     val controlSmall: RoundedCornerShape = RoundedCornerShape(12.dp),
     val pill: RoundedCornerShape = RoundedCornerShape(50),

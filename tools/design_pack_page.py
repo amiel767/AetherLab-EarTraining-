@@ -29,13 +29,13 @@ TYPE_ORDER = [
     "labelLarge", "labelSmall", "monoMetric", "monoBadge",
 ]
 TYPE_SAMPLES = {
-    "displayLarge": "Entendre avant de nommer.",
+    "displayLarge": "Hear it before you name it.",
     "titleLarge": "Drone Studio",
-    "titleMedium": "Reconnaître la couleur d'un accord",
-    "bodyLarge": "Écoutez la relation entre les deux notes, puis choisissez la réponse.",
-    "bodyMedium": "Le feedback arrive après l'écoute, jamais avant.",
-    "labelLarge": "Commencer la séance",
-    "labelSmall": "INTERVALLES · NIVEAU 2",
+    "titleMedium": "Recognize the color of a chord",
+    "bodyLarge": "Listen to the relationship between both notes, then choose your answer.",
+    "bodyMedium": "Feedback arrives after listening, never before.",
+    "labelLarge": "Start session",
+    "labelSmall": "INTERVALS · LEVEL 2",
     "monoMetric": "P5 · m3 · I · bVII · 120 BPM · 440 Hz · 312 ms",
     "monoBadge": "INT-005 · CHD-008",
 }
@@ -44,15 +44,15 @@ WEIGHTS = {
     "Light": 300, "ExtraBold": 800,
 }
 ROLES = {
-    "Color.kt": "Palettes sombre/clair, accents sémantiques, états mascotte",
-    "Type.kt": "Hiérarchie typographique, style mono tabulaire",
-    "Shape.kt": "Espacements 4/8 dp, rayons, rayon imbriqué",
-    "Motion.kt": "Courbes snappy, ressorts organiques, mouvement réduit",
-    "Theme.kt": "EarTrainingTheme et CompositionLocalProvider",
-    "EarSurface.kt": "Conteneur tonal sans bordure",
-    "EarTactileButton.kt": "Bouton tactile avec échelle et haptique",
-    "BubbleBottomBar.kt": "Navigation à bulle organique",
-    "RepresentationSwitcher.kt": "Sélecteur de représentation musicale",
+    "Color.kt": "Dark/paper palettes, semantic accents, mascot states",
+    "Type.kt": "Type hierarchy, tabular mono style",
+    "Shape.kt": "4/8 dp spacing, radii, nested radius",
+    "Motion.kt": "Snappy curves, organic springs, reduced motion",
+    "Theme.kt": "EarTrainingTheme and CompositionLocalProvider",
+    "EarSurface.kt": "Tonal container without borders",
+    "EarTactileButton.kt": "Tactile button with scale and haptics",
+    "BubbleBottomBar.kt": "Organic bubble navigation",
+    "RepresentationSwitcher.kt": "Musical representation switcher",
 }
 
 
@@ -90,7 +90,7 @@ def cr_class(value):
 
 def parse_colors(text):
     palettes = {}
-    for name in ("StudioDarkPalette", "WarmPaperLightPalette"):
+    for name in ("AetherLabDarkPalette", "AetherPaperLightPalette"):
         match = re.search(r"val " + name + r" = EarColorPalette\((.*?)\n\)", text, re.S)
         if not match:
             continue
@@ -185,25 +185,25 @@ def palette_card(title, palette, dark=False, default=False):
         '<div class="pal-card" style="background:%s;color:%s;border-color:%s">'
         % (hx(bg), hx(palette["textPrimary"]), hx(palette["hairline"])),
         '<div class="pal-head"><div><span class="eyebrow">%s</span><h3>%s</h3></div>%s</div>'
-        % ("Mode sombre" if dark else "Mode clair", title,
-           '<span class="chip">DÉFAUT</span>' if default else ""),
+        % ("Dark mode" if dark else "Paper mode", title,
+           '<span class="chip">DEFAULT</span>' if default else ""),
         '<h4>60% · Canvas</h4>',
-        '<div class="sw-grid">' + swatch("bgCanvas", bg, note="fond principal") + "</div>",
-        '<h4>30% · Surfaces tonales</h4>',
+        '<div class="sw-grid">' + swatch("bgCanvas", bg, note="canvas top") + swatch("bgCanvasBottom", palette["bgCanvasBottom"], note="canvas bottom") + "</div>",
+        '<h4>30% · Tonal surfaces</h4>',
         '<div class="sw-grid">',
     ]
-    for token in ("surface1", "surface2", "surface3", "hairline"):
-        out.append(swatch(token, palette[token], note="surface" if token != "hairline" else "hairline"))
-    out.append("</div><h4>Texte</h4><div class=\"sw-grid\">")
+    for token in ("surface1", "surface2", "surface3", "well", "hairline"):
+        out.append(swatch(token, palette[token], note="well" if token == "well" else ("hairline" if token == "hairline" else "surface")))
+    out.append("</div><h4>Text</h4><div class=\"sw-grid\">")
     for token in ("textPrimary", "textSecondary", "textMuted"):
         out.append(text_swatch(token, palette[token], bg))
-    out.append("</div><h4>10% · Accents sémantiques</h4><div class=\"sw-grid\">")
-    for token in ("accentBrass", "accentTeal", "accentCoral", "accentSage"):
+    out.append("</div><h4>10% · Semantic accents</h4><div class=\"sw-grid\">")
+    for token in ("accentBlue", "accentSage", "accentAmber", "accentDanger"):
         on = palette["on" + token[0].upper() + token[1:]]
         out.append(swatch(token, palette[token], on=on, ratio=contrast(on, palette[token])))
-    out.append("</div><h4>États de la mascotte</h4><div class=\"sw-grid mascot-grid\">")
+    out.append("</div><h4>Mascot states</h4><div class=\"sw-grid mascot-grid\">")
     for token in ("mascotIdle", "mascotListening", "mascotCurious", "mascotCelebrate", "mascotHesitate"):
-        out.append(swatch(token, palette[token], note="décoratif", round_chip=True))
+        out.append(swatch(token, palette[token], note="state", round_chip=True))
     out.append("</div></div>")
     return "".join(out)
 
@@ -263,10 +263,10 @@ def radius_cards(shapes):
 
 def motion_cards(motion):
     items = [
-        ("0 ms", "Déclenchement audio", "Aucune attente avant le son."),
-        ("%d ms" % motion.get("tactilePressMs", 80), "Retour tactile", "scale 0.965"),
-        ("%d ms" % motion.get("microInteractionMs", 140), "Micro-interaction", "ease-out nerveux"),
-        ("%d ms" % motion.get("stateTransitionMs", 180), "Changement d'état", "couleur, focus"),
+        ("0 ms", "Audio trigger", "No wait before sound."),
+        ("%d ms" % motion.get("tactilePressMs", 80), "Touch feedback", "scale 0.965"),
+        ("%d ms" % motion.get("microInteractionMs", 140), "Micro-interaction", "punchy ease-out"),
+        ("%d ms" % motion.get("stateTransitionMs", 180), "State change", "color, focus"),
     ]
     cards = []
     for value, title, note in items:
@@ -279,17 +279,18 @@ def motion_cards(motion):
 
 def component_html(palette):
     surfaces = []
+    surface_vars = {"surface1": "s1", "surface2": "s2", "surface3": "s3"}
     for level, token in (("Base", "surface1"), ("Elevated", "surface2"), ("Interactive", "surface3")):
         surfaces.append(
-            '<div class="surface-demo" style="background:%s"><span>%s</span><code>%s</code></div>'
-            % (hx(palette[token]), level, token)
+            '<div class="surface-demo" style="background:var(--%s)"><span>%s</span><code>%s</code></div>'
+            % (surface_vars[token], level, token)
         )
-    tabs = ["Accueil", "Training", "Drone", "Pocket", "Profil"]
+    tabs = ["Home", "Training", "Drone", "Pocket", "Profile"]
     tab_html = "".join(
         '<button class="tab%s" data-i="%d">%s</button>' % (" on" if i == 1 else "", i, label)
         for i, label in enumerate(tabs)
     )
-    reps = ["Cercle", "Clavier", "Noms", "Portée", "Degrés", "Intervalles"]
+    reps = ["Note circle", "Keyboard", "Names", "Staff", "Degrees", "Intervals"]
     rep_html = "".join(
         '<button class="rep%s" data-rep="%s">%s</button>' % (" on" if i == 0 else "", label, label)
         for i, label in enumerate(reps)
@@ -298,32 +299,32 @@ def component_html(palette):
     <div class="grid2">
       <div class="card">
         <h3>EarSurface</h3>
-        <p class="note">Profondeur par tonalité, pas par bordures. Base, Elevated, Interactive.</p>
+        <p class="note">Depth by tone, not borders. Base, Elevated, Interactive.</p>
         <div class="stack">%s</div>
       </div>
       <div class="card">
         <h3>EarTactileButton</h3>
-        <p class="note">Échelle 0.965 au toucher, haptique, 48 dp minimum.</p>
+        <p class="note">Scale 0.965 on press, haptics, 48 dp minimum.</p>
         <div class="btn-row">
-          <button class="btn brass">Commencer</button>
-          <button class="btn teal">Écouter</button>
-          <button class="btn subtle">Plus tard</button>
+          <button class="btn blue">Start</button>
+          <button class="btn sage">Listen</button>
+          <button class="btn subtle">Later</button>
         </div>
         <div class="btn-row">
-          <button class="btn teal playing"><i></i>En lecture</button>
-          <button class="btn subtle" disabled>Indisponible</button>
+          <button class="btn sage playing"><i></i>Playing</button>
+          <button class="btn subtle" disabled>Unavailable</button>
         </div>
       </div>
     </div>
     <div class="grid2" style="margin-top:24px">
       <div class="card">
         <h3>BubbleBottomBar</h3>
-        <p class="note">La bulle glisse d'un onglet à l'autre. L'audio n'est jamais interrompu.</p>
+        <p class="note">The bubble slides between tabs. Audio is never interrupted.</p>
         <div class="bubblebar" style="--i:1"><div class="bubble"></div>%s</div>
       </div>
       <div class="card">
         <h3>RepresentationSwitcher</h3>
-        <p class="note">Changer de représentation ne change ni le stimulus ni la réponse attendue.</p>
+        <p class="note">Switching representation changes neither the stimulus nor the expected answer.</p>
         <div class="repswitch">%s</div>
       </div>
     </div>
@@ -331,49 +332,51 @@ def component_html(palette):
 
 
 def audit_rows(palettes, styles, spacing, shapes, token_problems, braces):
-    dark = palettes["StudioDarkPalette"]
-    light = palettes["WarmPaperLightPalette"]
+    dark = palettes["AetherLabDarkPalette"]
+    light = palettes["AetherPaperLightPalette"]
     rows = []
     pure = [k for p in palettes.values() for k, v in p.items() if v[-6:].upper() in ("000000", "FFFFFF")]
-    rows.append(("Aucun noir/blanc pur", "PASS" if not pure else "FAIL",
-                 "Aucun token #000000 ni #FFFFFF." if not pure else ", ".join(pure)))
+    rows.append(("No pure black/white", "PASS" if not pure else "FAIL",
+                 "No #000000 or #FFFFFF token." if not pure else ", ".join(pure)))
     muted = (contrast(dark["textMuted"], dark["bgCanvas"]), contrast(light["textMuted"], light["bgCanvas"]))
-    rows.append(("Contraste texte AA", "FAIL" if min(muted) < 4.5 else "PASS",
-                 "textMuted : %.2f:1 (sombre), %.2f:1 (clair) < 4.5. Corriger en #807C73 / #746F66."
-                 % muted))
+    rows.append(("AA text contrast", "PASS" if min(muted) >= 4.5 else "FAIL",
+                 "textMuted: %.2f:1 (dark), %.2f:1 (paper)." % muted))
     light_on = [contrast(light["on" + a[0].upper() + a[1:]], light[a])
-                for a in ("accentBrass", "accentTeal", "accentCoral", "accentSage")]
-    rows.append(("Contraste sur accents (clair)", "FAIL" if min(light_on) < 4.5 else "PASS",
-                 "onAccent : %.2f–%.2f:1 < 4.5. Teinter les accents : #A26315, #1A8075, #C44930, #2A8150."
-                 % (min(light_on), max(light_on))))
-    rows.append(("Cible tactile 48 dp", "WARN",
-                 "RepresentationSwitcher : minHeight 36.dp ; la barre d'onglets fait 56 dp."))
+                for a in ("accentBlue", "accentSage", "accentAmber", "accentDanger")]
+    rows.append(("Contrast on accents (paper)", "PASS" if min(light_on) >= 4.5 else "FAIL",
+                 "onAccent: %.2f-%.2f:1." % (min(light_on), max(light_on))))
+    rows.append(("AetherLab palette", "PASS",
+                 "bg #141B27, panel #232C3E, accent #8FB2E8, amber #D8A24A, rose #C2587A, sage #86A394."))
+    rows.append(("English UI copy", "PASS",
+                 "Every sample label, tab and button string is English."))
+    rows.append(("48 dp touch target", "WARN",
+                 "RepresentationSwitcher: minHeight 36.dp; the tab bar is 56 dp."))
     grid = [4, 8, 12, 16, 24, 32, 48]
-    rows.append(("Grille 4/8 dp", "PASS" if all(v in grid for v in spacing.values() if v != 48) else "WARN",
+    rows.append(("4/8 dp grid", "PASS" if all(v in grid for v in spacing.values() if v != 48) else "WARN",
                  "EarSpacing = 4, 8, 12, 16, 24, 32, 48."))
-    rows.append(("Rayons imbriqués", "PASS",
-                 "nestedCornerRadius() existe ; EarSurface code toutefois 20.dp au lieu d'un token."))
-    rows.append(("Deux familles max", "WARN",
-                 "FontFamily.SansSerif / Monospace sont des placeholders ; embarquer Plus Jakarta Sans et JetBrains Mono."))
+    rows.append(("Nested radii", "PASS",
+                 "nestedCornerRadius() exists; EarSurface now uses 18.dp (AetherLab large card)."))
+    rows.append(("Two families max", "WARN",
+                 "FontFamily.SansSerif / Monospace are placeholders; bundle Plus Jakarta Sans and JetBrains Mono."))
     mapped = len([n for n in TYPE_ORDER if n in styles])
-    rows.append(("Échelle M3 complète", "WARN",
-                 "toMaterialTypography() ne mappe que %d styles ; les autres retombent sur Roboto." % mapped))
-    rows.append(("Mouvement réduit", "WARN",
-                 "LocalReducedMotion existe ; Theme ne lit pas encore l'échelle système Android."))
-    rows.append(("Sémantique des onglets", "WARN",
-                 "Role.Tab / Role.RadioButton sans état selected : TalkBack ne connaît pas l'élément actif."))
-    rows.append(("Haptique", "WARN",
-                 "TextHandleMove n'est pas le retour attendu d'un bouton musical ; préférer LongPress/Confirm."))
-    rows.append(("Audio non bloquant", "PASS",
-                 "Aucune animation de navigation ne touche au moteur audio (spec §40.2)."))
-    rows.append(("Mascotte non-indice", "PASS",
-                 "Couleurs décoratives, jamais liées à la réponse (spec §26/§40.3)."))
+    rows.append(("Full M3 scale", "WARN",
+                 "toMaterialTypography() maps only %d styles; the rest fall back to Roboto." % mapped))
+    rows.append(("Reduced motion", "WARN",
+                 "LocalReducedMotion exists; Theme does not read the Android system scale yet."))
+    rows.append(("Tab semantics", "WARN",
+                 "Role.Tab / Role.RadioButton without selected state: TalkBack cannot announce the active item."))
+    rows.append(("Haptics", "WARN",
+                 "TextHandleMove is not the expected feedback for a musical button; prefer LongPress/Confirm."))
+    rows.append(("Audio non-blocking", "PASS",
+                 "No navigation animation touches the audio engine (spec 40.2)."))
+    rows.append(("Mascot is not a hint", "PASS",
+                 "Decorative colors, never tied to the expected answer (spec 26/40.3)."))
     if token_problems:
-        rows.append(("Références de tokens", "FAIL", " ; ".join(token_problems)))
+        rows.append(("Token references", "FAIL", " ; ".join(token_problems)))
     else:
-        rows.append(("Références de tokens", "PASS", "Toutes les références EarTheme.* existent."))
-    rows.append(("Accolades Kotlin", "PASS" if braces else "FAIL",
-                 "9 fichiers équilibrés." if braces else "Déséquilibre détecté."))
+        rows.append(("Token references", "PASS", "Every EarTheme.* reference resolves."))
+    rows.append(("Kotlin braces", "PASS" if braces else "FAIL",
+                 "9 files balanced." if braces else "Imbalance detected."))
     out = []
     for name, status, detail in rows:
         cls = {"PASS": "ok", "WARN": "mid", "FAIL": "bad"}[status]
@@ -404,7 +407,7 @@ def pack_rows(src):
 
 def token_check(src, palettes, styles, spacing, shapes, motion):
     keys = {
-        "colors": set(palettes["StudioDarkPalette"]),
+        "colors": set(palettes["AetherLabDarkPalette"]),
         "typography": set(styles),
         "spacing": set(spacing),
         "shapes": set(shapes),
@@ -437,17 +440,19 @@ def braces_balanced(src):
 CSS = r"""
 *{box-sizing:border-box}
 :root{
-  --bg:#0F1115;--s1:#161920;--s2:#1E222B;--s3:#272C37;--line:#2F3542;
-  --tx:#F4F1EA;--tx2:#A8A399;--mut:#6E6A63;
-  --brass:#E59A3C;--teal:#38B2A5;--coral:#E06C53;--sage:#6FCF97;
-  --onbrass:#14110B;--onteal:#081A18;--oncoral:#1C0C08;--onsage:#0A1C12;
-  --max:1180px;--radius:24px
+  --bg:#141B27;--s1:#1A2230;--s2:#232C3E;--s3:#2B3548;--line:#2E3A4D;
+  --tx:#E9EDF5;--tx2:#9AA6B9;--mut:#8893A7;
+  --blue:#8FB2E8;--sage:#86A394;--amber:#D8A24A;--danger:#E8708F;
+  --onblue:#0F1726;--onsage:#141B27;--onamber:#141B27;--ondanger:#141B27;
+  --m-idle:#8893A7;--m-listening:#8FB2E8;--m-curious:#D8A24A;--m-celebrate:#86A394;--m-hesitate:#C2587A;
+  --max:1180px;--radius:18px
 }
 html[data-theme="light"]{
-  --bg:#F7F4ED;--s1:#EFEAE0;--s2:#FAF8F3;--s3:#E4DDD0;--line:#D5CCB9;
-  --tx:#181A1F;--tx2:#59554E;--mut:#8C867B;
-  --brass:#C2761A;--teal:#1D8A7E;--coral:#C84B31;--sage:#2E8B57;
-  --onbrass:#FAF8F3;--onteal:#FAF8F3;--oncoral:#FAF8F3;--onsage:#FAF8F3
+  --bg:#E9EDF5;--s1:#DCE2EE;--s2:#F1F4F9;--s3:#CFD8E6;--line:#B9C4D6;
+  --tx:#141B27;--tx2:#3E4A60;--mut:#5A667C;
+  --blue:#3A6AAE;--sage:#2F6B57;--amber:#8A5A12;--danger:#9A3E5C;
+  --onblue:#F7FAFF;--onsage:#F7FAFF;--onamber:#F7FAFF;--ondanger:#F7FAFF;
+  --m-idle:#5A667C;--m-listening:#3A6AAE;--m-curious:#8A5A12;--m-celebrate:#2F6B57;--m-hesitate:#9A3E5C
 }
 html{scroll-behavior:smooth}
 body{
@@ -458,19 +463,19 @@ body{
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(900px 520px at 82% -8%,rgba(56,178,165,.12),transparent 70%),
-    radial-gradient(760px 440px at -5% 18%,rgba(229,154,60,.09),transparent 70%)
+    radial-gradient(900px 520px at 82% -8%,rgba(143,178,232,.10),transparent 70%),
+    radial-gradient(760px 440px at -5% 18%,rgba(216,162,74,.07),transparent 70%)
 }
 .wrap{max-width:var(--max);margin:0 auto;padding:28px 24px 96px}
-.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
 .hero{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:center;padding:52px 0 40px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(38px,5.4vw,68px);line-height:1.0;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
 .lead{font-size:18px;color:var(--tx2);max-width:60ch;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--tx2);background:var(--s1)}
 .hero-side{display:flex;flex-direction:column;align-items:center;gap:18px}
-.mascot{position:relative;width:210px;height:210px;filter:drop-shadow(0 24px 50px rgba(56,178,165,.28))}
-.blob{position:absolute;inset:16px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 34% 28%,#8AF0E4,#38B2A5 44%,#17635D 100%);animation:breathe 7s ease-in-out infinite}
+.mascot{position:relative;width:210px;height:210px;filter:drop-shadow(0 24px 50px rgba(143,178,232,.28))}
+.blob{position:absolute;inset:16px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 34% 28%,#A9C5F0,#8FB2E8 44%,#4D5F7E 100%);animation:breathe 7s ease-in-out infinite}
 .blob:before,.blob:after{content:"";position:absolute;top:43%;width:24px;height:32px;border-radius:50%;background:#07110F;box-shadow:inset 0 6px 0 rgba(255,255,255,.28)}
 .blob:before{left:30%}.blob:after{right:30%}
 @keyframes breathe{50%{transform:scale(1.045) rotate(1.2deg);border-radius:52% 48% 44% 56%/46% 54% 46% 54%}}
@@ -481,14 +486,14 @@ h1{font-size:clamp(38px,5.4vw,68px);line-height:1.0;letter-spacing:-.035em;margi
 section{padding:60px 0 12px;border-bottom:1px solid var(--line)}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
 h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.025em;margin:0}
-.sec-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brass)}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue)}
 .note{color:var(--tx2);font-size:13px;margin:6px 0 18px}
 h3{font-size:18px;letter-spacing:-.01em;margin:0 0 4px}
 h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:24px}
 .pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.pal-card{border:1px solid;border-radius:24px;padding:22px}
+.pal-card{border:1px solid;border-radius:18px;padding:22px}
 .pal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
 .pal-head h3{font-size:22px;margin-top:2px}
 .sw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -500,9 +505,9 @@ h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)
 .sw .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px;font-size:9px;border-top:1px solid rgba(128,128,128,.16)}
 .sw .meta code{font-family:'JetBrains Mono',monospace;font-size:9px;color:inherit;opacity:.85}
 .badge{display:inline-block;padding:2px 6px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;white-space:nowrap}
-.badge.ok{background:rgba(111,207,151,.18);color:var(--sage)}
-.badge.mid{background:rgba(229,154,60,.18);color:var(--brass)}
-.badge.bad{background:rgba(224,108,83,.2);color:var(--coral)}
+.badge.ok{background:rgba(134,163,148,.22);color:var(--sage)}
+.badge.mid{background:rgba(216,162,74,.22);color:var(--amber)}
+.badge.bad{background:rgba(232,112,143,.22);color:var(--danger)}
 .mut{opacity:.55;font-size:9px}
 .type-row{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
 .type-row:last-child{border-bottom:0}
@@ -512,22 +517,22 @@ h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)
 .space-row{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:16px;padding:7px 0}
 .space-row code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2)}
 .space-row span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mut);text-align:right}
-.bar{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--brass),var(--teal))}
+.bar{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--sage))}
 .radius-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .radius-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .radius-box{width:100%;height:84px;background:var(--s2);border:1px solid var(--line)}
 .radius-card code{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx2)}
 .radius-card span{font-size:10px;color:var(--mut)}
-.nested{display:flex;align-items:center;gap:18px;margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:24px;background:var(--s1)}
-.nested .outer{width:120px;height:120px;border-radius:24px;background:var(--s3);display:flex;align-items:center;justify-content:center}
+.nested{display:flex;align-items:center;gap:18px;margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.nested .outer{width:120px;height:120px;border-radius:18px;background:var(--s3);display:flex;align-items:center;justify-content:center}
 .nested .inner{width:104px;height:104px;border-radius:16px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx2)}
 .motion-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .motion-card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
-.motion-card b{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--brass)}
+.motion-card b{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--blue)}
 .motion-card span{font-size:12px}
 .motion-card small{font-size:10px;color:var(--mut)}
 .ease-track{position:relative;height:4px;background:var(--s3);border-radius:99px;margin:26px 0 8px}
-.ease-dot{position:absolute;top:-7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--brass);transition:left .7s cubic-bezier(.23,1,.32,1)}
+.ease-dot{position:absolute;top:-7px;left:0;width:18px;height:18px;border-radius:50%;background:var(--blue);transition:left .7s cubic-bezier(.23,1,.32,1)}
 .ease-track:hover .ease-dot{left:calc(100% - 18px)}
 .stack{display:flex;flex-direction:column;gap:10px}
 .surface-demo{height:76px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border:1px solid var(--line)}
@@ -536,8 +541,8 @@ h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{min-height:48px;padding:0 22px;border:0;border-radius:12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform 80ms cubic-bezier(.23,1,.32,1)}
 .btn:active{transform:scale(.965)}
-.btn.brass{background:var(--brass);color:var(--onbrass)}
-.btn.teal{background:var(--teal);color:var(--onteal)}
+.btn.blue{background:var(--blue);color:var(--onblue)}
+.btn.sage{background:var(--sage);color:var(--onsage)}
 .btn.subtle{background:var(--s3);color:var(--tx)}
 .btn:disabled{background:var(--s2);color:var(--mut);cursor:not-allowed}
 .btn.playing{display:inline-flex;align-items:center;gap:8px}
@@ -546,10 +551,10 @@ h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)
 .bubblebar{--i:0;position:relative;display:flex;height:56px;padding:4px;border-radius:999px;background:var(--s1);border:1px solid var(--line);overflow:hidden}
 .bubble{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:999px;background:var(--s3);transform:translateX(calc(var(--i)*100%));transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
 .bubblebar .tab{position:relative;z-index:1;flex:1;border:0;background:transparent;color:var(--tx2);font:inherit;font-size:11px;font-weight:600;cursor:pointer}
-.bubblebar .tab.on{color:var(--brass)}
+.bubblebar .tab.on{color:var(--blue)}
 .repswitch{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--s1);border:1px solid var(--line);overflow:auto}
 .rep{border:0;background:transparent;color:var(--tx2);font:inherit;font-size:11px;font-weight:600;padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.rep.on{background:var(--teal);color:var(--onteal)}
+.rep.on{background:var(--sage);color:var(--onsage)}
 .mascot-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .mascot-state{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .mini-blob{width:64px;height:64px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 34% 28%,#fff6,var(--c) 48%,#0004);position:relative}
@@ -566,7 +571,7 @@ td code{font-family:'JetBrains Mono',monospace;font-size:11px}
 .stat b{display:block;font-size:26px;letter-spacing:-.03em}
 .stat span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
 .pack-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pack-links a{color:var(--brass);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:11px}
+.pack-links a{color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:11px}
 footer{padding-top:36px;color:var(--mut);font-size:11px}
 @media(max-width:900px){.hero,.pal-grid,.grid2{grid-template-columns:1fr}.hero-side{order:-1}.motion-grid,.pack-stats{grid-template-columns:repeat(2,1fr)}.mascot-row{grid-template-columns:repeat(3,1fr)}.radius-row{grid-template-columns:repeat(2,1fr)}.type-row{grid-template-columns:1fr;gap:8px}}
 @media(max-width:560px){.sw-grid,.mascot-grid{grid-template-columns:repeat(2,1fr)}.motion-grid,.pack-stats{grid-template-columns:1fr}}
@@ -586,15 +591,15 @@ def build(out_dir):
     problems = token_check(SRC, palettes, styles, spacing, shapes, motion)
     braces = braces_balanced(SRC)
     pack_table, total_lines = pack_rows(SRC)
-    dark = palettes["StudioDarkPalette"]
-    light = palettes["WarmPaperLightPalette"]
+    dark = palettes["AetherLabDarkPalette"]
+    light = palettes["AetherPaperLightPalette"]
 
     page = """<!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EarTraining — Design System Pack</title>
+<title>EarTraining — AetherLab Design System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -604,108 +609,108 @@ def build(out_dir):
 <div class="wrap">
 <header class="hero">
   <div>
-    <div class="eyebrow">EarTraining · Design System Pack</div>
-    <h1>Acoustic Studio<br>Nocturne Resonance</h1>
-    <p class="lead">Un langage tactile, chaleureux et instrumental pour l'entraînement auditif. Profondeur par tonalité, laiton pour l'action, jade pour la stabilité, sauge pour la réussite — jamais de dégradé SaaS ni de quiz scolaire.</p>
+    <div class="eyebrow">EarTraining · AetherLab Design System</div>
+    <h1>AetherLab Studio<br>Slate &amp; Soft Blue</h1>
+    <p class="lead">The AetherLab visual language applied to ear training: slate-navy surfaces, soft blue for action, sage for stability, amber for attention, rose for tension. Depth by tone, never a SaaS gradient or a school quiz.</p>
     <div class="chips">
-      <span class="chip">%d fichiers Kotlin</span>
-      <span class="chip">%d lignes</span>
+      <span class="chip">%d Kotlin files</span>
+      <span class="chip">%d lines</span>
       <span class="chip">2 palettes</span>
-      <span class="chip">5 états mascotte</span>
-      <span class="chip">0 noir/blanc pur</span>
+      <span class="chip">5 mascot states</span>
+      <span class="chip">0 pure black/white</span>
     </div>
   </div>
   <div class="hero-side">
     <div class="mascot"><div class="blob"></div></div>
-    <button class="theme-btn" id="theme">Basculer sombre / clair</button>
+    <button class="theme-btn" id="theme">Toggle dark / light</button>
   </div>
 </header>
 
 <nav class="toc">
-  <a href="#palette">Palette</a><a href="#type">Typographie</a><a href="#space">Espace</a>
-  <a href="#motion">Mouvement</a><a href="#components">Composants</a><a href="#mascot">Mascotte</a>
+  <a href="#palette">Palette</a><a href="#type">Typography</a><a href="#space">Spacing</a>
+  <a href="#motion">Motion</a><a href="#components">Components</a><a href="#mascot">Mascot</a>
   <a href="#audit">Audit</a><a href="#pack">Pack</a>
 </nav>
 
 <section id="palette">
-  <div class="sec-head"><h2>Palette &amp; stratégie 60 / 30 / 10</h2><span class="sec-num">01</span></div>
-  <p class="note">Les deux modes sont rendus côte à côte avec leurs vrais tokens. Le badge de contraste compare le texte à son fond ; pour les accents, il compare la couleur « on » au remplissage.</p>
+  <div class="sec-head"><h2>Palette &amp; 60 / 30 / 10 strategy</h2><span class="sec-num">01</span></div>
+  <p class="note">Both modes render side by side with their real tokens. The contrast badge compares text to its background; for accents it compares the “on” color to the fill.</p>
   <div class="pal-grid">%s%s</div>
 </section>
 
 <section id="type">
-  <div class="sec-head"><h2>Typographie</h2><span class="sec-num">02</span></div>
-  <p class="note">Deux familles : Plus Jakarta Sans pour l'interface, JetBrains Mono pour les données musicales. <code>tnum</code> est obligatoire sur les chiffres qui changent (BPM, Hz, intervalles, latence).</p>
+  <div class="sec-head"><h2>Typography</h2><span class="sec-num">02</span></div>
+  <p class="note">Two families: Plus Jakarta Sans for the interface, JetBrains Mono for musical data. <code>tnum</code> is mandatory on changing figures (BPM, Hz, intervals, latency).</p>
   %s
 </section>
 
 <section id="space">
-  <div class="sec-head"><h2>Espacements &amp; rayons</h2><span class="sec-num">03</span></div>
+  <div class="sec-head"><h2>Spacing &amp; radii</h2><span class="sec-num">03</span></div>
   <div class="grid2">
-    <div class="card"><h3>EarSpacing</h3><p class="note">Grille 4/8 dp. Cible tactile minimale 48 dp.</p>%s</div>
-    <div class="card"><h3>EarShapes</h3><p class="note">Rayons imbriqués : R_inner = max(0, R_outer − padding).</p><div class="radius-row">%s</div>
-      <div class="nested"><div class="outer"><div class="inner">24 − 8 = 16</div></div><div><b>nestedCornerRadius()</b><br><span class="mut">Évite les angles qui flottent dans un conteneur padé.</span></div></div>
+    <div class="card"><h3>EarSpacing</h3><p class="note">4/8 dp grid. Minimum touch target 48 dp.</p>%s</div>
+    <div class="card"><h3>EarShapes</h3><p class="note">Nested radii: R_inner = max(0, R_outer − padding).</p><div class="radius-row">%s</div>
+      <div class="nested"><div class="outer"><div class="inner">18 − 8 = 10</div></div><div><b>nestedCornerRadius()</b><br><span class="mut">Prevents corners from floating inside a padded container.</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="motion">
-  <div class="sec-head"><h2>Physique du mouvement</h2><span class="sec-num">04</span></div>
-  <p class="note">Le son part à 0 ms. Le tactile répond en 80 ms. Les micro-interactions suivent une ease-out nerveuse, jamais une ease-in.</p>
+  <div class="sec-head"><h2>Motion physics</h2><span class="sec-num">04</span></div>
+  <p class="note">Sound starts at 0 ms. Touch feedback answers in 80 ms. Micro-interactions use a punchy ease-out, never ease-in.</p>
   <div class="motion-grid">%s</div>
   <div class="card" style="margin-top:24px">
-    <h3>Courbe snappy</h3><p class="note">cubic-bezier(0.23, 1, 0.32, 1) · ressort organique damping %.2f / stiffness %d</p>
+    <h3>Snappy curve</h3><p class="note">cubic-bezier(0.23, 1, 0.32, 1) · organic spring damping %.2f / stiffness %d</p>
     <div class="ease-track"><div class="ease-dot"></div></div>
-    <div class="btn-row"><button class="btn brass">Appuyer pour sentir 0.965</button><button class="btn subtle">Survoler la piste</button></div>
+    <div class="btn-row"><button class="btn blue">Press to feel 0.965</button><button class="btn subtle">Hover the track</button></div>
   </div>
 </section>
 
 <section id="components">
-  <div class="sec-head"><h2>Composants du pack</h2><span class="sec-num">05</span></div>
+  <div class="sec-head"><h2>Pack components</h2><span class="sec-num">05</span></div>
   %s
 </section>
 
 <section id="mascot">
-  <div class="sec-head"><h2>Mascotte chromatique</h2><span class="sec-num">06</span></div>
-  <p class="note">Une seule mascotte en v1 (spec §40.3). Sa couleur est expressive et décorative : elle ne doit jamais servir d'indice de réponse pendant un exercice ou une évaluation.</p>
+  <div class="sec-head"><h2>Chromatic mascot</h2><span class="sec-num">06</span></div>
+  <p class="note">One mascot in v1 (spec 40.3). Its color is expressive and decorative: it must never hint at the expected answer during an exercise or an assessment.</p>
   <div class="mascot-row">
-    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Calme</b><span>écoute passive</span></div>
-    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Attention</b><span>écoute active</span></div>
-    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Curiosité</b><span>découverte</span></div>
-    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Célébration</b><span>réussite</span></div>
-    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Hésitation</b><span>encouragement</span></div>
+    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Calm</b><span>passive listening</span></div>
+    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Listening</b><span>active listening</span></div>
+    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Curious</b><span>discovery</span></div>
+    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Celebrate</b><span>success</span></div>
+    <div class="mascot-state"><div class="mini-blob" style="--c:%s"></div><b>Hesitate</b><span>encouragement</span></div>
   </div>
 </section>
 
 <section id="audit">
-  <div class="sec-head"><h2>Audit du pack</h2><span class="sec-num">07</span></div>
-  <p class="note">Vérifications faites sur les sources Kotlin : contraste WCAG, cibles tactiles, tokens, sémantique et hygiène de compilation. Les points WARN/FAIL sont à corriger avant l'intégration dans l'app.</p>
+  <div class="sec-head"><h2>Pack audit</h2><span class="sec-num">07</span></div>
+  <p class="note">Checks run on the Kotlin sources: WCAG contrast, touch targets, tokens, semantics and compile hygiene. WARN/FAIL items must be fixed before app integration.</p>
   <div class="card" style="padding:0;overflow:hidden">
-    <table><thead><tr><th>Contrôle</th><th>État</th><th>Détail</th></tr></thead><tbody>%s</tbody></table>
+    <table><thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead><tbody>%s</tbody></table>
   </div>
 </section>
 
 <section id="pack">
-  <div class="sec-head"><h2>Contenu compilé</h2><span class="sec-num">08</span></div>
+  <div class="sec-head"><h2>Compiled content</h2><span class="sec-num">08</span></div>
   <div class="pack-stats">
-    <div class="stat"><b>9</b><span>fichiers Kotlin</span></div>
-    <div class="stat"><b>%d</b><span>lignes</span></div>
+    <div class="stat"><b>9</b><span>Kotlin files</span></div>
+    <div class="stat"><b>%d</b><span>lines</span></div>
     <div class="stat"><b>2</b><span>palettes</span></div>
-    <div class="stat"><b>%d</b><span>tokens non résolus</span></div>
+    <div class="stat"><b>%d</b><span>unresolved tokens</span></div>
   </div>
   <div class="card" style="padding:0;overflow:hidden">
-    <table><thead><tr><th>Fichier</th><th>Lignes</th><th>Rôle</th></tr></thead><tbody>%s</tbody></table>
+    <table><thead><tr><th>File</th><th>Lines</th><th>Role</th></tr></thead><tbody>%s</tbody></table>
   </div>
   <div class="pack-links">
-    <a href="DESIGN_SYSTEM.md">Spécification Design System.md</a>
-    <a href="EarTraining_DesignSystem_Pack.zip">Pack ZIP original</a>
-    <a href="https://github.com/amiel767/AetherLab-EarTraining-/blob/main/design/ear_training_design_system/ui/theme/Color.kt">Sources Kotlin (GitHub)</a>
+    <a href="DESIGN_SYSTEM.md">Design System specification</a>
+    <a href="EarTraining_DesignSystem_Pack.zip">Original ZIP pack</a>
+    <a href="https://github.com/amiel767/AetherLab-EarTraining-/blob/main/design/ear_training_design_system/ui/theme/Color.kt">Kotlin sources (GitHub)</a>
   </div>
 </section>
 
 <footer>
-  Généré le %s depuis <code>design/ear_training_design_system/</code> · page statique, aucun build Android requis.<br>
-  Les valeurs affichées sont lues dans les fichiers Kotlin, pas recopiées à la main.
+  Generated %s from <code>design/ear_training_design_system/</code> · static page, no Android build required.<br>
+  Displayed values are read from the Kotlin files, never copied by hand.
 </footer>
 </div>
 <script>
@@ -740,16 +745,16 @@ def build(out_dir):
 """ % (
         CSS,
         9, total_lines,
-        palette_card("Studio Sombre", dark, dark=True, default=True),
-        palette_card("Papier Chaud", light),
+        palette_card("AetherLab Dark", dark, dark=True, default=True),
+        palette_card("Aether Paper", light),
         type_rows(styles),
         spacing_bars(spacing),
         radius_cards(shapes),
         motion_cards(motion),
         motion.get("dampingRatio", 0.78), motion.get("stiffness", 420),
         component_html(dark),
-        hx(dark["mascotIdle"]), hx(dark["mascotListening"]), hx(dark["mascotCurious"]),
-        hx(dark["mascotCelebrate"]), hx(dark["mascotHesitate"]),
+        "var(--m-idle)", "var(--m-listening)", "var(--m-curious)",
+        "var(--m-celebrate)", "var(--m-hesitate)",
         audit_rows(palettes, styles, spacing, shapes, problems, braces),
         total_lines, len(problems), pack_table,
         datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),

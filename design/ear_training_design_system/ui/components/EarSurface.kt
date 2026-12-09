@@ -22,7 +22,7 @@ enum class SurfaceLevel { Base, Elevated, Interactive }
 fun EarSurface(
     modifier: Modifier = Modifier,
     level: SurfaceLevel = SurfaceLevel.Base,
-    cornerRadius: Dp = 20.dp,
+    cornerRadius: Dp = 18.dp,
     contentPadding: Dp = EarTheme.spacing.md,
     backgroundColor: Color? = null,
     content: @Composable BoxScope.() -> Unit

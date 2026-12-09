@@ -23,14 +23,14 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import com.eartraining.ui.theme.EarTheme
 
-enum class EarButtonTone { PrimaryBrass, SecondaryTeal, SubtleSurface }
+enum class EarButtonTone { PrimaryBlue, SecondarySage, SubtleSurface }
 
 @Composable
 fun EarTactileButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tone: EarButtonTone = EarButtonTone.PrimaryBrass,
+    tone: EarButtonTone = EarButtonTone.PrimaryBlue,
     enabled: Boolean = true,
     isPlaying: Boolean = false,
 ) {
@@ -55,9 +55,9 @@ fun EarTactileButton(
     val containerColor by animateColorAsState(
         targetValue = when {
             !enabled -> colors.surface2
-            isPlaying -> colors.accentTeal
-            tone == EarButtonTone.PrimaryBrass -> colors.accentBrass
-            tone == EarButtonTone.SecondaryTeal -> colors.accentTeal
+            isPlaying -> colors.accentSage
+            tone == EarButtonTone.PrimaryBlue -> colors.accentBlue
+            tone == EarButtonTone.SecondarySage -> colors.accentSage
             else -> colors.surface3
         },
         animationSpec = motion.snappySpec(),
@@ -66,9 +66,9 @@ fun EarTactileButton(
 
     val contentColor = when {
         !enabled -> colors.textMuted
-        isPlaying -> colors.onAccentTeal
-        tone == EarButtonTone.PrimaryBrass -> colors.onAccentBrass
-        tone == EarButtonTone.SecondaryTeal -> colors.onAccentTeal
+        isPlaying -> colors.onAccentSage
+        tone == EarButtonTone.PrimaryBlue -> colors.onAccentBlue
+        tone == EarButtonTone.SecondarySage -> colors.onAccentSage
         else -> colors.textPrimary
     }
 

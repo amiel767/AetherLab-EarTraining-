@@ -57,20 +57,36 @@ toute décision de conception.
   Ne pas inventer de chemins `app/src/...` tant qu'ils n'existent pas.
 
 ## Design System Pack (2026-12-09)
+- **Thème AetherLab (2026-12-09)** : le pack réutilise `AppColors.kt` d'AetherLab
+  (`/workspace/pr13/app/src/main/java/com/soundstage/mixer/ui/theme/AppColors.kt`) :
+  fond `#141B27` → `#0F141D`, panneaux `#1A2230`/`#232C3E`, encre `#E9EDF5`,
+  accent `#8FB2E8`, sauge `#86A394`, ambre `#D8A24A`, rose `#C2587A`, danger
+  `#E8708F`. Tokens renommés `accentBlue` / `accentSage` / `accentAmber` /
+  `accentDanger`. Polices Plus Jakarta Sans + JetBrains Mono, rayons 18/16/12 dp.
+- **Langue de l'app : anglais (US)** — tous les textes visibles, libellés et
+  exemples du pack. Documentation et échanges en français.
 - Source : `design/DESIGN_SYSTEM.md` + `design/EarTraining_DesignSystem_Pack.zip`,
-  extrait dans `design/ear_training_design_system/` (9 fichiers Kotlin, 730 lignes).
+  extrait dans `design/ear_training_design_system/` (9 fichiers Kotlin, 754 lignes).
   Package renommé `com.aetherlab.eartraining` -> `com.eartraining`.
 - Page de rendu : `python3 tools/design_pack_page.py` -> `/workspace/dl/pub/eartraining-design-system/`
   (servie par `tools/serve.py`, port 12000). `--check` pour l'audit seul.
-- Audit : `textMuted` échoue AA (3.51 sombre / 3.29 clair) ; les `onAccent` du thème
-  clair échouent aussi (3.35–4.39). Corrections proposées dans
-  `docs/DESIGN_SYSTEM_ANALYSIS.md`.
+  La page est en anglais et rend les palettes AetherLab sombre + papier.
+- Audit 2026-12-09 : 0 référence `EarTheme.*` non résolue, accolades équilibrées,
+  `textMuted` = **5.58:1** (sombre) / **4.94:1** (papier), `onAccent` papier
+  5.21–6.26:1. Restent WARN : cible 36 dp du `RepresentationSwitcher`, polices
+  placeholders, mapping M3 partiel, mouvement réduit système, sémantique d'onglet,
+  haptique `TextHandleMove`.
 - Décision de plan : §40.3 (plus récent) dit **une seule mascotte en v1** ; §26
   décrivait trois coachs. Le pack suit §40.3.
 - Le pack n'est pas encore compilé en Android : pas de module `app` ni de Gradle.
   La « compilation » faite est statique (tokens, accolades, références).
 
 ## Préférences utilisateur
+- **Textes de réflexion visibles, mode Cool (2026-12-09)** : 1-2 phrases en
+  français avant chaque appel d'outil, ton dynamique et complice, un seul emoji
+  d'expression (🔍 inspecter, 🧩 corriger, 🎨 design, ⚙️ outil/build, ✅ preuve,
+  ⚠️ risque, 📝 doc/commit, 🚀 livraison). Jamais d'emoji dans le code, les
+  chemins, les commandes ou les commits. Règle écrite dans `AGENTS.md`.
 - **Fuseau horaire : Madagascar (UTC+3, Indian/Antananarivo).** Le sandbox est en UTC.
 - **Captures** : WebP très léger, 1x, recadrage utile, qualité ~52 ; jamais un PNG brut.
 - **Goût visuel** : rejette le « matériel dur » (bord 1 px coloré, valeurs dans des

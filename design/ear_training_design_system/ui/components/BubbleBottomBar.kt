@@ -92,7 +92,7 @@ fun BubbleBottomBar(
                     label = "tabScale"
                 )
                 val labelColor by animateColorAsState(
-                    targetValue = if (isSelected) colors.accentBrass else colors.textSecondary,
+                    targetValue = if (isSelected) colors.accentBlue else colors.textSecondary,
                     animationSpec = motion.snappySpec(),
                     label = "tabColor"
                 )

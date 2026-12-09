@@ -1,6 +1,5 @@
 package com.eartraining.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -40,13 +39,16 @@ object EarTheme {
         get() = LocalReducedMotion.current
 }
 
+/**
+ * AetherLab is dark-first; the paper palette is the optional reading mode.
+ */
 @Composable
 fun EarTrainingTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = true,
     reducedMotion: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val palette = if (darkTheme) StudioDarkPalette else WarmPaperLightPalette
+    val palette = if (darkTheme) AetherLabDarkPalette else AetherPaperLightPalette
     val typography = EarTypography()
     val spacing = EarSpacing()
     val shapes = EarShapes()
@@ -54,35 +56,39 @@ fun EarTrainingTheme(
 
     val m3Scheme = if (darkTheme) {
         darkColorScheme(
-            primary = palette.accentBrass,
-            onPrimary = palette.onAccentBrass,
-            secondary = palette.accentTeal,
-            onSecondary = palette.onAccentTeal,
-            tertiary = palette.accentCoral,
-            onTertiary = palette.onAccentCoral,
+            primary = palette.accentBlue,
+            onPrimary = palette.onAccentBlue,
+            secondary = palette.accentSage,
+            onSecondary = palette.onAccentSage,
+            tertiary = palette.accentAmber,
+            onTertiary = palette.onAccentAmber,
             background = palette.bgCanvas,
             onBackground = palette.textPrimary,
             surface = palette.surface1,
             onSurface = palette.textPrimary,
             surfaceVariant = palette.surface2,
             onSurfaceVariant = palette.textSecondary,
-            outline = palette.hairline
+            outline = palette.hairline,
+            error = palette.accentDanger,
+            onError = palette.onAccentDanger
         )
     } else {
         lightColorScheme(
-            primary = palette.accentBrass,
-            onPrimary = palette.onAccentBrass,
-            secondary = palette.accentTeal,
-            onSecondary = palette.onAccentTeal,
-            tertiary = palette.accentCoral,
-            onTertiary = palette.onAccentCoral,
+            primary = palette.accentBlue,
+            onPrimary = palette.onAccentBlue,
+            secondary = palette.accentSage,
+            onSecondary = palette.onAccentSage,
+            tertiary = palette.accentAmber,
+            onTertiary = palette.onAccentAmber,
             background = palette.bgCanvas,
             onBackground = palette.textPrimary,
             surface = palette.surface1,
             onSurface = palette.textPrimary,
             surfaceVariant = palette.surface2,
             onSurfaceVariant = palette.textSecondary,
-            outline = palette.hairline
+            outline = palette.hairline,
+            error = palette.accentDanger,
+            onError = palette.onAccentDanger
         )
     }
 

@@ -25,12 +25,12 @@ import com.eartraining.ui.theme.EarTheme
  * Switching does not reset or alter the active exercise stimulus.
  */
 enum class MusicalRepresentation(val label: String) {
-    NOTE_CIRCLE("Cercle"),
-    KEYBOARD("Clavier"),
-    NOTE_NAMES("Noms"),
-    STAFF("Portee"),
-    DEGREES("Degres"),
-    INTERVALS("Intervalles")
+    NOTE_CIRCLE("Note circle"),
+    KEYBOARD("Keyboard"),
+    NOTE_NAMES("Names"),
+    STAFF("Staff"),
+    DEGREES("Degrees"),
+    INTERVALS("Intervals")
 }
 
 @Composable
@@ -55,11 +55,11 @@ fun RepresentationSwitcher(
         available.forEach { rep ->
             val isSelected = rep == selected
             val bgColor by animateColorAsState(
-                targetValue = if (isSelected) colors.accentTeal else colors.surface1,
+                targetValue = if (isSelected) colors.accentSage else colors.surface1,
                 animationSpec = motion.snappySpec(),
                 label = "repBg"
             )
-            val textColor = if (isSelected) colors.onAccentTeal else colors.textSecondary
+            val textColor = if (isSelected) colors.onAccentSage else colors.textSecondary
 
             Box(
                 modifier = Modifier
