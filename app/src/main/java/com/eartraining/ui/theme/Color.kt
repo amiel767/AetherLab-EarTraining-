@@ -25,7 +25,7 @@ data class EarColorPalette(
     // Typography
     val textPrimary: Color = Color(0xFFF4F1EA),
     val textSecondary: Color = Color(0xFFA8A399),
-    val textMuted: Color = Color(0xFF6E6A63),
+    val textMuted: Color = Color(0xFF918B80),
 
     // 10% brand and musical semantic accents
     val accentBlue: Color = Color(0xFF5B8DEF),

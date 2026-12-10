@@ -79,6 +79,8 @@ class BottomBarCaptureTest {
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("tab_Assessments").assertIsSelected()
         composeTestRule.onAllNodesWithText("Assessments").assertCountEquals(2)
+        composeTestRule.onNodeWithTag("placeholder_Assessments").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("placeholder_train").assertHasClickAction()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_360_assessments.png")
     }
 }

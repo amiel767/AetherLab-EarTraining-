@@ -2,7 +2,6 @@ package com.eartraining.ui.navigation
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,11 +33,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eartraining.ui.theme.EarTheme
@@ -46,7 +47,7 @@ import com.eartraining.ui.theme.EarTheme
 data class LiquidNavItem(
     val tab: AppTab,
     val label: String,
-    val glyph: String,
+    val iconRes: Int,
 )
 
 /**
@@ -84,10 +85,10 @@ fun LiquidBubbleBottomBar(
             .fillMaxWidth()
             .navigationBarsPadding()
             .padding(horizontal = EarTheme.spacing.md, vertical = EarTheme.spacing.xs)
-            .height(84.dp)
+            .height(88.dp)
             .testTag("bottom_bar")
     ) {
-        val barHeight = 64.dp
+        val barHeight = 68.dp
         val orbSize = 46.dp
         val bubbleX = (maxWidth * bubbleFraction) - (orbSize / 2)
 
@@ -178,10 +179,11 @@ fun LiquidBubbleBottomBar(
                     )
                 )
             }
-            Text(
-                text = items[selectedIndex].glyph,
-                style = EarTheme.typography.titleMedium,
-                color = colors.onAccentTeal
+            Icon(
+                painter = painterResource(items[selectedIndex].iconRes),
+                contentDescription = null,
+                tint = colors.onAccentTeal,
+                modifier = Modifier.size(22.dp),
             )
         }
 
@@ -201,12 +203,6 @@ fun LiquidBubbleBottomBar(
                     animationSpec = tween(140),
                     label = "tabGlyphColor"
                 )
-                val labelYOffset by animateDpAsState(
-                    targetValue = if (isSelected) 12.dp else 0.dp,
-                    animationSpec = spring(dampingRatio = 0.78f, stiffness = 400f),
-                    label = "tabLabelY"
-                )
-
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -222,25 +218,26 @@ fun LiquidBubbleBottomBar(
                     contentAlignment = Alignment.Center
                 ) {
                     if (!isSelected) {
-                        Text(
-                            text = item.glyph,
-                            style = EarTheme.typography.titleMedium,
-                            color = textColor,
-                            modifier = Modifier.graphicsLayer { translationY = labelYOffset.toPx() }
+                        Icon(
+                            painter = painterResource(item.iconRes),
+                            contentDescription = null,
+                            tint = textColor,
+                            modifier = Modifier.size(22.dp),
                         )
                     } else {
                         Text(
                             text = item.label,
                             style = EarTheme.typography.monoBadge.copy(
-                                fontSize = 9.sp,
-                                letterSpacing = 0.2.sp,
+                                fontSize = 9.5.sp,
+                                letterSpacing = 0.1.sp,
                             ),
                             color = colors.accentTeal,
                             maxLines = 1,
                             softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
-                                .padding(bottom = 2.dp)
+                                .padding(bottom = 6.dp)
                         )
                     }
                 }

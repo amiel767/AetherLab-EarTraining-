@@ -134,7 +134,11 @@ fun TrainingScreen(
             .testTag("training_screen")
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("INTERVAL RUN", style = typography.monoBadge, color = colors.textMuted)
+            Text(
+                "INTERVAL RUN  ${state.index + 1}/${state.total}",
+                style = typography.monoBadge,
+                color = colors.textMuted,
+            )
             Spacer(Modifier.weight(1f))
             Text("♥ $hearts", style = typography.monoBadge, color = colors.accentDanger)
             Spacer(Modifier.width(12.dp))
@@ -238,6 +242,32 @@ fun TrainingScreen(
                 }
             }
             Spacer(Modifier.height(10.dp))
+        }
+
+        if (!answered) {
+            Spacer(Modifier.height(4.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(colors.surface1)
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
+                    .testTag("training_hint"),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(colors.accentTeal)
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    "Listen to the whole interval before naming it.",
+                    style = typography.bodyMedium,
+                    color = colors.textSecondary,
+                )
+            }
         }
 
         // Visual Reveal ONLY AFTER answering (ear-first pedagogy)

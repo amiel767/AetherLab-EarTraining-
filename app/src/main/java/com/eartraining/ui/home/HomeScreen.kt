@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -165,6 +166,7 @@ fun HomeScreen(
                         .background(if (selected) colors.surface3 else colors.surface1)
                         .clickable { activeTool = tab }
                         .testTag("home_tab_${tab.name}")
+                        .heightIn(min = 48.dp)
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -210,7 +212,7 @@ fun HomeScreen(
                         ChunkyButton(
                             label = "Play",
                             onClick = { audioEngine.playNote(60 + selectedKey) },
-                            height = 44.dp,
+                            height = 48.dp,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }

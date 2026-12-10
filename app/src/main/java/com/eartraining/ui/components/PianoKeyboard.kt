@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +64,9 @@ fun PianoKeyboard(
             .fillMaxWidth()
             .height(height)
             .testTag("piano_keyboard")
+            .semantics {
+                contentDescription = "Piano keyboard, ${Pitch.name(startMidi)} to ${Pitch.name(startMidi + octaves * 12 - 1)}"
+            }
             .pointerInput(startMidi, octaves) {
                 detectTapGestures { tap ->
                     val whiteWidth = size.width.toFloat() / whiteCount

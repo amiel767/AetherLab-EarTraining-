@@ -19,6 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.eartraining.domain.GameProgress
 import com.eartraining.ui.theme.EarTheme
@@ -65,9 +69,24 @@ fun ProgressSegments(
     total: Int,
     modifier: Modifier = Modifier,
     current: Boolean = true,
+    description: String? = null,
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().height(10.dp).testTag("progress_segments"),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(10.dp)
+            .testTag("progress_segments")
+            .semantics {
+                contentDescription = description ?: if (answered >= total) {
+                    "All $total questions answered"
+                } else {
+                    "Question ${answered + 1} of $total"
+                }
+                progressBarRangeInfo = ProgressBarRangeInfo(
+                    current = answered.toFloat(),
+                    range = 0f..total.toFloat(),
+                )
+            },
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         repeat(total) { index ->
@@ -93,7 +112,14 @@ fun ProgressSegments(
 @Composable
 fun DailyGoalRing(progress: GameProgress, modifier: Modifier = Modifier) {
     val colors = EarTheme.colors
-    Box(modifier = modifier.size(64.dp), contentAlignment = Alignment.Center) {
+    Box(
+        modifier = modifier
+            .size(64.dp)
+            .semantics {
+                contentDescription = "Daily goal ${progress.dailyXp} of ${progress.dailyGoal} XP"
+            },
+        contentAlignment = Alignment.Center,
+    ) {
         androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(64.dp)) {
             val stroke = 6.dp.toPx()
             drawArc(

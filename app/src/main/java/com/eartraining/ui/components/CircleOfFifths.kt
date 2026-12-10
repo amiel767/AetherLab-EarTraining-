@@ -23,6 +23,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eartraining.ui.theme.EarTheme
@@ -121,8 +124,9 @@ fun CircleOfFifths(
                             Modifier
                         }
                     )
-                    .clickable { onKeySelected(pitchClasses[index]) }
-                    .testTag("circle_key_$label"),
+                    .clickable(role = Role.Button) { onKeySelected(pitchClasses[index]) }
+                    .testTag("circle_key_$label")
+                    .semantics { contentDescription = "$label major" },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
