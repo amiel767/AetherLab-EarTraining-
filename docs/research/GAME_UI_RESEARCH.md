@@ -139,3 +139,41 @@ Evidence: `docs/research/other/` (`yousician_path.webp`,
 - ToneSeed: `https://toneseed.app/`
 - Perfect Ear: `https://www.perfectear.app/`
 - Simply Piano: `https://www.joytunes.com/simply-piano`
+
+## Creative UI v2 integration (2026-12-09)
+
+Source archive: `EarTraining_Creative_UI_v2.zip`, five files:
+`Color.kt`, `AetherMascot.kt`, `LiquidBubbleBottomBar.kt`, `HomeScreen.kt`,
+`TrainingScreen.kt`.
+
+Adopted:
+
+- **LiquidBubbleBottomBar** — 64 dp dock, concave notch, 46 dp active bubble,
+  spring 0.68 / 0.88. Kept the test contract `bottom_bar`, `tab_capsule`,
+  `tab_<Tab>` and switched tab targets to `selectable` so selected state is
+  exposed to accessibility.
+- **Mascot choreography** — five body forms: `BlobAura`, `SoulFluid`,
+  `CatCurious`, `Rocker`, `SleepyNeon`; mood drives aura, tilt and bounce.
+  The Rocker body gets a rim stroke so the obsidian silhouette stays visible on
+  the dark result screen.
+- **Home** — studio header + daily ring, tappable morphing mascot, and a
+  `Journey / Harmony Map / Keys` pill switcher. Tabs carry
+  `home_tab_<TAB>` test tags.
+- **Training** — ear-first answer pills without A/B/C/D letters; circle and
+  piano are revealed only after the answer, with a mascot feedback card and a
+  single primary `Next` action.
+- **Palette v2** — deeper canvas `#0D0F14`, surfaces `#151821 / #1C202B /
+  #252A38`, teal `#38B2A5`, amber `#E59A3C`, sage `#6FCF97`, danger `#E06C53`.
+  The paper palette remains available.
+
+Integration fixes applied after import:
+
+- Added the teal and mascot-only fields to the existing `EarColorPalette`
+  instead of replacing the file, so `AetherPaperLightPalette` and the theme
+  entry point keep compiling.
+- Shortened Home copy to `Continue`, `Tap Aether` and `Play` so the hero fits
+  at 360 dp.
+- Selected bottom label uses 9 sp and `maxLines = 1` so `Assessments` fits at
+  360 dp.
+- Updated `HomeTrainingCaptureTest` for the new tab switcher and the
+  `Feel the distance.` training headline.

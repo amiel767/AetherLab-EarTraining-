@@ -43,17 +43,20 @@ class HomeTrainingCaptureTest {
         composeTestRule.onNodeWithTag("start_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_v0.png")
 
+        composeTestRule.onNodeWithTag("home_tab_HARMONY").performClick()
         composeTestRule.onNodeWithTag("home_tools").performScrollTo()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_tools.png")
 
+        composeTestRule.onNodeWithTag("home_tab_KEYS").performClick()
         composeTestRule.onNodeWithTag("home_piano").performScrollTo()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_piano.png")
 
+        composeTestRule.onNodeWithTag("home_tab_JOURNEY").performClick()
         composeTestRule.onNodeWithTag("start_session").performScrollTo().performClick()
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Which interval?").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Feel the distance.").assertIsDisplayed()
         composeTestRule.onNodeWithTag("play_button").assertIsDisplayed()
         assertTrue(audioEngine.played.isNotEmpty())
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_question.png")
@@ -67,7 +70,7 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("next_question").performClick()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText("Which interval?").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Feel the distance.").assertIsDisplayed()
         assertEquals(2, audioEngine.played.size)
     }
 

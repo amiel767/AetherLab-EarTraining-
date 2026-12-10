@@ -35,11 +35,11 @@ en bas (voir ci-dessous). Les composants du pack sont importés un par un.
 Navigation posée (2026-12-09) : la barre haute `AetherTabRow` a été rejetée. La
 recherche Pinterest/Dribbble et `AGENTS/DesignKit.md` §12 placent la navigation
 principale en bas ; le `Tab row` haut reste réservé aux sous-sections. La direction
-retenue est A : dock flottant `AetherBottomBar`, capsule active **remplie** en
-`accentBlue` (pas un contour), largeur 108 dp, glissement et croissance sur un
-spring (damping 0.88, stiffness 320), label actif 11 sp, icônes seules pour les
-inactifs. `SettingsButton` reste en haut à gauche (48 dp, gear 20 dp, press scale
-0.965, sans ripple). Ne pas réintroduire la barre haute.
+retenue est A, puis affinée en v2 : `LiquidBubbleBottomBar` (dock 64 dp, encoche
+liquide, bulle active 46 dp, ressort 0.68/0.88, label actif 9 sp, glyphes seuls
+pour les inactifs). La barre garde `bottom_bar`, `tab_capsule` et `tab_<Tab>` pour
+les tests, et `selectable` expose `selected` aux lecteurs d'écran. Ne pas
+réintroduire la barre haute.
 
 Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audio réel.
 - `domain/` : `Interval`, `IntervalExercise`, `TrainingState` immuable (5 questions,
@@ -49,14 +49,19 @@ Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audi
   intervalles ascendants, descendants et harmoniques.
 - `audio/AndroidAudioEngine` : `AudioTrack` `MODE_STATIC` + coroutine de durée ;
   `AudioEngine` est injectable pour les tests Compose.
-- `ui/home/HomeScreen` : HUD de jeu (`GameHud`), héros avec mascotte, `LessonPath`
-  (nœuds complétés/current/locked), carte harmonie `CircleOfFifths` et
-  `PianoKeyboard` interactif.
-- `ui/training/TrainingScreen` : HUD cœurs/XP, barre segmentée, listening well,
-  cercle des quintes compact, piano root/target, 4 cartes A–D, feedback mascotte,
-  résultat avec XP/précision/cœurs.
-- `ui/components/` : `ChunkyButton`, `GameHud`, `AetherMascot`, `CircleOfFifths`,
+- `ui/home/HomeScreen` : en-tête studio + `DailyGoalRing`, héros mascotte
+  morphing, sélecteur `Journey / Harmony Map / Keys`, `LessonPath` (nœuds
+  complétés/current/locked), `CircleOfFifths` et `PianoKeyboard` interactif.
+- `ui/training/TrainingScreen` : HUD cœurs/XP, `ProgressSegments`, listening well
+  avec mascotte morphing, 4 cartes d'intervalle sans lettres A–D, feedback
+  mascotte, révélation cercle/piano **après** la réponse, résultat XP/précision.
+- `ui/components/` : `ChunkyButton`, `GameHud`, `AetherMascot` (5 formes :
+  BlobAura, SoulFluid, CatCurious, Rocker, SleepyNeon), `CircleOfFifths`,
   `PianoKeyboard`, `LessonPath`, `ComboBurst`, `DailyGoalRing`.
+- `ui/theme/Color.kt` v2 : canvas `#0D0F14`, surfaces `#151821/#1C202B/#252A38`,
+  accents `#5B8DEF`, `#E59A3C`, `#38B2A5`, `#6FCF97`, `#E06C53`, plus
+  `mascotObsidian`, `mascotSleepy`, `mascotAuraStops`. Le thème papier reste
+  disponible via `AetherPaperLightPalette`.
 - `domain/GameProgress` : streak, XP, cœurs, niveau, objectif quotidien, leçons
   complétées ; `afterSession(correct, total)` met à jour XP/streak/leçons.
 - Tests : `TrainingStateTest` ; `ToneSynthTest` écrit 24 WAV dans
@@ -66,11 +71,13 @@ Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audi
   indépendant : `python3 tools/audio_sim.py --dir app/build/test-audio`.
 - Captures : `home_v0.png`, `home_tools.png`, `home_piano.png`,
   `training_question.png`, `training_feedback.png`, `training_result.png`,
-  `home_after_session.png`.
+  `home_after_session.png`, `bottom_home.png`, `bottom_training.png`,
+  `bottom_360.png`, `bottom_360_assessments.png`.
 - Recherche UI : `docs/research/GAME_UI_RESEARCH.md` (Duolingo 6.108.3, palette,
   path, music layouts) + `docs/research/duolingo/`, `docs/research/other/`.
 - Commande capture : `./gradlew :app:recordRoborazziDebug --tests
-  "com.eartraining.HomeTrainingCaptureTest" -Proborazzi.test.record=true
+  "com.eartraining.HomeTrainingCaptureTest" --tests
+  "com.eartraining.BottomBarCaptureTest" -Proborazzi.test.record=true
   --init-script tools/gradle-mirror.gradle`.
 
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session

@@ -27,7 +27,8 @@ import com.eartraining.domain.GameProgress
 import com.eartraining.domain.SessionSummary
 import com.eartraining.domain.TrainingState
 import com.eartraining.ui.home.HomeScreen
-import com.eartraining.ui.navigation.AetherBottomBar
+import com.eartraining.ui.navigation.LiquidBubbleBottomBar
+import com.eartraining.ui.navigation.LiquidNavItem
 import com.eartraining.ui.navigation.AppTab
 import com.eartraining.ui.navigation.SettingsButton
 import com.eartraining.ui.theme.EarTheme
@@ -47,6 +48,19 @@ fun AppShell(
     val audioEngine = remember { audioEngineFactory() }
     val spacing = EarTheme.spacing
     val lastSession = if (lastCorrect >= 0) SessionSummary(lastCorrect, lastTotal) else null
+    val navItems = AppTab.entries.map { tab ->
+        LiquidNavItem(
+            tab = tab,
+            label = stringResource(tab.labelRes),
+            glyph = when (tab) {
+                AppTab.Home -> "⌂"
+                AppTab.Training -> "♩"
+                AppTab.Assessments -> "✓"
+                AppTab.Library -> "▤"
+                AppTab.Profile -> "◉"
+            },
+        )
+    }
 
     DisposableEffect(audioEngine) {
         onDispose { audioEngine.stop() }
@@ -100,9 +114,11 @@ fun AppShell(
             }
         }
 
-        AetherBottomBar(
+        LiquidBubbleBottomBar(
+            items = navItems,
             selectedTab = selectedTab,
             onTabSelected = { selectedTab = it },
+            reducedMotion = EarTheme.reducedMotion,
         )
     }
 }

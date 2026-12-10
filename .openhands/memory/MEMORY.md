@@ -193,3 +193,22 @@ toute décision de conception.
 - Captures : `home_v0.png`, `home_tools.png`, `home_piano.png`,
   `training_question.png`, `training_feedback.png`, `training_result.png`,
   `home_after_session.png`. `recordRoborazziDebug` obligatoire (test seul n'écrit pas).
+
+## Creative UI v2 (2026-12-09)
+- Archive `EarTraining_Creative_UI_v2.zip` (5 fichiers) integree :
+  `Color.kt`, `AetherMascot.kt`, `LiquidBubbleBottomBar.kt`, `HomeScreen.kt`,
+  `TrainingScreen.kt`.
+- Palette v2 : canvas `#0D0F14`, surfaces `#151821/#1C202B/#252A38`, teal
+  `#38B2A5`, amber `#E59A3C`, sage `#6FCF97`, danger `#E06C53`. Ajouter les
+  champs teal/mascotte a `EarColorPalette` en gardant `AetherPaperLightPalette`,
+  sinon `Theme.kt` ne compile plus.
+- `LiquidBubbleBottomBar` : dock 64 dp, encoche liquide, bulle 46 dp, ressort
+  0.68/0.88. Contrat tests conserve : `bottom_bar`, `tab_capsule`, `tab_<Tab>`.
+  Utiliser `selectable` (pas `clickable`) pour `assertIsSelected`.
+- Label actif : 9 sp + `maxLines=1`, sinon « Assessments » passe sur 2 lignes a
+  360 dp. Label place en bas de barre (`align(BottomCenter)`, padding 2 dp).
+- Home v2 : hero `Continue`, `Tap Aether`, onglets `Journey/Harmony Map/Keys`
+  (`home_tab_<TAB>`), path + cercle + piano. Training v2 : `Feel the distance.`,
+  cartes sans A-D, revelation cercle/piano apres reponse.
+- `AetherMascot` 5 formes : BlobAura, SoulFluid, CatCurious, Rocker, SleepyNeon.
+  Rocker a besoin d'un rim stroke sinon silhouette obsidienne invisible sur fond.

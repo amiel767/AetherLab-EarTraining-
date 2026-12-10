@@ -5,81 +5,59 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * EarTraining reuses the AetherLab visual theme (AppColors.kt / StudioPalette).
+ * AetherLab dark palette, v2.
  *
- * Source values: bg #141B27, panel #232C3E / #1A2230, well #0F141D,
- * ink #E9EDF5, soft #DCE2EE, mute #8690A4, dim #6F7A90, accent #8FB2E8,
- * amber #D8A24A, rose #C2587A, sage #86A394, danger #E8708F.
- *
- * Derived values keep the same hue family and only move luminance:
- * - surface3 = panel + one 4% tonal lift
- * - textSecondary / textMuted = AetherLab mute lifted to WCAG AA on panels
- * - Paper accents = AetherLab accents darkened for AA on paper
+ * The dark surfaces move to a deeper studio navy while the semantic accents stay
+ * warm and musical. Text colours keep the AetherLab paper/ink relationship.
  */
 @Immutable
 data class EarColorPalette(
-    val isDark: Boolean,
-    // 60% Canvas & 30% Tonal Surfaces (never raw #000 or #FFF)
-    val bgCanvas: Color,
-    val bgCanvasBottom: Color,
-    val surface1: Color,
-    val surface2: Color,
-    val surface3: Color,
-    val well: Color,
-    val hairline: Color,
+    val isDark: Boolean = true,
+    // 60% canvas and 30% tonal surfaces, never raw #000 or #FFF
+    val bgCanvas: Color = Color(0xFF0D0F14),
+    val bgCanvasBottom: Color = Color(0xFF090B0F),
+    val surface1: Color = Color(0xFF151821),
+    val surface2: Color = Color(0xFF1C202B),
+    val surface3: Color = Color(0xFF252A38),
+    val well: Color = Color(0xFF11141B),
+    val hairline: Color = Color(0xFF2A3040),
 
     // Typography
-    val textPrimary: Color,
-    val textSecondary: Color,
-    val textMuted: Color,
+    val textPrimary: Color = Color(0xFFF4F1EA),
+    val textSecondary: Color = Color(0xFFA8A399),
+    val textMuted: Color = Color(0xFF6E6A63),
 
-    // 10% Brand & Musical Semantic Accents
-    val accentBlue: Color,
-    val onAccentBlue: Color,
-    val accentSage: Color,
-    val onAccentSage: Color,
-    val accentAmber: Color,
-    val onAccentAmber: Color,
-    val accentDanger: Color,
-    val onAccentDanger: Color,
+    // 10% brand and musical semantic accents
+    val accentBlue: Color = Color(0xFF5B8DEF),
+    val onAccentBlue: Color = Color(0xFF081226),
+    val accentAmber: Color = Color(0xFFE59A3C),
+    val onAccentAmber: Color = Color(0xFF14110B),
+    val accentTeal: Color = Color(0xFF38B2A5),
+    val onAccentTeal: Color = Color(0xFF081A18),
+    val accentSage: Color = Color(0xFF6FCF97),
+    val onAccentSage: Color = Color(0xFF0A1C12),
+    val accentDanger: Color = Color(0xFFE06C53),
+    val onAccentDanger: Color = Color(0xFF1C0C08),
 
-    // Chromatic Mascot States (strictly decoupled from answer hints)
-    val mascotIdle: Color,
-    val mascotListening: Color,
-    val mascotCurious: Color,
-    val mascotCelebrate: Color,
-    val mascotHesitate: Color,
+    // Chromatic mascot states, decoupled from answer hints
+    val mascotIdle: Color = Color(0xFF6E6A63),
+    val mascotListening: Color = Color(0xFF4ECDC4),
+    val mascotCurious: Color = Color(0xFFE59A3C),
+    val mascotCelebrate: Color = Color(0xFF6FCF97),
+    val mascotHesitate: Color = Color(0xFFE06C53),
+    val mascotObsidian: Color = Color(0xFF0B0D12),
+    val mascotSleepy: Color = Color(0xFFA78BFA),
+    val mascotAuraStops: List<Color> = listOf(
+        Color(0xFF38B2A5),
+        Color(0xFF5B8DEF),
+        Color(0xFFA78BFA),
+        Color(0xFFE06C53),
+        Color(0xFFE59A3C),
+        Color(0xFF38B2A5),
+    ),
 )
 
-val AetherLabDarkPalette = EarColorPalette(
-    isDark = true,
-    bgCanvas = Color(0xFF141B27),
-    bgCanvasBottom = Color(0xFF0F141D),
-    surface1 = Color(0xFF1A2230),
-    surface2 = Color(0xFF232C3E),
-    surface3 = Color(0xFF2B3548),
-    well = Color(0xFF0F141D),
-    hairline = Color(0xFF2E3A4D),
-
-    textPrimary = Color(0xFFE9EDF5),
-    textSecondary = Color(0xFF9AA6B9),
-    textMuted = Color(0xFF8893A7),
-
-    accentBlue = Color(0xFF8FB2E8),
-    onAccentBlue = Color(0xFF0F1726),
-    accentSage = Color(0xFF86A394),
-    onAccentSage = Color(0xFF141B27),
-    accentAmber = Color(0xFFD8A24A),
-    onAccentAmber = Color(0xFF141B27),
-    accentDanger = Color(0xFFE8708F),
-    onAccentDanger = Color(0xFF141B27),
-
-    mascotIdle = Color(0xFF8893A7),
-    mascotListening = Color(0xFF8FB2E8),
-    mascotCurious = Color(0xFFD8A24A),
-    mascotCelebrate = Color(0xFF86A394),
-    mascotHesitate = Color(0xFFC2587A),
-)
+val AetherLabDarkPalette = EarColorPalette()
 
 val AetherPaperLightPalette = EarColorPalette(
     isDark = false,
@@ -97,18 +75,30 @@ val AetherPaperLightPalette = EarColorPalette(
 
     accentBlue = Color(0xFF3A6AAE),
     onAccentBlue = Color(0xFFF7FAFF),
-    accentSage = Color(0xFF2F6B57),
-    onAccentSage = Color(0xFFF7FAFF),
     accentAmber = Color(0xFF8A5A12),
     onAccentAmber = Color(0xFFF7FAFF),
+    accentTeal = Color(0xFF2F6B62),
+    onAccentTeal = Color(0xFFF7FAFF),
+    accentSage = Color(0xFF2F6B57),
+    onAccentSage = Color(0xFFF7FAFF),
     accentDanger = Color(0xFF9A3E5C),
     onAccentDanger = Color(0xFFF7FAFF),
 
     mascotIdle = Color(0xFF5A667C),
-    mascotListening = Color(0xFF3A6AAE),
+    mascotListening = Color(0xFF2F6B62),
     mascotCurious = Color(0xFF8A5A12),
     mascotCelebrate = Color(0xFF2F6B57),
     mascotHesitate = Color(0xFF9A3E5C),
+    mascotObsidian = Color(0xFF141B27),
+    mascotSleepy = Color(0xFF5B3FA0),
+    mascotAuraStops = listOf(
+        Color(0xFF2F6B62),
+        Color(0xFF3A6AAE),
+        Color(0xFF5B3FA0),
+        Color(0xFF9A3E5C),
+        Color(0xFF8A5A12),
+        Color(0xFF2F6B62),
+    ),
 )
 
 val LocalEarColors = staticCompositionLocalOf { AetherLabDarkPalette }
