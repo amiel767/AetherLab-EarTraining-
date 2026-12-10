@@ -20,5 +20,13 @@ enum class IntervalDirection(val label: String) {
 }
 
 object Pitch {
+    private val sharpNames = arrayOf(
+        "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
+    )
+
     fun midiToFrequency(midi: Int): Double = 440.0 * 2.0.pow((midi - 69) / 12.0)
+
+    fun pitchClass(midi: Int): Int = ((midi % 12) + 12) % 12
+
+    fun name(midi: Int): String = "${sharpNames[pitchClass(midi)]}${midi / 12 - 1}"
 }

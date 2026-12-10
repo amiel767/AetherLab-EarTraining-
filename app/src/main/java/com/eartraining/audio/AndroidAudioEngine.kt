@@ -4,6 +4,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import com.eartraining.domain.IntervalExercise
+import com.eartraining.domain.Timbre
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -17,9 +18,14 @@ class AndroidAudioEngine(
 ) : AudioEngine {
     private var job: Job? = null
 
-    override fun play(exercise: IntervalExercise, onComplete: () -> Unit): AudioEngine.Playback {
+    override fun play(exercise: IntervalExercise, onComplete: () -> Unit): AudioEngine.Playback =
+        playSequence(ToneSequence.forExercise(exercise), onComplete)
+
+    override fun playNote(midi: Int, timbre: Timbre): AudioEngine.Playback =
+        playSequence(ToneSequence.single(midi, timbre))
+
+    private fun playSequence(sequence: ToneSequence, onComplete: () -> Unit = {}): AudioEngine.Playback {
         stop()
-        val sequence = ToneSequence.forExercise(exercise)
         player.play(ToneSynth.render(sequence), ToneSynth.SAMPLE_RATE)
         job = scope.launch {
             delay(sequence.durationMs.toLong())

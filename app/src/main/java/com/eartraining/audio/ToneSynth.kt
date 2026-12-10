@@ -25,6 +25,9 @@ data class ToneSequence(val tones: List<Tone>) {
         private const val GAP_MS = 140
         private const val HARMONIC_MS = 900
 
+        fun single(midi: Int, timbre: Timbre = Timbre.Warm, durationMs: Int = 420): ToneSequence =
+            ToneSequence(listOf(Tone(midi, 0, durationMs, timbre)))
+
         fun forExercise(exercise: IntervalExercise): ToneSequence {
             val root = exercise.rootMidi
             val high = exercise.rootMidi + exercise.interval.semitones

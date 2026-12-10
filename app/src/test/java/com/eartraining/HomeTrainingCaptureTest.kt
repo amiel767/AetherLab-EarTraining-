@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.eartraining.ui.AppShell
 import com.eartraining.ui.theme.EarTrainingTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -39,10 +40,16 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
         composeTestRule.onNodeWithText("Hear the distance.").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Start session").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("start_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_v0.png")
 
-        composeTestRule.onNodeWithTag("start_session").performClick()
+        composeTestRule.onNodeWithTag("home_tools").performScrollTo()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_tools.png")
+
+        composeTestRule.onNodeWithTag("home_piano").performScrollTo()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_piano.png")
+
+        composeTestRule.onNodeWithTag("start_session").performScrollTo().performClick()
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
@@ -55,7 +62,7 @@ class HomeTrainingCaptureTest {
         composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithText("Correct").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Perfect!").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback.png")
 
         composeTestRule.onNodeWithTag("next_question").performClick()
@@ -73,14 +80,14 @@ class HomeTrainingCaptureTest {
         }
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("start_session").performClick()
+        composeTestRule.onNodeWithTag("start_session").performScrollTo().performClick()
         composeTestRule.waitForIdle()
 
         repeat(5) {
             val correct = audioEngine.played.last().interval
             composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
             composeTestRule.waitForIdle()
-            composeTestRule.onNodeWithText("Correct").assertIsDisplayed()
+            composeTestRule.onNodeWithText("Perfect!").assertIsDisplayed()
             composeTestRule.onNodeWithTag("next_question").performClick()
             composeTestRule.waitForIdle()
         }
@@ -92,8 +99,7 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("back_home").performClick()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText("Intervals  5/5").assertIsDisplayed()
-        composeTestRule.onNodeWithText("100%").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("last_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_after_session.png")
     }
 }

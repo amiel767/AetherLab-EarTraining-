@@ -49,15 +49,29 @@ Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audi
   intervalles ascendants, descendants et harmoniques.
 - `audio/AndroidAudioEngine` : `AudioTrack` `MODE_STATIC` + coroutine de durée ;
   `AudioEngine` est injectable pour les tests Compose.
-- `ui/home/HomeScreen` : séance recommandée, waveform réelle, dernier score.
-  `ui/training/TrainingScreen` : auto-play, replay, 4 réponses, feedback, résultat.
+- `ui/home/HomeScreen` : HUD de jeu (`GameHud`), héros avec mascotte, `LessonPath`
+  (nœuds complétés/current/locked), carte harmonie `CircleOfFifths` et
+  `PianoKeyboard` interactif.
+- `ui/training/TrainingScreen` : HUD cœurs/XP, barre segmentée, listening well,
+  cercle des quintes compact, piano root/target, 4 cartes A–D, feedback mascotte,
+  résultat avec XP/précision/cœurs.
+- `ui/components/` : `ChunkyButton`, `GameHud`, `AetherMascot`, `CircleOfFifths`,
+  `PianoKeyboard`, `LessonPath`, `ComboBurst`, `DailyGoalRing`.
+- `domain/GameProgress` : streak, XP, cœurs, niveau, objectif quotidien, leçons
+  complétées ; `afterSession(correct, total)` met à jour XP/streak/leçons.
 - Tests : `TrainingStateTest` ; `ToneSynthTest` écrit 24 WAV dans
   `app/build/test-audio` et un `report.csv` ; `AudioEngineTest` vérifie le rendu
-  réel et la fin de lecture ; `HomeTrainingCaptureTest` couvre Home -> 5 réponses
-  -> résultat -> Home. Audit indépendant :
-  `python3 tools/audio_sim.py --dir app/build/test-audio` (48 mesures, 0 cent).
-- Captures : `home_v0.png`, `training_question.png`, `training_feedback.png`,
-  `training_result.png`, `home_after_session.png`.
+  réel et la fin de lecture ; `MusicMapTest` vérifie cercle/signatures/progression ;
+  `HomeTrainingCaptureTest` couvre Home -> 5 réponses -> résultat -> Home. Audit
+  indépendant : `python3 tools/audio_sim.py --dir app/build/test-audio`.
+- Captures : `home_v0.png`, `home_tools.png`, `home_piano.png`,
+  `training_question.png`, `training_feedback.png`, `training_result.png`,
+  `home_after_session.png`.
+- Recherche UI : `docs/research/GAME_UI_RESEARCH.md` (Duolingo 6.108.3, palette,
+  path, music layouts) + `docs/research/duolingo/`, `docs/research/other/`.
+- Commande capture : `./gradlew :app:recordRoborazziDebug --tests
+  "com.eartraining.HomeTrainingCaptureTest" -Proborazzi.test.record=true
+  --init-script tools/gradle-mirror.gradle`.
 
 > ## RÈGLE ABSOLUE — lire les documents agents à chaque session
 >

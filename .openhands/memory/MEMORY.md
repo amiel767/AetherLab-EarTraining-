@@ -173,3 +173,23 @@ toute décision de conception.
   `training_result.png`, `home_after_session.png`. Page filtrée :
   `https://work-1-ehlmdovzjtndpjcp.prod-runtime.all-hands.dev/shots/eartraining-training-v0/`.
 - Commit : `6ad4482`.
+
+## Game UI Duolingo-like (2026-12-09)
+- Home = carte de jeu : `GameHud` (streak/XP/hearts/level), héros mascotte +
+  `DailyGoalRing`, `LessonPath` (5 nœuds winding, completed/current/locked,
+  `START` à droite du nœud courant), `CircleOfFifths` 228 dp + `PianoKeyboard`.
+- Training = leçon musicale : HUD cœurs + `ProgressSegments`, listening well 140 dp,
+  cercle compact 164 dp (mineures masquées), piano 2 octaves labels root/target
+  seulement, 4 cartes A–D 62 dp, feedback mascotte, bouton Next visible.
+- `CircleOfFifths` helpers purs : `circleIndexForPitchClass`, `circleKeyName`,
+  `circleRelativeMinor`, `circleSignature` (singulier « 1 sharp/1 flat »).
+- `PianoKeyboard` : Canvas + `nativeCanvas` pour les labels ; `showLabels=false`
+  en training pour éviter la bouillie ; root `accentBlue`, target `accentSage`.
+- `GameProgress.afterSession(5,5)` : +65 XP, daily 95, streak +1, leçons +1.
+- Duolingo 6.108.3 : `layout_new_path.xml`, `view_path_level_oval.xml`,
+  `fragment_music_key_play/staff_play/...`, palette `Green4 #58CC02`,
+  `Purple4 #CE82FF`, `Pink4 #FF86D0`, `Orange4 #FF9600`, `Blue3 #84D8FF`.
+  Preuves : `docs/research/GAME_UI_RESEARCH.md`, `docs/research/duolingo/`.
+- Captures : `home_v0.png`, `home_tools.png`, `home_piano.png`,
+  `training_question.png`, `training_feedback.png`, `training_result.png`,
+  `home_after_session.png`. `recordRoborazziDebug` obligatoire (test seul n'écrit pas).

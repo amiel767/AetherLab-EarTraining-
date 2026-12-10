@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eartraining.audio.AndroidAudioEngine
 import com.eartraining.audio.AudioEngine
+import com.eartraining.domain.GameProgress
 import com.eartraining.domain.SessionSummary
 import com.eartraining.domain.TrainingState
 import com.eartraining.ui.home.HomeScreen
@@ -42,6 +43,7 @@ fun AppShell(
     var trainingState by remember { mutableStateOf(TrainingState.new(7L)) }
     var lastCorrect by rememberSaveable { mutableStateOf(-1) }
     var lastTotal by rememberSaveable { mutableStateOf(0) }
+    var progress by remember { mutableStateOf(GameProgress()) }
     val audioEngine = remember { audioEngineFactory() }
     val spacing = EarTheme.spacing
     val lastSession = if (lastCorrect >= 0) SessionSummary(lastCorrect, lastTotal) else null
@@ -70,6 +72,8 @@ fun AppShell(
             when (selectedTab) {
                 AppTab.Home -> HomeScreen(
                     lastSession = lastSession,
+                    progress = progress,
+                    audioEngine = audioEngine,
                     onStartSession = {
                         trainingState = TrainingState.new(System.nanoTime())
                         selectedTab = AppTab.Training
@@ -83,6 +87,7 @@ fun AppShell(
                     onFinished = {
                         lastCorrect = it.correct
                         lastTotal = it.total
+                        progress = progress.afterSession(it.correct, it.total)
                     },
                     onAgain = { trainingState = TrainingState.new(System.nanoTime()) },
                     onBackHome = { selectedTab = AppTab.Home },
