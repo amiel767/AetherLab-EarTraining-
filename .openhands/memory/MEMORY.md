@@ -235,14 +235,19 @@ toute décision de conception.
 - Captures livrees : `app/src/test/screenshots/` + page filtree
   `/shots/eartraining-four-tabs/` (21 captures, 1.4 Mo).
 
-## JourneyMap 2.5D — refonte lisibilite (2026-12-12)
-- La carte Home est une scene : fond etoile + montagnes + grille perspective,
-  route cubique en 3 couches (base sombre, surface, pointilles), iles ovales
-  avec socle en degrade, halo ambre sur le noeud courant, chip `JOURNEY x/5`.
+
+## JourneyMap — direction Duolingo/Candy Crush (2026-12-12)
+- La carte Home n'est plus une grille ni des iles : ce sont des **touches 3D
+  verticales** (face degradee, levre de 10 dp, reflet, outline) reliees par un
+  **chemin piano-roll** (ruban clair + separators sombres).
 - `nodeX = 0.28, 0.64, 0.36, 0.68, 0.42` ; `nodeY = 0.11, 0.28, 0.47, 0.65, 0.82`.
-  Le boss est a x=0.42 pour ne pas chevaucher le socle de Timbre.
-- Le chemin vert s'arrete a `completedCount - 1` ; le reste est pointille.
-- Les socles utilisent `surface2 -> surface1` (cote) et `surface3 -> surface2`
-  (dessus), pas `bgCanvasBottom` : sinon ils lisent comme des trous noirs.
-- `journey_progress` est le tag du compteur ; `journey_map` et `level_n` restent.
-- Captures 411 et 360 dp validees ; `recordRoborazziDebug` puis page filtree.
+  Touches : 56 dp (locked), 62 dp boss, 64 dp current, hauteur = largeur + 12 dp.
+- Le boss repose sur un **mini clavier 2.5D** (5 touches blanches, 4 noires,
+  160x38 dp, top a 0.80h). Les labels utilisent un `Shadow` de texte, pas une
+  plaque de fond (les barres noires etaient pires que le chemin).
+- `START` est une bulle blanche a droite du noeud courant (`level_start_chip`).
+  `journey_progress` affiche 5 pastilles + `2/5`.
+- Reference : `docs/research/GAME_UI_RESEARCH.md` + captures Duolingo path ;
+  inspiration kit M032/M035/M219. Pas de fond de clavier pleine largeur : trop
+  bruyant, le mini-clavier sous le boss suffit.
+- Captures 411/360 dp validees ; `recordRoborazziDebug` puis page filtree.
