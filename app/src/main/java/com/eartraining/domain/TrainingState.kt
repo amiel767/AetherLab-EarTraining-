@@ -41,8 +41,14 @@ data class TrainingState(
     }
 
     companion object {
-        fun new(seed: Long, count: Int = 5): TrainingState =
-            TrainingState(IntervalExerciseFactory.session(seed, count).map(::TrainingQuestion))
+        fun new(
+            seed: Long,
+            count: Int = 5,
+            direction: IntervalDirection? = null,
+            timbre: Timbre? = null,
+        ): TrainingState = TrainingState(
+            IntervalExerciseFactory.session(seed, count, direction, timbre).map(::TrainingQuestion)
+        )
     }
 }
 

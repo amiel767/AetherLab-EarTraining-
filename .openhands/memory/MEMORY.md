@@ -212,3 +212,25 @@ toute décision de conception.
   cartes sans A-D, revelation cercle/piano apres reponse.
 - `AetherMascot` 5 formes : BlobAura, SoulFluid, CatCurious, Rocker, SleepyNeon.
   Rocker a besoin d'un rim stroke sinon silhouette obsidienne invisible sur fond.
+
+## Quatre onglets et sessions (2026-12-09)
+- `AppTab` = Home, Practice, Progress, Profile. Training n'est plus un onglet :
+  `trainingOpen` dans `AppShell` rend `TrainingScreen` plein écran, sans barre
+  haute/basse ; `onBackHome` revient a Home (lecon) ou Practice (libre).
+- `SessionMode.Lesson` avance `completedLessons` ; `SessionMode.Practice` non.
+  `GameProgress.afterSession(correct,total,advanceLesson)` porte cette difference.
+  `SessionRecord` (mode, titre, answers, date) alimente Progress.
+- Home : `JourneyMap` 2.5D (`graphicsLayer rotationX=12`, `cameraDistance`,
+  Canvas grille/chemin/noeuds), hauteur 390 dp pour que le CTA tienne a 360x800.
+  Le chemin vert s'arrete au dernier noeud complete (`completedCount - 1`).
+- Les bottom sheets Home/Practice sont dessines dans le contenu. Pour qu'ils
+  soient modaux, `HomeScreen`/`PracticeScreen` remontent `onSheetVisibilityChange`
+  a `AppShell`, qui masque top bar + bottom bar. Sinon la nav reste cliquable.
+- Practice : `practice_config` (5/10, direction, timbre) ; Explore = cercle/piano.
+  Progress : Overview/Skills/History, `Ear Profile` par intervalle, etats vides.
+  Profile : objectif, test tone, notation, accessibilite, reset confirme.
+- `design_evidence.py init --scope screen` exige 8 skills, 1 ux, 1 model,
+  6 agents (`analysis_fallback` accepte), 1 verify avec capture. Lancer le lookup
+  APRES les edits, puis inspect/decision/verify, puis `check`.
+- Captures livrees : `app/src/test/screenshots/` + page filtree
+  `/shots/eartraining-four-tabs/` (21 captures, 1.4 Mo).

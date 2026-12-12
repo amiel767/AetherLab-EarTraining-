@@ -9,8 +9,7 @@ enum class AppTab(
     @param:StringRes val labelRes: Int,
 ) {
     Home(R.drawable.ic_home, R.string.tab_home),
-    Training(R.drawable.ic_training, R.string.tab_training),
-    Assessments(R.drawable.ic_assessments, R.string.tab_assessments),
-    Library(R.drawable.ic_library, R.string.tab_library),
+    Practice(R.drawable.ic_training, R.string.tab_practice),
+    Progress(R.drawable.ic_progress, R.string.tab_progress),
     Profile(R.drawable.ic_profile, R.string.tab_profile),
 }

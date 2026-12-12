@@ -65,6 +65,9 @@ fun TrainingScreen(
     onFinished: (SessionSummary) -> Unit,
     onAgain: () -> Unit,
     onBackHome: () -> Unit,
+    title: String = "Feel the distance.",
+    exitLabel: String = "Back to Home",
+    eyebrow: String = "LESSON COMPLETE",
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
@@ -101,6 +104,8 @@ fun TrainingScreen(
             earnedXp = earnedXp,
             onAgain = onAgain,
             onBackHome = onBackHome,
+            exitLabel = exitLabel,
+            eyebrow = eyebrow,
             modifier = modifier,
         )
         return
@@ -135,6 +140,15 @@ fun TrainingScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
+                "Exit",
+                modifier = Modifier
+                    .clickable(onClick = onBackHome)
+                    .padding(end = 12.dp)
+                    .testTag("training_exit"),
+                style = typography.monoBadge,
+                color = colors.textMuted,
+            )
+            Text(
                 "INTERVAL RUN  ${state.index + 1}/${state.total}",
                 style = typography.monoBadge,
                 color = colors.textMuted,
@@ -150,7 +164,7 @@ fun TrainingScreen(
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Feel the distance.", style = typography.titleLarge, color = colors.textPrimary)
+                Text(title, style = typography.titleLarge, color = colors.textPrimary)
                 Text(
                     "${exercise.direction.label} · ${exercise.timbre.label}",
                     style = typography.monoBadge,
@@ -416,6 +430,8 @@ private fun TrainingResult(
     earnedXp: Int,
     onAgain: () -> Unit,
     onBackHome: () -> Unit,
+    exitLabel: String,
+    eyebrow: String,
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
@@ -469,7 +485,7 @@ private fun TrainingResult(
         )
         Spacer(Modifier.height(spacing.xs))
         ChunkyButton(
-            label = "Back to Home",
+            label = exitLabel,
             onClick = onBackHome,
             modifier = Modifier.fillMaxWidth().testTag("back_home"),
             containerColor = colors.surface2,

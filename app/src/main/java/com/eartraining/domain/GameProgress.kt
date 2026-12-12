@@ -13,14 +13,20 @@ data class GameProgress(
     val dailyFraction: Float
         get() = (dailyXp.toFloat() / dailyGoal.coerceAtLeast(1)).coerceIn(0f, 1f)
 
-    fun afterSession(correct: Int, total: Int): GameProgress {
+    fun afterSession(correct: Int, total: Int, advanceLesson: Boolean = true): GameProgress {
         val earned = correct * 10 + if (correct == total) 15 else 0
         val nextDaily = dailyXp + earned
         return copy(
             xp = xp + earned,
             dailyXp = nextDaily,
             streak = if (nextDaily >= dailyGoal) streak + 1 else streak,
-            completedLessons = (completedLessons + 1).coerceAtMost(totalLessons),
+            completedLessons = if (advanceLesson) {
+                (completedLessons + 1).coerceAtMost(totalLessons)
+            } else {
+                completedLessons
+            },
         )
     }
+
+    fun reset(): GameProgress = GameProgress()
 }

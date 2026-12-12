@@ -30,7 +30,7 @@ class HomeTrainingCaptureTest {
     private val audioEngine = TestAudioEngine()
 
     @Test
-    fun homeStartsTrainingAndShowsFeedback() {
+    fun homeMapOpensLevelSheetAndTraining() {
         composeTestRule.setContent {
             EarTrainingTheme {
                 AppShell(audioEngineFactory = { audioEngine })
@@ -39,24 +39,19 @@ class HomeTrainingCaptureTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("journey_map").assertIsDisplayed()
         composeTestRule.onNodeWithText("Hear the distance.").assertIsDisplayed()
         composeTestRule.onNodeWithTag("start_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_v0.png")
 
-        composeTestRule.onNodeWithTag("home_tab_HARMONY").performClick()
-        composeTestRule.onNodeWithTag("home_tools").performScrollTo()
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_tools.png")
-
-        composeTestRule.onNodeWithTag("home_tab_KEYS").performClick()
-        composeTestRule.onNodeWithTag("home_piano").performScrollTo()
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_piano.png")
-
-        composeTestRule.onNodeWithTag("home_tab_JOURNEY").performClick()
-        composeTestRule.onNodeWithTag("start_session").performScrollTo().performClick()
+        composeTestRule.onNodeWithTag("level_2").performClick()
+        composeTestRule.onNodeWithTag("level_sheet").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_level_sheet.png")
+        composeTestRule.onNodeWithTag("level_sheet_start").performClick()
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Feel the distance.").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Feel the distance").assertIsDisplayed()
         composeTestRule.onNodeWithTag("play_button").assertIsDisplayed()
         assertTrue(audioEngine.played.isNotEmpty())
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_question.png")
@@ -70,7 +65,7 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("next_question").performClick()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText("Feel the distance.").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Feel the distance").assertIsDisplayed()
         assertEquals(2, audioEngine.played.size)
     }
 
@@ -104,5 +99,42 @@ class HomeTrainingCaptureTest {
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("last_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_after_session.png")
+    }
+
+    @Test
+    fun practiceStartsSessionAndExploresTools() {
+        composeTestRule.setContent {
+            EarTrainingTheme {
+                AppShell(audioEngineFactory = { audioEngine })
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("tab_Practice").performClick()
+        composeTestRule.mainClock.advanceTimeBy(600)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("practice_screen").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/practice_v0.png")
+
+        composeTestRule.onNodeWithTag("practice_recommended").performClick()
+        composeTestRule.onNodeWithTag("practice_config").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/practice_config.png")
+        composeTestRule.onNodeWithTag("practice_start").performClick()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Interval distance").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/practice_training.png")
+        composeTestRule.onNodeWithTag("training_exit").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("practice_screen").assertIsDisplayed()
+
+        composeTestRule.onNodeWithTag("practice_explore_harmony").performScrollTo().performClick()
+        composeTestRule.onNodeWithTag("practice_harmony").performScrollTo().assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/practice_harmony.png")
+
+        composeTestRule.onNodeWithTag("practice_explore_keys").performScrollTo().performClick()
+        composeTestRule.onNodeWithTag("practice_keys").performScrollTo().assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/practice_keys.png")
     }
 }

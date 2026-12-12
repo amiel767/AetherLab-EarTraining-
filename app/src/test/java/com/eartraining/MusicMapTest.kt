@@ -42,6 +42,13 @@ class MusicMapTest {
     }
 
     @Test
+    fun practiceSessionDoesNotAdvanceTheJourney() {
+        val next = GameProgress().afterSession(correct = 5, total = 5, advanceLesson = false)
+        assertEquals(185, next.xp)
+        assertEquals(2, next.completedLessons)
+    }
+
+    @Test
     fun imperfectSessionStillAdvancesTheLesson() {
         val next = GameProgress().afterSession(correct = 3, total = 5)
         assertEquals(150, next.xp)

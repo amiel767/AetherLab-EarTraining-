@@ -41,6 +41,14 @@ pour les inactifs). La barre garde `bottom_bar`, `tab_capsule` et `tab_<Tab>` po
 les tests, et `selectable` expose `selected` aux lecteurs d'écran. Ne pas
 réintroduire la barre haute.
 
+**Quatre onglets, quatre intentions (2026-12-09)** — `AppTab` = `Home`,
+`Practice`, `Progress`, `Profile`. `Training` n'est plus un onglet : c'est une
+session plein écran lancée depuis Home (leçon du parcours) ou Practice
+(entraînement libre), sans barre basse. `Settings` n'est pas un onglet : la roue
+crantée ouvre `Profile`, qui contient les réglages. `Assessments` vit sur la carte
+Home (checkpoints) + les résultats dans Progress ; `Library` vit dans Practice >
+Explore/Reference. Détail : `docs/NAVIGATION.md`.
+
 Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audio réel.
 - `domain/` : `Interval`, `IntervalExercise`, `TrainingState` immuable (5 questions,
   4 choix, feedback, résultat). Aucun état UI dans le domaine.
@@ -49,30 +57,48 @@ Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audi
   intervalles ascendants, descendants et harmoniques.
 - `audio/AndroidAudioEngine` : `AudioTrack` `MODE_STATIC` + coroutine de durée ;
   `AudioEngine` est injectable pour les tests Compose.
-- `ui/home/HomeScreen` : en-tête studio + `DailyGoalRing`, héros mascotte
-  morphing, sélecteur `Journey / Harmony Map / Keys`, `LessonPath` (nœuds
-  complétés/current/locked), `CircleOfFifths` et `PianoKeyboard` interactif.
+- `ui/home/HomeScreen` : en-tête studio + `DailyGoalRing`, carte 2.5D
+  `JourneyMap` (nœuds Listen/Name/Distance/Timbre/Boss, états
+  completed/current/locked, chemin perspectif, bottom sheet `level_sheet`), carte
+  « Next level » + `Continue`.
+- `ui/practice/PracticeScreen` : carte recommandée, sessions `Interval sprint`,
+  `Ascending only`, `Harmonic`, `Warm timbre`, compétences `Soon`, Explore
+  (`CircleOfFifths`, `PianoKeyboard`) et sheet `practice_config` (questions,
+  direction, timbre). Une session Practice ne débloque pas la carte.
+- `ui/progress/ProgressScreen` : `Overview` (accuracy, recent form, next focus),
+  `Skills` (Ear Profile par intervalle), `History` (sessions réelles).
+- `ui/profile/ProfileScreen` : identité, objectif quotidien, audio, notation,
+  accessibilité, reset, about. C'est ici que vivent les Settings.
 - `ui/training/TrainingScreen` : HUD cœurs/XP, `ProgressSegments`, listening well
   avec mascotte morphing, 4 cartes d'intervalle sans lettres A–D, feedback
   mascotte, révélation cercle/piano **après** la réponse, résultat XP/précision.
+  `title` et `exitLabel` dépendent de l'origine (leçon ou practice).
 - `ui/components/` : `ChunkyButton`, `GameHud`, `AetherMascot` (5 formes :
   BlobAura, SoulFluid, CatCurious, Rocker, SleepyNeon), `CircleOfFifths`,
-  `PianoKeyboard`, `LessonPath`, `ComboBurst`, `DailyGoalRing`.
+  `PianoKeyboard`, `JourneyMap`, `ComboBurst`, `DailyGoalRing`.
 - `ui/theme/Color.kt` v2 : canvas `#0D0F14`, surfaces `#151821/#1C202B/#252A38`,
   accents `#5B8DEF`, `#E59A3C`, `#38B2A5`, `#6FCF97`, `#E06C53`, plus
   `mascotObsidian`, `mascotSleepy`, `mascotAuraStops`. Le thème papier reste
   disponible via `AetherPaperLightPalette`.
 - `domain/GameProgress` : streak, XP, cœurs, niveau, objectif quotidien, leçons
-  complétées ; `afterSession(correct, total)` met à jour XP/streak/leçons.
+  complétées ; `afterSession(correct, total, advanceLesson)` met à jour
+  XP/streak et ne débloque une leçon que si `advanceLesson = true`.
+- `domain/SessionModels` : `SessionMode` (Lesson/Practice), `PracticeConfig`
+  (questions/direction/timbre), `SessionRecord` (mode, titre, réponses, date).
 - Tests : `TrainingStateTest` ; `ToneSynthTest` écrit 24 WAV dans
   `app/build/test-audio` et un `report.csv` ; `AudioEngineTest` vérifie le rendu
   réel et la fin de lecture ; `MusicMapTest` vérifie cercle/signatures/progression ;
-  `HomeTrainingCaptureTest` couvre Home -> 5 réponses -> résultat -> Home. Audit
-  indépendant : `python3 tools/audio_sim.py --dir app/build/test-audio`.
-- Captures : `home_v0.png`, `home_tools.png`, `home_piano.png`,
-  `training_question.png`, `training_feedback.png`, `training_result.png`,
-  `home_after_session.png`, `bottom_home.png`, `bottom_training.png`,
-  `bottom_360.png`, `bottom_360_assessments.png`.
+  `HomeTrainingCaptureTest` couvre Home -> niveau -> 5 réponses -> résultat ->
+  Home et Practice -> config -> session -> Explore ; `BottomBarCaptureTest` couvre
+  les 4 onglets et 360 dp ; `ProgressProfileCaptureTest` couvre Progress et
+  Profile. Audit indépendant : `python3 tools/audio_sim.py --dir app/build/test-audio`.
+- Captures : `home_v0.png`, `home_level_sheet.png`, `training_question.png`,
+  `training_feedback.png`, `training_result.png`, `home_after_session.png`,
+  `practice_v0.png`, `practice_config.png`, `practice_training.png`,
+  `practice_harmony.png`, `practice_keys.png`, `progress_v0.png`,
+  `progress_skills.png`, `progress_history.png`, `profile_v0.png`,
+  `bottom_home.png`, `bottom_practice.png`, `bottom_progress.png`,
+  `bottom_profile.png`, `bottom_360.png`, `bottom_360_progress.png`.
 - Recherche UI : `docs/research/GAME_UI_RESEARCH.md` (Duolingo 6.108.3, palette,
   path, music layouts) + `docs/research/duolingo/`, `docs/research/other/`.
 - Commande capture : `./gradlew :app:recordRoborazziDebug --tests
