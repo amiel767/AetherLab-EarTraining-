@@ -40,6 +40,7 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
         composeTestRule.onNodeWithTag("journey_map").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("journey_progress").assertIsDisplayed()
         composeTestRule.onNodeWithText("Hear the distance.").assertIsDisplayed()
         composeTestRule.onNodeWithTag("start_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_v0.png")

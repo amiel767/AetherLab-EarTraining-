@@ -234,3 +234,15 @@ toute décision de conception.
   APRES les edits, puis inspect/decision/verify, puis `check`.
 - Captures livrees : `app/src/test/screenshots/` + page filtree
   `/shots/eartraining-four-tabs/` (21 captures, 1.4 Mo).
+
+## JourneyMap 2.5D — refonte lisibilite (2026-12-12)
+- La carte Home est une scene : fond etoile + montagnes + grille perspective,
+  route cubique en 3 couches (base sombre, surface, pointilles), iles ovales
+  avec socle en degrade, halo ambre sur le noeud courant, chip `JOURNEY x/5`.
+- `nodeX = 0.28, 0.64, 0.36, 0.68, 0.42` ; `nodeY = 0.11, 0.28, 0.47, 0.65, 0.82`.
+  Le boss est a x=0.42 pour ne pas chevaucher le socle de Timbre.
+- Le chemin vert s'arrete a `completedCount - 1` ; le reste est pointille.
+- Les socles utilisent `surface2 -> surface1` (cote) et `surface3 -> surface2`
+  (dessus), pas `bgCanvasBottom` : sinon ils lisent comme des trous noirs.
+- `journey_progress` est le tag du compteur ; `journey_map` et `level_n` restent.
+- Captures 411 et 360 dp validees ; `recordRoborazziDebug` puis page filtree.
