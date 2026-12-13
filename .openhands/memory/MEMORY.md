@@ -236,18 +236,19 @@ toute décision de conception.
   `/shots/eartraining-four-tabs/` (21 captures, 1.4 Mo).
 
 
-## JourneyMap — direction Duolingo/Candy Crush (2026-12-12)
-- La carte Home n'est plus une grille ni des iles : ce sont des **touches 3D
-  verticales** (face degradee, levre de 10 dp, reflet, outline) reliees par un
-  **chemin piano-roll** (ruban clair + separators sombres).
-- `nodeX = 0.28, 0.64, 0.36, 0.68, 0.42` ; `nodeY = 0.11, 0.28, 0.47, 0.65, 0.82`.
-  Touches : 56 dp (locked), 62 dp boss, 64 dp current, hauteur = largeur + 12 dp.
-- Le boss repose sur un **mini clavier 2.5D** (5 touches blanches, 4 noires,
-  160x38 dp, top a 0.80h). Les labels utilisent un `Shadow` de texte, pas une
-  plaque de fond (les barres noires etaient pires que le chemin).
-- `START` est une bulle blanche a droite du noeud courant (`level_start_chip`).
-  `journey_progress` affiche 5 pastilles + `2/5`.
-- Reference : `docs/research/GAME_UI_RESEARCH.md` + captures Duolingo path ;
-  inspiration kit M032/M035/M219. Pas de fond de clavier pleine largeur : trop
-  bruyant, le mini-clavier sous le boss suffit.
-- Captures 411/360 dp validees ; `recordRoborazziDebug` puis page filtree.
+
+## JourneyMap — reverse Duolingo (2026-12-12)
+- Decision : **pas de chemin continu**. Duolingo enchaîne les cercles par le
+  rythme vertical ; le trait de liaison était une invention qui rendait la carte
+  générique.
+- Geometrie : cercles 50 dp, levre basse 4 dp, pas vertical 64 dp, outer 72 dp
+  pour le current, anneau violet 4.5 dp (`colors.mascotSleepy`).
+- Bandeau de section vert en haut (56 dp) : `SECTION 1 · UNIT 1`, titre
+  `Interval World`, compteur `2/5`, icone livre dans un inset plus sombre.
+- Etats : completed/current = sauge + check/star ; locked = surface3 + note ;
+  boss = ambre + couronne. Le current garde la meme couleur que completed,
+  seul l'anneau violet et l'etoile le distinguent (comme Duolingo).
+- `nodeX = .50, .65, .36, .58, .44` ; centres Y = 104, 168, 232, 296, 360 dp.
+- Le header Home ne repete plus `UNIT 1 · INTERVAL WORLD` : le bandeau porte
+  l'identite de section. `height = 390.dp` pour laisser le CTA visible a 360 dp.
+- Captures 411/360 validees ; `journey_progress` et `level_2` conserves.

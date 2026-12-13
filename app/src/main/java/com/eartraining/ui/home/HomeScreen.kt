@@ -74,8 +74,6 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("UNIT 1 · INTERVAL WORLD", style = typography.monoBadge, color = colors.accentAmber)
-                    Spacer(Modifier.height(2.dp))
                     Text("Hear the distance.", style = typography.titleLarge, color = colors.textPrimary)
                     Text(
                         "${progress.streak} day streak · ${progress.xp} XP",
