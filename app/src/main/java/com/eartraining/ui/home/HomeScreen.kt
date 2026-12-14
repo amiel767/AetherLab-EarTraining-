@@ -6,17 +6,16 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -32,11 +31,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.eartraining.domain.GameProgress
 import com.eartraining.domain.SessionSummary
-import com.eartraining.ui.components.AetherMascot
 import com.eartraining.ui.components.ChunkyButton
 import com.eartraining.ui.components.DailyGoalRing
-import com.eartraining.ui.components.JourneyMap
-import com.eartraining.ui.components.MascotMood
+import com.eartraining.ui.components.JourneyChapterSection
 import com.eartraining.ui.theme.EarTheme
 
 @Composable
@@ -44,7 +41,7 @@ fun HomeScreen(
     lastSession: SessionSummary?,
     progress: GameProgress,
     onStartLevel: (JourneyLevel) -> Unit,
-    onSheetVisibilityChange: (Boolean) -> Unit = {},
+    onSheetVisibilityChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
@@ -60,95 +57,78 @@ fun HomeScreen(
     val currentIndex = if (completedCount >= journeyLevels.size) -1 else completedCount
     val nextLevel = journeyLevels.getOrNull(currentIndex) ?: journeyLevels.last()
 
-    Box(modifier = modifier.fillMaxSize()) {
-        Column(
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("journey_map"),
+    ) {
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = spacing.lg, vertical = spacing.sm)
                 .testTag("home_screen"),
+            contentPadding = PaddingValues(
+                start = spacing.lg,
+                end = spacing.lg,
+                top = spacing.sm,
+                bottom = 112.dp,
+            ),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text("Hear the distance.", style = typography.titleLarge, color = colors.textPrimary)
-                    Text(
-                        "${progress.streak} day streak · ${progress.xp} XP",
-                        style = typography.bodyMedium,
-                        color = colors.textSecondary,
-                    )
-                }
-                DailyGoalRing(progress)
-            }
-
-            Spacer(Modifier.height(spacing.sm))
-
-            JourneyMap(
-                levels = journeyLevels,
-                completedCount = completedCount,
-                currentIndex = currentIndex,
-                onLevelClick = {
-                    selectedLevel = it
-                    onSheetVisibilityChange(true)
-                },
-            )
-
-            Spacer(Modifier.height(spacing.sm))
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(colors.surface1)
-                    .padding(spacing.md),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AetherMascot(
-                        mood = MascotMood.Happy,
-                        modifier = Modifier.size(64.dp),
-                    )
-                    Spacer(Modifier.width(spacing.sm))
+            item(key = "header") {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(Modifier.weight(1f)) {
+                        Text("PROGRESS", style = typography.monoBadge, color = colors.accentTeal)
+                        Spacer(Modifier.height(2.dp))
+                        Text("Hear the distance.", style = typography.titleLarge, color = colors.textPrimary)
                         Text(
-                            if (currentIndex < 0) "UNIT COMPLETE" else "NEXT · LEVEL ${nextLevel.index + 1}",
-                            style = typography.monoBadge,
-                            color = colors.accentTeal,
+                            "${progress.streak} day streak · ${progress.xp} XP",
+                            style = typography.bodyMedium,
+                            color = colors.textSecondary,
                         )
-                        Text(nextLevel.skill, style = typography.titleMedium, color = colors.textPrimary)
-                        Text(nextLevel.detail, style = typography.bodyMedium, color = colors.textSecondary)
                     }
+                    DailyGoalRing(progress)
                 }
-                Spacer(Modifier.height(spacing.sm))
-                ChunkyButton(
-                    label = if (currentIndex < 0) "Replay" else "Continue",
-                    onClick = { onStartLevel(nextLevel) },
-                    containerColor = colors.accentAmber,
-                    contentColor = colors.onAccentAmber,
-                    modifier = Modifier.fillMaxWidth().testTag("start_session"),
-                    leading = "▶",
-                )
             }
 
             if (lastSession != null) {
-                Spacer(Modifier.height(spacing.xs))
-                Text(
-                    text = "LAST SESSION  ${lastSession.correct}/${lastSession.total}  ·  ${lastSession.percent}%",
-                    style = typography.monoBadge,
-                    color = colors.accentSage,
-                    modifier = Modifier.testTag("last_session"),
-                )
+                item(key = "last_session") {
+                    Text(
+                        text = "LAST SESSION  ${lastSession.correct}/${lastSession.total}  ·  ${lastSession.percent}%",
+                        style = typography.monoBadge,
+                        color = colors.accentSage,
+                        modifier = Modifier
+                            .padding(top = spacing.sm)
+                            .testTag("last_session"),
+                    )
+                }
             }
 
-            Spacer(Modifier.height(spacing.sm))
-            Text(
-                "Tap any level to inspect it.",
-                style = typography.monoBadge,
-                color = colors.textMuted,
-            )
-            Spacer(Modifier.height(spacing.xl))
+            journeyChapters.forEach { chapter ->
+                item(key = "chapter_${chapter.index}") {
+                    JourneyChapterSection(
+                        chapter = chapter,
+                        accent = when (chapter.index) {
+                            0 -> colors.accentSage
+                            1 -> colors.accentTeal
+                            else -> colors.accentAmber
+                        },
+                        completedCount = completedCount,
+                        currentIndex = currentIndex,
+                        onLevelClick = {
+                            selectedLevel = it
+                            onSheetVisibilityChange(true)
+                        },
+                        onStartLevel = onStartLevel,
+                        modifier = Modifier.padding(top = if (chapter.index == 0) spacing.sm else 28.dp),
+                    )
+                }
+            }
+
+            item(key = "footer") {
+                Spacer(Modifier.height(spacing.xl))
+            }
         }
 
         selectedLevel?.let { level ->

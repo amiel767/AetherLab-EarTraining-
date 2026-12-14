@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import com.eartraining.ui.AppShell
 import com.eartraining.ui.theme.EarTrainingTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -68,6 +69,26 @@ class HomeTrainingCaptureTest {
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText("Feel the distance").assertIsDisplayed()
         assertEquals(2, audioEngine.played.size)
+    }
+
+    @Test
+    fun homeScrollsThroughChapters() {
+        composeTestRule.setContent {
+            EarTrainingTheme {
+                AppShell(audioEngineFactory = { audioEngine })
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("home_screen").performScrollToIndex(2)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText("Chord Garden").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_chapter_2.png")
+
+        composeTestRule.onNodeWithTag("home_screen").performScrollToIndex(3)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText("Scale Forest").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_chapter_3.png")
     }
 
     @Test

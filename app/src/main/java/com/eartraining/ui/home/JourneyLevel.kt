@@ -10,10 +10,41 @@ data class JourneyLevel(
     val kind: JourneyLevelKind = JourneyLevelKind.Lesson,
 )
 
-val journeyLevels = listOf(
+data class JourneyChapter(
+    val index: Int,
+    val section: String,
+    val title: String,
+    val levels: List<JourneyLevel>,
+)
+
+private val intervalWorld = listOf(
     JourneyLevel(0, "Listen", "Hear the shape", "Ascending, descending or harmonic"),
     JourneyLevel(1, "Name", "Name the interval", "Major 3rd · Minor 3rd · Perfect 5th · Octave"),
     JourneyLevel(2, "Distance", "Feel the distance", "Same interval, new roots"),
     JourneyLevel(3, "Timbre", "Same distance, new colour", "Pure and warm tones"),
     JourneyLevel(4, "Boss", "Interval checkpoint", "Five questions, no hints", JourneyLevelKind.Boss),
 )
+
+private val chordGarden = listOf(
+    JourneyLevel(5, "Major", "Major colours", "Root · third · fifth"),
+    JourneyLevel(6, "Minor", "Minor colours", "Root · flat third · fifth"),
+    JourneyLevel(7, "Suspend", "Suspended", "Second or fourth instead of third"),
+    JourneyLevel(8, "Invert", "Turn it over", "Same notes, new bass"),
+    JourneyLevel(9, "Boss", "Chord checkpoint", "Five chords, no hints", JourneyLevelKind.Boss),
+)
+
+private val scaleForest = listOf(
+    JourneyLevel(10, "Major scale", "Seven steps", "Whole · whole · half · whole · whole · whole"),
+    JourneyLevel(11, "Minor scale", "A darker colour", "Natural minor, then harmonic"),
+    JourneyLevel(12, "Modes", "Same notes, new home", "Dorian · Phrygian · Lydian"),
+    JourneyLevel(13, "Cadence", "Hear the ending", "Authentic · plagal · deceptive"),
+    JourneyLevel(14, "Boss", "Scale checkpoint", "Five scales, no hints", JourneyLevelKind.Boss),
+)
+
+val journeyChapters = listOf(
+    JourneyChapter(0, "SECTION 1 · UNIT 1", "Interval World", intervalWorld),
+    JourneyChapter(1, "SECTION 2 · UNIT 2", "Chord Garden", chordGarden),
+    JourneyChapter(2, "SECTION 3 · UNIT 3", "Scale Forest", scaleForest),
+)
+
+val journeyLevels = journeyChapters.flatMap { it.levels }

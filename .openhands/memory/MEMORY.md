@@ -237,18 +237,19 @@ toute décision de conception.
 
 
 
-## JourneyMap — reverse Duolingo (2026-12-12)
-- Decision : **pas de chemin continu**. Duolingo enchaîne les cercles par le
-  rythme vertical ; le trait de liaison était une invention qui rendait la carte
-  générique.
-- Geometrie : cercles 50 dp, levre basse 4 dp, pas vertical 64 dp, outer 72 dp
-  pour le current, anneau violet 4.5 dp (`colors.mascotSleepy`).
-- Bandeau de section vert en haut (56 dp) : `SECTION 1 · UNIT 1`, titre
-  `Interval World`, compteur `2/5`, icone livre dans un inset plus sombre.
-- Etats : completed/current = sauge + check/star ; locked = surface3 + note ;
-  boss = ambre + couronne. Le current garde la meme couleur que completed,
-  seul l'anneau violet et l'etoile le distinguent (comme Duolingo).
-- `nodeX = .50, .65, .36, .58, .44` ; centres Y = 104, 168, 232, 296, 360 dp.
-- Le header Home ne repete plus `UNIT 1 · INTERVAL WORLD` : le bandeau porte
-  l'identite de section. `height = 390.dp` pour laisser le CTA visible a 360 dp.
-- Captures 411/360 validees ; `journey_progress` et `level_2` conserves.
+
+## Progression page — chapitres Duolingo + chat (2026-12-12)
+- Home n'est plus une carte isolee : c'est une **page LazyColumn** avec des
+  chapitres. `journeyChapters` = Interval World, Chord Garden, Scale Forest ;
+  `journeyLevels` est le flatten des trois.
+- Chaque chapitre : bandeau 60 dp (section + titre + `n/5` + **tete de chat**
+  dans un inset), puis 5 cercles 50/56 dp. Aucun chemin continu.
+- `JourneyChapterSection` est l'item de chapitre ; le current porte un anneau
+  violet 4.5 dp et une bulle `START` a droite ou a gauche selon le zigzag.
+- Suppression de la mascotte et du bloc hero. Header = `PROGRESS`, titre du
+  niveau courant, streak/XP, DailyGoalRing. `last_session` reste un texte fin
+  sous le header (test existant).
+- `HomeTrainingCaptureTest.homeScrollsThroughChapters` verifie le scroll et
+  produit `home_chapter_2.png` / `home_chapter_3.png`.
+- Pour le chat : la marque de chapitre remplace le livre de l'oiseau ; pas de
+  personnage, pas de mascotte.
