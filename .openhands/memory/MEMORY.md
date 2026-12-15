@@ -288,3 +288,11 @@ toute décision de conception.
   `/shots/circle-exercises/`.
 - Capture obsolete supprimee : `app/src/test/screenshots/empty_theme.png`
   (le test EmptyTheme ecrit dans `build/screenshots/`).
+
+## Parcours type Duolingo (2026-12-15)
+- `JourneyChapterSection` : carte unite 88 dp avec tranche sombre 6 dp, titre 20 sp.
+  Chemin pointille continu (`PathEffect.dashPathEffect`) calcule dans un Canvas.
+- Noeuds : 84 dp (94 dp courant), face 72/80 dp, tranche 7/9 dp, ombre 14/24 dp.
+  Offsets `0, .28, .12, -.24, 0` pour un zigzag large ; START 84x36 a droite.
+- Tags conserves : `journey_progress`, `level_<i>`, `start_session`.
+- Captures `home_v0`, `home_chapter_2`, `bottom_360` mises a jour ; 30 tests OK.

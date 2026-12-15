@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,6 +35,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -49,7 +51,7 @@ import com.eartraining.ui.home.JourneyLevel
 import com.eartraining.ui.home.JourneyLevelKind
 import com.eartraining.ui.theme.EarTheme
 
-private val nodeX = listOf(0.00f, 0.15f, -0.14f, 0.08f, -0.06f)
+private val nodeX = listOf(0.00f, 0.28f, 0.12f, -0.24f, 0.00f)
 
 @Composable
 fun JourneyChapterSection(
@@ -70,65 +72,122 @@ fun JourneyChapterSection(
     val bannerText = if (unlocked) Color.White else colors.textMuted
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Row(
+        val bannerShape = RoundedCornerShape(18.dp)
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(60.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(bannerColor)
-                .padding(horizontal = 13.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+                .height(88.dp)
+                .shadow(
+                    elevation = 12.dp,
+                    shape = bannerShape,
+                    ambientColor = colors.bgCanvasBottom,
+                    spotColor = colors.bgCanvasBottom,
+                ),
         ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    chapter.section,
-                    style = EarTheme.typography.monoBadge.copy(fontSize = 8.sp),
-                    color = bannerText.copy(alpha = 0.82f),
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    chapter.title,
-                    style = EarTheme.typography.titleMedium.copy(
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                    color = bannerText,
-                )
-            }
-            Column(
-                horizontalAlignment = Alignment.End,
-                modifier = if (chapter.index == 0) Modifier.testTag("journey_progress") else Modifier,
+            // Duolingo-style extruded base: a darker lip sits under the card.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .offset(y = 6.dp)
+                    .clip(bannerShape)
+                    .background(lerp(bannerColor, colors.bgCanvasBottom, 0.52f)),
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(bannerShape)
+                    .background(bannerColor)
+                    .border(1.dp, Color.White.copy(alpha = 0.08f), bannerShape)
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    "$completedInChapter/${chapter.levels.size}",
-                    style = EarTheme.typography.monoBadge.copy(fontSize = 10.sp),
-                    color = bannerText.copy(alpha = 0.9f),
-                )
-                Spacer(Modifier.height(4.dp))
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(bannerInset),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CatChapterMark(
-                        color = if (unlocked) Color.White.copy(alpha = 0.95f) else colors.textMuted,
-                        eyeColor = bannerInset,
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        chapter.section,
+                        style = EarTheme.typography.monoBadge.copy(fontSize = 9.sp),
+                        color = bannerText.copy(alpha = 0.82f),
                     )
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        chapter.title,
+                        style = EarTheme.typography.titleMedium.copy(
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                        ),
+                        color = bannerText,
+                    )
+                }
+                Column(
+                    horizontalAlignment = Alignment.End,
+                    modifier = if (chapter.index == 0) Modifier.testTag("journey_progress") else Modifier,
+                ) {
+                    Text(
+                        "$completedInChapter/${chapter.levels.size}",
+                        style = EarTheme.typography.monoBadge.copy(fontSize = 11.sp),
+                        color = bannerText.copy(alpha = 0.9f),
+                    )
+                    Spacer(Modifier.height(5.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(bannerInset),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CatChapterMark(
+                            color = if (unlocked) Color.White.copy(alpha = 0.95f) else colors.textMuted,
+                            eyeColor = bannerInset,
+                        )
+                    }
                 }
             }
         }
 
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(14.dp))
 
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val maxWidth = this.maxWidth
+            val rowHeights = chapter.levels.map { level ->
+                if (level.index == currentIndex) 122.dp else 108.dp
+            }
+            val totalHeight = rowHeights.fold(0.dp) { total, row -> total + row }
+
+            Canvas(
+                Modifier
+                    .fillMaxWidth()
+                    .height(totalHeight),
+            ) {
+                val path = Path()
+                var cursorY = 0f
+                rowHeights.forEachIndexed { index, rowHeight ->
+                    val x = size.width / 2f + size.width * nodeX[index % nodeX.size]
+                    val y = cursorY + rowHeight.toPx() / 2f
+                    if (index == 0) path.moveTo(x, y) else {
+                        val previousY = cursorY - rowHeights[index - 1].toPx() / 2f
+                        val midY = (previousY + y) / 2f
+                        val previousX = size.width / 2f + size.width * nodeX[(index - 1) % nodeX.size]
+                        path.cubicTo(previousX, midY, x, midY, x, y)
+                    }
+                    cursorY += rowHeight.toPx()
+                }
+                drawPath(
+                    path = path,
+                    color = colors.surface2,
+                    style = Stroke(
+                        width = 7.dp.toPx(),
+                        cap = StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(
+                            floatArrayOf(2.dp.toPx(), 13.dp.toPx()),
+                        ),
+                    ),
+                )
+            }
+
             Column(Modifier.fillMaxWidth()) {
                 chapter.levels.forEachIndexed { index, level ->
                     val current = level.index == currentIndex
                     val completed = level.index < completedCount
-                    val rowHeight = if (current) 88.dp else 78.dp
+                    val rowHeight = rowHeights[index]
                     val xOffset = maxWidth * nodeX[index % nodeX.size]
 
                     Box(
@@ -146,16 +205,11 @@ fun JourneyChapterSection(
                             modifier = Modifier.offset(x = xOffset),
                         )
                         if (current) {
-                            val bubbleOnRight = xOffset <= 0.dp
-                            val bubbleX = if (bubbleOnRight) {
-                                xOffset + 36.dp + 8.dp + 34.dp
-                            } else {
-                                xOffset - 36.dp - 8.dp - 34.dp
-                            }
+                            val bubbleX = xOffset + 47.dp + 8.dp + 42.dp
                             StartBubble(
                                 onClick = { onStartLevel(level) },
                                 modifier = Modifier
-                                    .offset(x = bubbleX, y = (-14).dp)
+                                    .offset(x = bubbleX, y = (-12).dp)
                                     .testTag("start_session"),
                             )
                         }
@@ -190,9 +244,9 @@ private fun JourneyNode(
         value
     }
     val isBoss = level.kind == JourneyLevelKind.Boss
-    val faceSize = if (current) 56.dp else 50.dp
-    val lip = if (current) 5.dp else 4.dp
-    val outerSize = if (current) 72.dp else 58.dp
+    val faceSize = if (current) 80.dp else 72.dp
+    val lip = if (current) 9.dp else 7.dp
+    val outerSize = if (current) 94.dp else 84.dp
     val faceColor = when {
         completed || current -> accent
         isBoss -> colors.accentAmber
@@ -262,7 +316,7 @@ private fun JourneyNode(
             modifier = Modifier
                 .size(width = faceSize, height = faceSize + lip)
                 .shadow(
-                    elevation = if (current) 20.dp else 10.dp,
+                    elevation = if (current) 24.dp else 14.dp,
                     shape = CircleShape,
                     ambientColor = colors.bgCanvasBottom,
                     spotColor = colors.bgCanvasBottom,
@@ -316,7 +370,7 @@ private fun JourneyNode(
                 text = glyph,
                 modifier = Modifier.offset(y = -lip / 2),
                 style = EarTheme.typography.titleMedium.copy(
-                    fontSize = if (current) 24.sp else 21.sp,
+                    fontSize = if (current) 30.sp else 26.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = glyphColor,
@@ -331,24 +385,39 @@ private fun StartBubble(
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
+    val shape = RoundedCornerShape(11.dp)
     Box(
         modifier = modifier
-            .width(68.dp)
-            .height(28.dp)
-            .shadow(8.dp, RoundedCornerShape(9.dp))
-            .clip(RoundedCornerShape(9.dp))
-            .background(colors.textPrimary)
-            .clickable { onClick() },
-        contentAlignment = Alignment.Center,
+            .width(84.dp)
+            .height(36.dp)
+            .shadow(9.dp, shape),
     ) {
-        Text(
-            "START",
-            style = EarTheme.typography.labelSmall.copy(
-                fontSize = 9.sp,
-                fontWeight = FontWeight.Bold,
-            ),
-            color = colors.bgCanvasBottom,
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(32.dp)
+                .offset(y = 4.dp)
+                .clip(shape)
+                .background(lerp(colors.textPrimary, colors.bgCanvasBottom, 0.42f)),
         )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(32.dp)
+                .clip(shape)
+                .background(colors.textPrimary)
+                .clickable { onClick() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "START",
+                style = EarTheme.typography.labelSmall.copy(
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+                color = colors.bgCanvasBottom,
+            )
+        }
     }
 }
 
