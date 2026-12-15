@@ -5,7 +5,6 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import com.eartraining.ui.AppShell
@@ -41,7 +40,7 @@ class BottomBarCaptureTest {
         composeTestRule.onNodeWithTag("tab_Practice").assertIsDisplayed()
         composeTestRule.onNodeWithTag("tab_Progress").assertIsDisplayed()
         composeTestRule.onNodeWithTag("tab_Profile").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Home").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Home").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/bottom_home.png")
 
         composeTestRule.onNodeWithTag("tab_Practice").performClick()

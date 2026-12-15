@@ -40,6 +40,7 @@ FULL_Q = 78
 # Prefixe de fichier -> (titre de section, ordre d'affichage). Le premier prefixe
 # qui correspond gagne ; l'ordre des sections suit cette liste.
 SECTIONS = [
+    ("circle_", "Circle of Fifths", 0),
     ("home_", "Home", 0),
     ("journey_", "Home et progression", 0),
     ("training_", "Training", 1),

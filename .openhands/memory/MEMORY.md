@@ -262,3 +262,15 @@ toute décision de conception.
 - Contrat tests conservé : `bottom_bar`, `tab_<Tab>`, `assertIsSelected` ;
   nouveau `tab_indicator`. Labels toujours visibles, y compris à 360 dp.
 - Captures : `bottom_home.png`, `bottom_practice.png`, `bottom_360.png`.
+
+## Icon-only tabs + Circle of Fifths (2026-12-15)
+- Onglets : `ToggleBottomBar` n'affiche plus de texte. `label` ne sert qu'a
+  `contentDescription` ; icone 22 dp centree, thumb smoked glass inchange.
+  `BottomBarCaptureTest` verifie `onNodeWithContentDescription("Home")`.
+- Circle : `ui/circle/CircleOfFifthsScreen.kt` (design seul, non branche dans
+  `AppShell`). Roue 12 quartes, C en haut ; anneau majeur sature 0.295-0.415,
+  mineur 0.195-0.285, centre 0.17 ; signatures a 0.450, labels aux centres.
+- Couleurs : 12 teintes `wheelColors` dans l'ordre du cercle. Halo + arc blanc
+  sur la quarte selectionnee. Cartes voisins (IV/I/V), regle et carte tonalite.
+- Captures : `circle_of_fifths.png`, `circle_of_fifths_360.png` ; page
+  `/shots/circle-of-fifths/`. `tools/shots_page.py` a une section `circle_`.

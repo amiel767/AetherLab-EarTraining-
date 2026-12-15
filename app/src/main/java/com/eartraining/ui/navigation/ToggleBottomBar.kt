@@ -10,12 +10,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,7 +25,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -49,10 +45,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.eartraining.ui.theme.EarTheme
 
 @Immutable
@@ -201,11 +194,6 @@ fun <T> ToggleBottomBar(
                         animationSpec = tween(if (reducedMotion) 0 else 140),
                         label = "smokedGlassIconTint",
                     )
-                    val labelColor by animateColorAsState(
-                        targetValue = if (isSelected) colors.textPrimary else colors.textSecondary,
-                        animationSpec = tween(if (reducedMotion) 0 else 140),
-                        label = "smokedGlassLabelColor",
-                    )
                     val iconScale by animateFloatAsState(
                         targetValue = if (isSelected) 1.04f else 0.94f,
                         animationSpec = if (reducedMotion) {
@@ -219,7 +207,7 @@ fun <T> ToggleBottomBar(
                         label = "smokedGlassIconScale",
                     )
 
-                    Column(
+                    Box(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -231,36 +219,18 @@ fun <T> ToggleBottomBar(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
                             ) { onSelected(item.key) },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             painter = painterResource(item.iconRes),
                             contentDescription = null,
                             tint = iconTint,
                             modifier = Modifier
-                                .size(20.dp)
+                                .size(22.dp)
                                 .graphicsLayer {
                                     scaleX = iconScale
                                     scaleY = iconScale
                                 },
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = item.label,
-                            style = EarTheme.typography.monoBadge.copy(
-                                fontSize = 8.5.sp,
-                                letterSpacing = 0.1.sp,
-                                fontWeight = if (isSelected) {
-                                    FontWeight.Bold
-                                } else {
-                                    FontWeight.Medium
-                                },
-                            ),
-                            color = labelColor,
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
