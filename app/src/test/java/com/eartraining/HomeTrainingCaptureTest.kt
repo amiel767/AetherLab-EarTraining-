@@ -48,6 +48,7 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("level_2").performClick()
         composeTestRule.onNodeWithTag("level_sheet").assertIsDisplayed()
+        composeTestRule.onNodeWithText("5 exercises").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_level_sheet.png")
         composeTestRule.onNodeWithTag("level_sheet_start").performClick()
         composeTestRule.waitForIdle()

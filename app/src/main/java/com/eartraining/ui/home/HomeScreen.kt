@@ -110,8 +110,8 @@ fun HomeScreen(
                     JourneyChapterSection(
                         chapter = chapter,
                         accent = when (chapter.index) {
-                            0 -> colors.accentSage
-                            1 -> colors.accentTeal
+                            0 -> colors.accentTeal
+                            1 -> colors.accentBlue
                             else -> colors.accentAmber
                         },
                         completedCount = completedCount,
@@ -172,13 +172,19 @@ fun HomeScreen(
                 Spacer(Modifier.height(4.dp))
                 Text(level.title, style = typography.displayLarge, color = colors.textPrimary)
                 Text(level.skill, style = typography.titleMedium, color = colors.textSecondary)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "${level.exerciseCount} exercises",
+                    style = typography.monoBadge,
+                    color = colors.accentTeal,
+                )
                 Spacer(Modifier.height(6.dp))
                 Text(level.detail, style = typography.bodyMedium, color = colors.textSecondary)
                 Spacer(Modifier.height(spacing.sm))
                 Text(
                     when {
-                        completed -> "Completed · replay to sharpen it."
-                        unlocked -> "Ready. Five questions, then the next level."
+                        completed -> "Completed · replay ${level.exerciseCount} exercises."
+                        unlocked -> "Ready. ${level.exerciseCount} exercises, then the next level."
                         else -> "Locked · finish ${journeyLevels.getOrNull(level.index - 1)?.title ?: "the previous level"} first."
                     },
                     style = typography.monoBadge,

@@ -296,3 +296,14 @@ toute décision de conception.
   Offsets `0, .28, .12, -.24, 0` pour un zigzag large ; START 84x36 a droite.
 - Tags conserves : `journey_progress`, `level_<i>`, `start_session`.
 - Captures `home_v0`, `home_chapter_2`, `bottom_360` mises a jour ; 30 tests OK.
+
+## Palette AetherLab + 3-5 exercices par cercle (2026-12-15)
+- Palette revenue aux tokens AetherLab : `#141B27`/`#0F141D`, bleu `#8FB2E8`,
+  sauge `#86A394`, ambre `#D8A24A`, rose `#C2587A`. `accentTeal` porte la rose
+  (pas de teal/purple), `accentBlue` le bleu doux.
+- Chapitres : rose, bleu, ambre. Le texte des cartes bascule en encre sombre
+  selon la luminance (`readableOn`), sinon blanc.
+- `JourneyLevel.exerciseCount` = 3-5 ; `openLesson` et `TrainingState` utilisent
+  ce total ; le sheet affiche « N exercises » et le training « 1/N ».
+- Tests : `JourneyLevelTest` verifie 3/4/5 et `HomeTrainingCaptureTest` verifie
+  « 5 exercises » dans le sheet. 32 tests, 0 echec.

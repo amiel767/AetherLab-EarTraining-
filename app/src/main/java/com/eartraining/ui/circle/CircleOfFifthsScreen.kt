@@ -56,18 +56,18 @@ private val signatures = listOf(
 
 // One hue per fifth. The order is the circle itself, not a decorative rainbow.
 private val wheelColors = listOf(
-    Color(0xFF38D6C4),
-    Color(0xFF5DD98B),
-    Color(0xFFB8E35A),
-    Color(0xFFF2CC4B),
-    Color(0xFFF2A14A),
-    Color(0xFFED6B5C),
-    Color(0xFFF05E9E),
-    Color(0xFFC76BFF),
-    Color(0xFF8C7BFF),
-    Color(0xFF5B8DEF),
-    Color(0xFF47B8E8),
-    Color(0xFF32D3D7),
+    Color(0xFF8FB2E8),
+    Color(0xFF7FA6DD),
+    Color(0xFFA6B7D6),
+    Color(0xFFC2A6B8),
+    Color(0xFFC2587A),
+    Color(0xFFCC7A6A),
+    Color(0xFFD8A24A),
+    Color(0xFFC98F4E),
+    Color(0xFFA89A6A),
+    Color(0xFF86A394),
+    Color(0xFF6F8F86),
+    Color(0xFF5F7F7A),
 )
 
 private fun signatureText(index: Int): String = when (index) {

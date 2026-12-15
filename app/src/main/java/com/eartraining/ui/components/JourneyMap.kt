@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -52,6 +53,9 @@ import com.eartraining.ui.home.JourneyLevelKind
 import com.eartraining.ui.theme.EarTheme
 
 private val nodeX = listOf(0.00f, 0.28f, 0.12f, -0.24f, 0.00f)
+
+private fun readableOn(color: Color): Color =
+    if (color.luminance() > 0.38f) Color(0xFF11140A) else Color.White
 
 @Composable
 fun JourneyChapterSection(
@@ -67,9 +71,13 @@ fun JourneyChapterSection(
     val chapterStart = chapter.levels.first().index
     val completedInChapter = (completedCount - chapterStart).coerceIn(0, chapter.levels.size)
     val unlocked = completedCount >= chapterStart
-    val bannerColor = if (unlocked) lerp(accent, colors.bgCanvasBottom, 0.42f) else colors.surface2
+    val bannerColor = if (unlocked) lerp(accent, colors.bgCanvasBottom, 0.28f) else colors.surface2
     val bannerInset = lerp(bannerColor, colors.bgCanvasBottom, 0.28f)
-    val bannerText = if (unlocked) Color.White else colors.textMuted
+    val bannerText = when {
+        !unlocked -> colors.textMuted
+        bannerColor.luminance() > 0.24f -> colors.bgCanvasBottom
+        else -> Color.White
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         val bannerShape = RoundedCornerShape(18.dp)
@@ -135,7 +143,7 @@ fun JourneyChapterSection(
                         contentAlignment = Alignment.Center,
                     ) {
                         CatChapterMark(
-                            color = if (unlocked) Color.White.copy(alpha = 0.95f) else colors.textMuted,
+                            color = bannerText.copy(alpha = 0.95f),
                             eyeColor = bannerInset,
                         )
                     }
@@ -269,7 +277,7 @@ private fun JourneyNode(
         else -> listOf("♪", "♫", "♬", "♩", "♛")[level.index % 5]
     }
     val glyphColor = when {
-        completed || current -> Color.White
+        completed || current -> readableOn(accent)
         isBoss -> colors.onAccentAmber
         else -> colors.textMuted.copy(alpha = 0.72f)
     }
@@ -299,12 +307,12 @@ private fun JourneyNode(
             Canvas(Modifier.fillMaxSize()) {
                 val ringRadius = size.minDimension / 2f - 4.dp.toPx()
                 drawCircle(
-                    color = colors.mascotSleepy.copy(alpha = 0.16f),
+                    color = colors.textPrimary.copy(alpha = 0.14f),
                     radius = ringRadius + 4.dp.toPx(),
                     center = center,
                 )
                 drawCircle(
-                    color = colors.mascotSleepy.copy(alpha = 0.92f),
+                    color = colors.textPrimary.copy(alpha = 0.88f),
                     radius = ringRadius,
                     center = center,
                     style = Stroke(width = 4.5.dp.toPx()),

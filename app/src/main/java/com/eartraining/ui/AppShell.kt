@@ -70,7 +70,10 @@ fun AppShell(
         sessionMode = SessionMode.Lesson
         sessionTitle = level.skill
         practiceConfig = PracticeConfig(title = level.skill)
-        trainingState = TrainingState.new(System.nanoTime())
+        trainingState = TrainingState.new(
+            seed = System.nanoTime(),
+            count = level.exerciseCount,
+        )
         trainingOpen = true
     }
 
@@ -135,7 +138,7 @@ fun AppShell(
                     onAgain = {
                         trainingState = TrainingState.new(
                             seed = System.nanoTime(),
-                            count = if (sessionMode == SessionMode.Practice) practiceConfig.questionCount else 5,
+                            count = if (sessionMode == SessionMode.Practice) practiceConfig.questionCount else trainingState.total,
                             direction = if (sessionMode == SessionMode.Practice) practiceConfig.direction else null,
                             timbre = if (sessionMode == SessionMode.Practice) practiceConfig.timbre else null,
                         )
