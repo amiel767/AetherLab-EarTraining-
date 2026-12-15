@@ -30,8 +30,8 @@ import com.eartraining.domain.TrainingState
 import com.eartraining.ui.home.HomeScreen
 import com.eartraining.ui.home.JourneyLevel
 import com.eartraining.ui.navigation.AppTab
-import com.eartraining.ui.navigation.LiquidBubbleBottomBar
-import com.eartraining.ui.navigation.LiquidNavItem
+import com.eartraining.ui.navigation.ToggleBottomBar
+import com.eartraining.ui.navigation.ToggleTabItem
 import com.eartraining.ui.navigation.SettingsButton
 import com.eartraining.ui.practice.PracticeScreen
 import com.eartraining.ui.profile.ProfileScreen
@@ -59,8 +59,8 @@ fun AppShell(
     val spacing = EarTheme.spacing
 
     val navItems = AppTab.entries.map { tab ->
-        LiquidNavItem(
-            tab = tab,
+        ToggleTabItem(
+            key = tab,
             label = stringResource(tab.labelRes),
             iconRes = tab.iconRes,
         )
@@ -191,10 +191,10 @@ fun AppShell(
         }
 
         if (!trainingOpen && !homeSheetOpen && !practiceSheetOpen) {
-            LiquidBubbleBottomBar(
+            ToggleBottomBar(
                 items = navItems,
-                selectedTab = selectedTab,
-                onTabSelected = { selectedTab = it },
+                selected = selectedTab,
+                onSelected = { selectedTab = it },
                 reducedMotion = EarTheme.reducedMotion,
             )
         }

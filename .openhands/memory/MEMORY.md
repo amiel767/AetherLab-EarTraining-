@@ -253,3 +253,12 @@ toute décision de conception.
   produit `home_chapter_2.png` / `home_chapter_3.png`.
 - Pour le chat : la marque de chapitre remplace le livre de l'oiseau ; pas de
   personnage, pas de mascotte.
+
+## Toggle bottom bar smoked glass (2026-12-15)
+- `LiquidBubbleBottomBar` supprimé ; remplacé par `ToggleBottomBar` fourni par
+  l'utilisateur. Quatre segments égaux, piste 64 dp, rayon 24, inset 5.
+- Thumb « smoked lens » `surface3 -> surface2`, icône sélectionnée `accentBlue`,
+  label `textPrimary` 8.5 sp ; ressort 0.78/420, `reducedMotion` -> snap.
+- Contrat tests conservé : `bottom_bar`, `tab_<Tab>`, `assertIsSelected` ;
+  nouveau `tab_indicator`. Labels toujours visibles, y compris à 360 dp.
+- Captures : `bottom_home.png`, `bottom_practice.png`, `bottom_360.png`.
