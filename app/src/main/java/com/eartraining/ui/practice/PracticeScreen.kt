@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,7 +38,8 @@ import com.eartraining.domain.IntervalDirection
 import com.eartraining.domain.PracticeConfig
 import com.eartraining.domain.Timbre
 import com.eartraining.ui.components.ChunkyButton
-import com.eartraining.ui.components.CircleOfFifths
+import com.eartraining.ui.components.CircleNotation
+import com.eartraining.ui.components.ExerciseCircle
 import com.eartraining.ui.components.PianoKeyboard
 import com.eartraining.ui.components.circleKeyName
 import com.eartraining.ui.components.circleSignature
@@ -198,12 +200,15 @@ fun PracticeScreen(
                         .testTag("practice_harmony"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CircleOfFifths(
-                        selectedPitchClass = selectedKey,
-                        onKeySelected = {
+                    ExerciseCircle(
+                        rootMidi = 60 + selectedKey,
+                        targetMidi = 60 + selectedKey,
+                        notation = CircleNotation.Letters,
+                        onPitchSelected = {
                             selectedKey = it
                             audioEngine.playNote(60 + it)
                         },
+                        modifier = Modifier.size(190.dp),
                     )
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {

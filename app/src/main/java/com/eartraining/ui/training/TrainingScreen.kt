@@ -1,6 +1,7 @@
 package com.eartraining.ui.training
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
@@ -36,8 +37,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eartraining.R
 import com.eartraining.audio.AudioEngine
 import com.eartraining.audio.ToneSynth
@@ -48,14 +52,18 @@ import com.eartraining.domain.TrainingAnswer
 import com.eartraining.domain.TrainingState
 import com.eartraining.ui.components.AetherMascot
 import com.eartraining.ui.components.ChunkyButton
-import com.eartraining.ui.components.CircleOfFifths
+import com.eartraining.ui.components.CircleNotation
+import com.eartraining.ui.components.ExerciseCircle
 import com.eartraining.ui.components.ComboBurst
 import com.eartraining.ui.components.MascotBodyForm
 import com.eartraining.ui.components.MascotMood
 import com.eartraining.ui.components.PianoKeyboard
 import com.eartraining.ui.components.ProgressSegments
 import com.eartraining.ui.components.WaveformStrip
+import com.eartraining.ui.components.nashvilleDegree
 import com.eartraining.ui.theme.EarTheme
+
+private enum class ExerciseVisual { Circle, Piano }
 
 @Composable
 fun TrainingScreen(
@@ -74,6 +82,8 @@ fun TrainingScreen(
     val spacing = EarTheme.spacing
     val typography = EarTheme.typography
     var isPlaying by remember { mutableStateOf(false) }
+    var exerciseVisual by remember { mutableStateOf(ExerciseVisual.Circle) }
+    var circleNotation by remember { mutableStateOf(CircleNotation.Nashville) }
     val current = state.current
     val wrong = state.answers.count { !it.isCorrect }
     val hearts = (5 - wrong).coerceAtLeast(0)
@@ -294,37 +304,140 @@ fun TrainingScreen(
                     FeedbackBanner(answer)
                     Spacer(Modifier.height(10.dp))
                 }
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(20.dp))
                         .background(colors.surface1)
                         .padding(10.dp)
                         .testTag("training_music_map"),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CircleOfFifths(
-                        selectedPitchClass = Pitch.pitchClass(exercise.rootMidi),
-                        targetPitchClass = Pitch.pitchClass(targetMidi),
-                        compact = true,
-                        onKeySelected = { audioEngine.playNote(60 + it) },
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "HARMONY VIEW",
+                            style = typography.monoBadge.copy(fontSize = 7.sp),
+                            color = colors.textMuted,
+                        )
+                        Spacer(Modifier.weight(1f))
+                        if (exerciseVisual == ExerciseVisual.Circle) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .background(colors.surface2)
+                                    .clickable {
+                                        circleNotation = if (circleNotation == CircleNotation.Nashville) {
+                                            CircleNotation.Letters
+                                        } else {
+                                            CircleNotation.Nashville
+                                        }
+                                    }
+                                    .padding(horizontal = 9.dp, vertical = 5.dp)
+                                    .semantics {
+                                        contentDescription = if (circleNotation == CircleNotation.Nashville) {
+                                            "Show letter names"
+                                        } else {
+                                            "Show Nashville numbers"
+                                        }
+                                    }
+                                    .testTag("circle_notation_toggle"),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    text = if (circleNotation == CircleNotation.Nashville) "I" else "A",
+                                    style = typography.monoBadge.copy(
+                                        fontSize = 8.sp,
+                                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                                    ),
+                                    color = colors.accentTeal,
+                                )
+                            }
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(colors.surface2)
+                                .clickable {
+                                    exerciseVisual = if (exerciseVisual == ExerciseVisual.Circle) {
+                                        ExerciseVisual.Piano
+                                    } else {
+                                        ExerciseVisual.Circle
+                                    }
+                                }
+                                .semantics {
+                                    contentDescription = if (exerciseVisual == ExerciseVisual.Circle) {
+                                        "Show piano"
+                                    } else {
+                                        "Show circle of fifths"
+                                    }
+                                }
+                                .testTag("music_view_toggle"),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                painter = painterResource(
+                                    if (exerciseVisual == ExerciseVisual.Circle) {
+                                        R.drawable.ic_piano
+                                    } else {
+                                        R.drawable.ic_circle_fifths
+                                    }
+                                ),
+                                contentDescription = null,
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Crossfade(
+                        targetState = exerciseVisual,
+                        label = "exerciseVisual",
+                    ) { visual ->
+                        when (visual) {
+                            ExerciseVisual.Circle -> Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(210.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                ExerciseCircle(
+                                    rootMidi = exercise.rootMidi,
+                                    targetMidi = targetMidi,
+                                    notation = circleNotation,
+                                    onPitchSelected = { audioEngine.playNote(60 + it) },
+                                    modifier = Modifier.size(200.dp),
+                                )
+                            }
+                            ExerciseVisual.Piano -> PianoKeyboard(
+                                startMidi = pianoStart,
+                                octaves = 2,
+                                rootMidi = exercise.rootMidi,
+                                targetMidi = targetMidi,
+                                onKey = { audioEngine.playNote(it) },
+                                height = 140.dp,
+                                showLabels = true,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
                             "${Pitch.name(exercise.rootMidi)} → ${Pitch.name(targetMidi)}",
                             style = typography.labelLarge,
                             color = colors.textPrimary,
                         )
-                        Spacer(Modifier.height(6.dp))
-                        PianoKeyboard(
-                            startMidi = pianoStart,
-                            octaves = 2,
-                            rootMidi = exercise.rootMidi,
-                            targetMidi = targetMidi,
-                            onKey = { audioEngine.playNote(it) },
-                            height = 88.dp,
-                            showLabels = false,
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "I → ${nashvilleDegree(Pitch.pitchClass(targetMidi), Pitch.pitchClass(exercise.rootMidi))}",
+                            style = typography.monoBadge.copy(fontSize = 9.sp),
+                            color = colors.accentAmber,
                         )
                     }
                 }

@@ -43,6 +43,8 @@ SECTIONS = [
     ("circle_", "Circle of Fifths", 0),
     ("home_", "Home", 0),
     ("journey_", "Home et progression", 0),
+    ("practice_", "Practice", 0),
+    ("bottom_", "Tabs", 0),
     ("training_", "Training", 1),
     ("interval", "Training — intervalles", 1),
     ("chord", "Training — accords", 1),

@@ -274,3 +274,17 @@ toute décision de conception.
   sur la quarte selectionnee. Cartes voisins (IV/I/V), regle et carte tonalite.
 - Captures : `circle_of_fifths.png`, `circle_of_fifths_360.png` ; page
   `/shots/circle-of-fifths/`. `tools/shots_page.py` a une section `circle_`.
+
+## ExerciseCircle + bascule piano (2026-12-15)
+- `ExerciseCircle` (`ui/components/ExerciseCircle.kt`) est le cercle des exercices :
+  tonique **en haut**, segment racine teal, cible ambre, tout le reste `surface2`
+  gris. Labels **Nashville** par defaut (`I`, `V`, `bIII`...), option `Letters`.
+- `TrainingScreen` : carte `training_music_map` avec `Crossfade` cercle/piano,
+  icone unique `music_view_toggle` (piano quand cercle, cercle quand piano) et
+  chip `circle_notation_toggle` (`I` / `A`). Cercle 200 dp.
+- `PracticeScreen` Harmony Map reutilise `ExerciseCircle` en mode Letters, 190 dp.
+- Captures : `training_feedback.png` (Nashville), `training_feedback_letters.png`,
+  `training_feedback_piano.png`, `practice_harmony.png`. Page
+  `/shots/circle-exercises/`.
+- Capture obsolete supprimee : `app/src/test/screenshots/empty_theme.png`
+  (le test EmptyTheme ecrit dans `build/screenshots/`).

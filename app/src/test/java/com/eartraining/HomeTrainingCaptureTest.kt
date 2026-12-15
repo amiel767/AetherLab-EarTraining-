@@ -63,7 +63,19 @@ class HomeTrainingCaptureTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithText("Perfect!").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("exercise_circle").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback.png")
+
+        composeTestRule.onNodeWithTag("music_view_toggle").performClick()
+        composeTestRule.mainClock.advanceTimeBy(300)
+        composeTestRule.onNodeWithTag("piano_keyboard").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback_piano.png")
+        composeTestRule.onNodeWithTag("music_view_toggle").performClick()
+        composeTestRule.mainClock.advanceTimeBy(300)
+        composeTestRule.onNodeWithTag("exercise_circle").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("circle_notation_toggle").performClick()
+        composeTestRule.onNodeWithTag("exercise_circle").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback_letters.png")
 
         composeTestRule.onNodeWithTag("next_question").performClick()
         composeTestRule.waitForIdle()
