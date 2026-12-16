@@ -78,29 +78,34 @@ Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audi
   intervalles ascendants, descendants et harmoniques.
 - `audio/AndroidAudioEngine` : `AudioTrack` `MODE_STATIC` + coroutine de durée ;
   `AudioEngine` est injectable pour les tests Compose.
-- `ui/home/HomeScreen` : en-tête studio + `DailyGoalRing`, carte 2.5D
-  `JourneyMap` (nœuds Listen/Name/Distance/Timbre/Boss, états
-  completed/current/locked, chemin perspectif, bottom sheet `level_sheet`), carte
-  « Next level » + `Continue`.
-- `ui/practice/PracticeScreen` : carte recommandée, sessions `Interval sprint`,
-  `Ascending only`, `Harmonic`, `Warm timbre`, compétences `Soon`, Explore
-  (`CircleOfFifths`, `PianoKeyboard`) et sheet `practice_config` (questions,
-  direction, timbre). Une session Practice ne débloque pas la carte.
-- `ui/progress/ProgressScreen` : `Overview` (accuracy, recent form, next focus),
-  `Skills` (Ear Profile par intervalle), `History` (sessions réelles).
+- `ui/home/HomeScreen` : HUD (`LevelOrb`, `StatPill`), carte 2.5D `JourneyMap`
+  (nœuds Listen/Name/Distance/Timbre/Boss, états completed/current/locked,
+  chemin perspectif, bottom sheet `level_sheet`), carte « Next level » +
+  `Continue`. Navigation principale en bas, pas de barre haute.
+- `ui/practice/PracticeScreen` : `Pick a run.`, carte recommandée, modes
+  (`Sprint`, `Up only`, `Together`, `Warm`), compétences (`Intervals` ouvert,
+  le reste verrouillé), `MORE` (`CircleOfFifths`, `PianoKeyboard`) et sheet
+  `practice_config` (questions, direction, timbre). Une session Practice ne
+  débloque pas la carte.
+- `ui/progress/ProgressScreen` : `Overview` (`EarRadar`, `AccuracyRing`, next
+  focus), `Skills` (Ear Profile par intervalle), `History` (sessions réelles).
+  Les onglets sont des icônes, pas du texte.
 - `ui/profile/ProfileScreen` : identité, objectif quotidien, audio, notation,
   accessibilité, reset, about. C'est ici que vivent les Settings.
-- `ui/training/TrainingScreen` : HUD cœurs/XP, `ProgressSegments`, listening well
-  avec mascotte morphing, 4 cartes d'intervalle sans lettres A–D, feedback
-  mascotte, révélation cercle/piano **après** la réponse, résultat XP/précision.
-  `title` et `exitLabel` dépendent de l'origine (leçon ou practice).
-- `ui/components/` : `ChunkyButton`, `GameHud`, `AetherMascot` (5 formes :
-  BlobAura, SoulFluid, CatCurious, Rocker, SleepyNeon), `CircleOfFifths`,
-  `PianoKeyboard`, `JourneyMap`, `ComboBurst`, `DailyGoalRing`.
-- `ui/theme/Color.kt` v2 : canvas `#0D0F14`, surfaces `#151821/#1C202B/#252A38`,
-  accents `#5B8DEF`, `#E59A3C`, `#38B2A5`, `#6FCF97`, `#E06C53`, plus
-  `mascotObsidian`, `mascotSleepy`, `mascotAuraStops`. Le thème papier reste
-  disponible via `AetherPaperLightPalette`.
+- `ui/training/TrainingScreen` : HUD cœur/XP, `ProgressSegments`, listening well
+  avec mascotte morphing, chips d'icônes (`IntervalGlyph`), 4 tuiles d'intervalle,
+  `ComboRail`, feedback mascotte, révélation cercle/piano **après** la réponse,
+  résultat XP/précision. `title` et `exitLabel` dépendent de l'origine.
+- `ui/components/GameKit.kt` : `LevelOrb`, `StatPill`, `IconChip`,
+  `IntervalGlyph`, `EarRadar`, `AccuracyRing`, `StarRow`, `StarBurst`,
+  `PressTile`, `ComboRail`, `cardSurface`. Plus : `ChunkyButton`, `GameHud`,
+  `AetherMascot` (5 formes), `CircleOfFifths`, `PianoKeyboard`, `JourneyMap`,
+  `DailyGoalRing`.
+- `ui/theme/Color.kt` v2 : canvas `#141B27` / `#0F141D`, surfaces
+  `#1A2230/#232C3E/#2B3548`, accents `#8FB2E8`, `#D8A24A`, rose `#C2587A`,
+  sauge `#86A394`, danger `#E8708F`, plus `mascotObsidian`, `mascotSleepy`,
+  `mascotAuraStops`. Le thème papier reste disponible via
+  `AetherPaperLightPalette`.
 - `domain/GameProgress` : streak, XP, cœurs, niveau, objectif quotidien, leçons
   complétées ; `afterSession(correct, total, advanceLesson)` met à jour
   XP/streak et ne débloque une leçon que si `advanceLesson = true`.
