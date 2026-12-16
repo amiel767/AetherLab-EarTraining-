@@ -1,6 +1,6 @@
 # Clip before border, rectangular overlays, 3D hit-testing, shimmer blend
 
-Cinq pieges mesures sur `app/src/main/java/com/eartraining/designkit/` (2026-12-07). Aucun
+Cinq pieges mesures sur `app/src/main/java/com/aetherlab/designkit/` (2026-12-07). Aucun
 n'etait couvert par les references existantes ; chacun a un correctif d'une ligne.
 
 ## Trap 1 — `clip(shape)` avant `border(w, brush, shape)` rogne la moitie du trait

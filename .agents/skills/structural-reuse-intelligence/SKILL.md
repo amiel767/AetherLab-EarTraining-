@@ -38,15 +38,15 @@ Score each candidate qualitatively (strong / partial / poor):
 
 Explain non-reuse when a prominent existing asset was expected to be considered. Avoid duplicate implementations and parallel design systems.
 
-## Kit protocol
-For DesignKit:
-- inspect `AGENTS/kits/DesignKit/INDEX.md` and README;
+## NewKeys kit protocol
+For AetherDesignKit:
+- inspect `design/AetherDesignKit/INDEX.md` and README;
 - identify candidate M-codes and read the corresponding implementation;
 - check the showcase/capture when available;
 - understand modifier behavior, variants, state, API and rendering cost.
 
-For StudioKit:
-- inspect `AGENTS/kits/StudioKit/INDEX.md` and README;
+For AetherStudioKit:
+- inspect `design/AetherStudioKit/INDEX.md` and README;
 - identify candidate S-codes and source;
 - understand InstrumentIdentity propagation, windows, lists, meters, download states and 3D capabilities;
 - note documented discrepancies and implementation limitations.

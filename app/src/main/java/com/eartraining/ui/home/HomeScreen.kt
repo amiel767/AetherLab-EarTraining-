@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -28,12 +29,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.eartraining.domain.GameProgress
 import com.eartraining.domain.SessionSummary
+import com.eartraining.R
 import com.eartraining.ui.components.ChunkyButton
 import com.eartraining.ui.components.DailyGoalRing
 import com.eartraining.ui.components.JourneyChapterSection
+import com.eartraining.ui.components.LevelOrb
+import com.eartraining.ui.components.StatPill
+import com.eartraining.ui.components.WorldGlyph
 import com.eartraining.ui.theme.EarTheme
 
 @Composable
@@ -77,15 +83,20 @@ fun HomeScreen(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("PROGRESS", style = typography.monoBadge, color = colors.accentTeal)
-                        Spacer(Modifier.height(2.dp))
-                        Text("Hear the distance.", style = typography.titleLarge, color = colors.textPrimary)
-                        Text(
-                            "${progress.streak} day streak · ${progress.xp} XP",
-                            style = typography.bodyMedium,
-                            color = colors.textSecondary,
+                    LevelOrb(level = progress.level, fraction = progress.levelFraction, size = 56.dp)
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        StatPill(R.drawable.ic_flame, "${progress.streak}", colors.accentAmber, "Streak ${progress.streak} days")
+                        StatPill(R.drawable.ic_gem, "${progress.xp}", colors.accentBlue, "${progress.xp} XP")
+                        StatPill(
+                            R.drawable.ic_target,
+                            "${progress.completedLessons}/${progress.totalLessons}",
+                            colors.accentSage,
+                            "${progress.completedLessons} of ${progress.totalLessons} lessons",
                         )
                     }
                     DailyGoalRing(progress)
@@ -94,14 +105,28 @@ fun HomeScreen(
 
             if (lastSession != null) {
                 item(key = "last_session") {
-                    Text(
-                        text = "LAST SESSION  ${lastSession.correct}/${lastSession.total}  ·  ${lastSession.percent}%",
-                        style = typography.monoBadge,
-                        color = colors.accentSage,
+                    Row(
                         modifier = Modifier
                             .padding(top = spacing.sm)
+                            .clip(RoundedCornerShape(50))
+                            .background(colors.surface1.copy(alpha = 0.6f))
+                            .padding(horizontal = 10.dp, vertical = 5.dp)
                             .testTag("last_session"),
-                    )
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_star),
+                            contentDescription = "Last session",
+                            tint = colors.accentSage,
+                            modifier = Modifier.width(14.dp).height(14.dp),
+                        )
+                        Text(
+                            "${lastSession.correct}/${lastSession.total}",
+                            style = typography.labelSmall,
+                            color = colors.textPrimary,
+                        )
+                    }
                 }
             }
 
@@ -164,41 +189,48 @@ fun HomeScreen(
                         .background(colors.hairline),
                 )
                 Spacer(Modifier.height(spacing.md))
-                Text(
-                    "LEVEL ${level.index + 1} · ${level.kind.name.uppercase()}",
-                    style = typography.monoBadge,
-                    color = colors.accentAmber,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(level.title, style = typography.displayLarge, color = colors.textPrimary)
-                Text(level.skill, style = typography.titleMedium, color = colors.textSecondary)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "${level.exerciseCount} exercises",
-                    style = typography.monoBadge,
-                    color = colors.accentTeal,
-                )
-                Spacer(Modifier.height(6.dp))
-                Text(level.detail, style = typography.bodyMedium, color = colors.textSecondary)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WorldGlyph(
+                        icon = when (level.kind) {
+                            JourneyLevelKind.Boss -> R.drawable.ic_trophy
+                            JourneyLevelKind.Checkpoint -> R.drawable.ic_target
+                            JourneyLevelKind.Lesson -> R.drawable.ic_waves
+                        },
+                        tint = colors.accentAmber,
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("LEVEL ${level.index + 1}", style = typography.monoBadge, color = colors.accentAmber)
+                        Text(level.title, style = typography.titleLarge, color = colors.textPrimary)
+                    }
+                }
                 Spacer(Modifier.height(spacing.sm))
-                Text(
-                    when {
-                        completed -> "Completed · replay ${level.exerciseCount} exercises."
-                        unlocked -> "Ready. ${level.exerciseCount} exercises, then the next level."
-                        else -> "Locked · finish ${journeyLevels.getOrNull(level.index - 1)?.title ?: "the previous level"} first."
-                    },
-                    style = typography.monoBadge,
-                    color = when {
-                        completed -> colors.accentSage
-                        unlocked -> colors.accentTeal
-                        else -> colors.textMuted
-                    },
-                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    StatPill(R.drawable.ic_target, "${level.exerciseCount}", colors.accentTeal, "${level.exerciseCount} exercises")
+                    StatPill(
+                        if (completed) R.drawable.ic_check else if (unlocked) R.drawable.ic_bolt else R.drawable.ic_lock,
+                        when {
+                            completed -> "Done"
+                            unlocked -> "Ready"
+                            else -> "Locked"
+                        },
+                        when {
+                            completed -> colors.accentSage
+                            unlocked -> colors.accentAmber
+                            else -> colors.textMuted
+                        },
+                        when {
+                            completed -> "Completed"
+                            unlocked -> "Ready"
+                            else -> "Locked"
+                        },
+                    )
+                }
                 Spacer(Modifier.height(spacing.md))
                 ChunkyButton(
                     label = when {
-                        completed -> "Replay lesson"
-                        unlocked -> "Start lesson"
+                        completed -> "Replay"
+                        unlocked -> "Play"
                         else -> "Locked"
                     },
                     onClick = {

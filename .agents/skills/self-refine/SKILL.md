@@ -1,5 +1,6 @@
 ---
 name: self-refine
+triggers: refine self agents quality shinn critic based outputs cycles benefit cycle initial andrew tasks
 version: 1.1.1
 description: Systematic self-reflection and iterative output refinement for AI agents. Based on Madaan et al. (2023) Self-Refine, Shinn et al. (2023) Reflexion, and Andrew Ng's Reflection pattern. Use when outputs need multi-round critique-and-improve cycles, when initial quality is insufficient, or when complex tasks benefit from self-correction.
 ---

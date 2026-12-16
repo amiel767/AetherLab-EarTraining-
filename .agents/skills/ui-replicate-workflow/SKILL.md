@@ -1,5 +1,6 @@
 ---
 name: ui-replicate-workflow
+triggers: replicate workflow traduis drawable depuis couche pixel html rendu spec demande tradui utiliser reproduire
 description: Protocole maître pour reproduire, copier ou analyser une UI (Compose, XML, HTML) depuis une image ou du code : spec chiffrée, couches, rendu, diff pixel, verdict PASS/FAIL. Utiliser dès qu'on demande « reproduis cette image », « fais ce composant », « traduis cette UI ».
 ---
 
@@ -8,7 +9,7 @@ description: Protocole maître pour reproduire, copier ou analyser une UI (Compo
 Lis aussi `references/core-rules.md` (les 10 règles noyau du pack). Ce skill orchestre les autres :
 `ui-spec-extract` → `compose-skeuo-recipes` → `ui-visual-diff`, et `ui-translate-xml-html-compose` / `ui-modify-surgical` selon le mode.
 
-> **Dépôt EarTraining — adapté et vérifié le 2026-12-06.**
+> **Dépôt NewKeys- — adapté et vérifié le 2026-12-06.**
 > Le dossier de travail est `work/<composant>/` à la racine du dépôt (suivi par git : il survit
 > aux resets de sandbox). Rendu hors device : Roborazzi, **à 1 dp = 1 px**
 > (`@Config(qualifiers = "w851dp-h393dp-160dpi")`) pour que la sortie ait la taille native de la

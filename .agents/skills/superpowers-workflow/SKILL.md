@@ -2,7 +2,7 @@
 name: superpowers-workflow
 triggers: brainstorm brainstorming spec specification plan planning execute implementation implement subagent delegate parallel tdd test red green debugging diagnose root cause review reviewer feedback verify verification complete commit merge branch worktree skill authoring workflow
 description: Coordinates disciplined software work using the adapted Superpowers methods and ÆTHERLAB's existing specialist skills. Use before non-trivial feature work, multi-step implementation, debugging, delegation, review, branch completion or skill authoring.
-paths: AGENT_MASTER.md, AGENTS.md, .agents/skills/, plugins/ear-toolkit/, tools/orchestrate.py, tools/skill_select.py, .openhands/hooks/
+paths: AGENT_MASTER.md, AGENTS.md, .agents/skills/, plugins/aether-toolkit/, tools/orchestrate.py, tools/skill_select.py, .openhands/hooks/
 ---
 
 # Superpowers Workflow — ÆTHERLAB adaptation

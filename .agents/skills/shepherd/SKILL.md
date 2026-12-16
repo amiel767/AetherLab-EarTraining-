@@ -1,5 +1,6 @@
 ---
 name: shepherd
+triggers: shepherd feedback merge triaging including failures open requests request asked poll follow routine babysit
 description: "Use when asked to shepherd, babysit, monitor, or poll open pull requests or merge requests, including triaging review feedback, CI failures, and routine follow-up."
 ---
 

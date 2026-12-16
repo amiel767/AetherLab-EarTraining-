@@ -60,7 +60,7 @@ counterexamples: []
 
 ## Project lesson storage
 
-For project-scoped lessons, use `.openhands/memory/lessons/README.md` and copy `.openhands/memory/lessons/LESSON_TEMPLATE.md`. Write one file per meaningful lesson; do not append raw conversation transcripts. Re-read the file after writing and check scope, evidence, status and privacy.
+For NewKeys project-scoped lessons, use `.openhands/memory/lessons/README.md` and copy `.openhands/memory/lessons/LESSON_TEMPLATE.md`. Write one file per meaningful lesson; do not append raw conversation transcripts. Re-read the file after writing and check scope, evidence, status and privacy.
 
 ## Memory safety
 Do not store secrets, credentials, sensitive personal attributes or unnecessary identifiers. Do not infer sensitive traits. Do not claim a memory was persisted unless the storage operation actually succeeded. User instructions to forget or avoid a topic take precedence; do not repeat the information.

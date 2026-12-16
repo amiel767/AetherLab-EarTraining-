@@ -1,5 +1,6 @@
 ---
 name: performance-optimization
+triggers: optimization performance requirement reveal bottleneck querie regressions optimize suspect databases requirements time backend core
 description: Optimizes application performance across frontend, backend, queries, and databases. Use when performance requirements exist, when you suspect performance regressions, when Core Web Vitals or load times need improvement, when N+1 query patterns need fixing, or when profiling reveals bottlenecks.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: audio-dsp-review
+triggers: review code-review audio sound loudness dsp relecture revue phrase violations callbacks proactively render hasn dsp relecture revue temps reel realtime
 description: >
   Reviews audio DSP and audio processing code for realtime safety violations. Use whenever the
   user asks to review, audit, or check audio processing code — including plugin process callbacks,

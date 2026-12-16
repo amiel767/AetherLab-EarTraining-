@@ -1,5 +1,6 @@
 ---
 name: run-project
+triggers: run project ticket drain explicitly board eligible authorized next select asked
 description: Use when explicitly asked to set up, review or run a project board, select its next eligible ticket, or drain its authorized work.
 compatibility: "External skill providers are mode-specific: review and setup require none; execution, triage, and Wayfinder lanes use the providers documented in references/workflow-providers.md."
 disable-model-invocation: true

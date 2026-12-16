@@ -5,7 +5,7 @@
       "hooks": [
         {
           "command": ".openhands/hooks/session_start.sh",
-          "timeout": 60
+          "timeout": 900
         }
       ]
     }

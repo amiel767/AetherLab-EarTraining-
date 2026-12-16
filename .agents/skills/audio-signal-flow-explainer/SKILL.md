@@ -1,5 +1,6 @@
 ---
 name: audio-signal-flow-explainer
+triggers: flow explainer audio sound loudness dsp signal systems phrase source through locate traces components
 description: >
   Traces and documents signal paths, bus/aux architecture, and sidechain connections in audio
   systems. Surfaces hidden coupling between audio components. Use when the user asks to trace a

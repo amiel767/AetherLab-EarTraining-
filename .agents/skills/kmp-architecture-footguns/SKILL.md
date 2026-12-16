@@ -1,5 +1,6 @@
 ---
 name: kmp-architecture-footguns
+triggers: footguns kmp architecture footgun traps layer modules render verbatim platform limit split scoping catalog
 description: "Kotlin Multiplatform structure and language traps: module splits, expect/actual, Koin and ViewModel scoping, layers, version catalogs, erased overloads, Char and string-resource formatting limits. Use when shaping modules or DI, when a format specifier renders verbatim, or code misbehaves on one platform."
 ---
 

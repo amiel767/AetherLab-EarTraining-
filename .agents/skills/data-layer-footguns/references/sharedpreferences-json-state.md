@@ -1,6 +1,6 @@
 # SharedPreferences + JSON blobs : version, isolation par cle, sweep, writer
 
-Mesure sur un fichier de persistance `AppStatePersistence.kt` du projet
+Mesure sur `app/src/main/java/com/soundstage/mixer/model/AppStatePersistence.kt`
 (1133 lignes, **62 cles**, 8 `apply()`, 0 `commit()`, **0 version de schema**) : 21 des 26
 references Room/SQL/reseau/paging ne s'appliquent pas a ce fichier. Voici ce qui s'applique.
 

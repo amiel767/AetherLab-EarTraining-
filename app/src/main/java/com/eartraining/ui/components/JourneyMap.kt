@@ -104,8 +104,15 @@ fun JourneyChapterSection(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(bannerShape)
-                    .background(bannerColor)
-                    .border(1.dp, Color.White.copy(alpha = 0.08f), bannerShape)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                lerp(bannerColor, Color.White, 0.07f),
+                                bannerColor,
+                                lerp(bannerColor, colors.bgCanvasBottom, 0.18f),
+                            )
+                        )
+                    )
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

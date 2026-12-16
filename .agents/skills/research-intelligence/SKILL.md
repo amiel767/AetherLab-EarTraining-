@@ -52,7 +52,7 @@ Compare alternatives on capabilities, limitations, cost, complexity, safety and 
 ## Learning
 Extract reusable methods only after checking source credibility and applicability to the project. Store source URLs, dates, versions and scope. Do not turn an experimental technique into a project rule without validation.
 
-## EarTraining research
+## NewKeys research
 Use the repository's `deep-research` skill and tooling where applicable, but verify the actual runtime and network capabilities. Do not repeat its known limitations as universal facts without rechecking. For implementation, inspect upstream source/docs for exact APIs and version compatibility.
 
 ## Stop condition

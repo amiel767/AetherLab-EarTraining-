@@ -3,7 +3,7 @@ name: creative-intelligence
 generic: true
 description: Generate original, context-aware solutions by recombining and transforming existing materials, components, techniques and constraints. Use for open-ended design, modeling, UI concepts and when standard patterns produce weak results.
 triggers: creativity, creative direction, explore, concept, transform, modeling, modelage, sculpt, material, geometry, redesign, innovation, original, créativité, détourner, transformer, matière, géométrie, réinventer
-paths: DesignKit.md, AGENTS/kits/, app/src/, AGENT_DESIGNER.md
+paths: DesignKit.md, design/, app/src/, AGENT_DESIGNER.md
 ---
 
 # Creative Intelligence

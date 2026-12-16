@@ -34,7 +34,7 @@ A skill catalog is a set of capabilities, not a brain. Orchestration makes skill
 The current `tools/skill_select.py` is deterministic lexical matching over front matter. It can miss synonyms, intent and multi-step dependencies. Its output is not proof that a skill was invoked, read or followed. Do not describe it as semantic reasoning or enforcement.
 
 ## Conflict resolution
-Apply repository `.agents/skills/PRECEDENCE.md`. In this repository, verified project facts and explicit user rules outrank generic skill advice. Skills can be more detailed than overlapping design guidance only within their valid stack and scope. Do not let web/Tailwind-only skills govern Compose code.
+Apply repository `.agents/skills/PRECEDENCE.md`. In NewKeys, verified project facts and explicit user rules outrank generic skill advice. Skills can be more detailed than overlapping design guidance only within their valid stack and scope. Do not let web/Tailwind-only skills govern Compose code.
 
 ## Verification ledger
 For complex tasks, track:

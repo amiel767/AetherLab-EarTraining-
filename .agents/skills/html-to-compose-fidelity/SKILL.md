@@ -33,7 +33,7 @@ say so.
 
 ```bash
 # 1. measured geometry of the mockup (px, from the real browser)
-python3 tools/html_geom.py measure app/assets/TrainingPreview.jsx \
+python3 tools/html_geom.py measure app/assets/MixerPreview.jsx \
         --target-dp 851 --json /tmp/geom.json --top 25
 
 # 2. write Compose from that table (dp/sp columns, not from the CSS text)

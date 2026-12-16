@@ -1,5 +1,6 @@
 ---
 name: compose
+triggers: compose outside read first question setup existing picks exact follow files file multiplatform making
 description: >-
   Use this skill first for any Jetpack Compose or Compose Multiplatform task: a new feature or screen, a change to existing code, a bug fix, a review, making code follow the kit, project or build setup, or a question. It picks the task path and the exact kit files to read. Not for Kotlin work outside a Compose or CMP app.
 ---

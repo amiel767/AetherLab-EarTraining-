@@ -1,5 +1,6 @@
 ---
 name: compose-animations
+triggers: animations animation compose choosing properties visibility animatedvisibility target propertie transition enter remembertransition animating animate
 description: "Use when writing or reviewing Jetpack Compose motion: visibility enter/exit, animating one property toward a target, color or size transitions, multiple properties from one state, switching composable content, or choosing between AnimatedVisibility, animate*AsState, updateTransition, rememberTransition, AnimatedContent, and Crossfade."
 ---
 

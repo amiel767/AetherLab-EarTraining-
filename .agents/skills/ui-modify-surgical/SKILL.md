@@ -1,11 +1,12 @@
 ---
 name: ui-modify-surgical
+triggers: modify surgical robolectric shot taille modifier preuve parametre rendu existante capture utiliser regression regle
 description: Règles pour modifier une UI existante avec un diff minimal : un paramètre à la fois, capture avant/après, preuve de non-régression. À utiliser pour « change la couleur/taille/position de… », « ajoute… », « corrige ce rendu ».
 ---
 
 # Modification chirurgicale
 
-> **Dépôt EarTraining — vérifié le 2026-12-06.** Test réel sur le cylindre SkeuoKit : un seul
+> **Dépôt NewKeys- — vérifié le 2026-12-06.** Test réel sur le cylindre SkeuoKit : un seul
 > paramètre changé (`specularAlpha 0.55 → 0.25`). `visual_diff before after` → `ssim=0.998, dE=0.1`,
 > `worst_zone = x_gauche (dE=0.3)`, **toutes les autres zones à 0.0**. C'est la signature d'un diff
 > minimal : si une zone non visée bouge, la modification a débordé.

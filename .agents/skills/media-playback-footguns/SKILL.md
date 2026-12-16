@@ -1,5 +1,6 @@
 ---
 name: media-playback-footguns
+triggers: media playback footguns footgun traps group media3 focus shuffle noise fades focu player engine lecture piste playback coupure changement playback track change cut player
 description: "Media player traps on Media3/ExoPlayer and desktop engines: crossfade, audio focus, fades, loudness, DSP, queues and shuffle, position restore, service lifecycle, group listening. Use when playback state, queue or audio levels go wrong."
 ---
 

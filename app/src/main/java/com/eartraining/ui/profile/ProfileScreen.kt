@@ -19,7 +19,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.Icon
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,10 +33,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.eartraining.R
 import com.eartraining.domain.GameProgress
 import com.eartraining.ui.components.AetherMascot
 import com.eartraining.ui.components.ChunkyButton
+import com.eartraining.ui.components.LevelOrb
+import com.eartraining.ui.components.StatPill
+import com.eartraining.ui.components.cardSurface
 import com.eartraining.ui.components.MascotMood
 import com.eartraining.ui.theme.EarTheme
 import kotlin.math.roundToInt
@@ -62,38 +69,30 @@ fun ProfileScreen(
             .padding(horizontal = spacing.lg, vertical = spacing.sm)
             .testTag("profile_screen"),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AetherMascot(mood = MascotMood.Proud, modifier = Modifier.size(76.dp))
-            Spacer(Modifier.width(spacing.sm))
-            Column(Modifier.weight(1f)) {
-                Text("PROFILE", style = typography.monoBadge, color = colors.accentTeal)
-                Text("Aether Learner", style = typography.titleLarge, color = colors.textPrimary)
-                Text(
-                    "Level ${progress.level} · ${progress.xp} XP",
-                    style = typography.bodyMedium,
-                    color = colors.textSecondary,
-                )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AetherMascot(mood = MascotMood.Proud, modifier = Modifier.size(64.dp))
+            LevelOrb(level = progress.level, fraction = progress.levelFraction, size = 52.dp)
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+                StatPill(R.drawable.ic_flame, "${progress.streak}", colors.accentAmber, "Streak ${progress.streak} days")
+                StatPill(R.drawable.ic_gem, "${progress.xp}", colors.accentBlue, "${progress.xp} XP")
+                StatPill(R.drawable.ic_target, "${progress.dailyGoal}", colors.accentSage, "Daily goal ${progress.dailyGoal} XP")
             }
-        }
-
-        Spacer(Modifier.height(spacing.md))
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
-            ProfileMetric("STREAK", "${progress.streak}d", Modifier.weight(1f))
-            ProfileMetric("LESSONS", "${progress.completedLessons}/${progress.totalLessons}", Modifier.weight(1f))
-            ProfileMetric("GOAL", "${progress.dailyGoal} XP", Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(spacing.md))
         SettingsSection("GOALS") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("Daily XP goal", style = typography.titleMedium, color = colors.textPrimary)
-                    Text(
-                        "A gentle target for every day.",
-                        style = typography.bodyMedium,
-                        color = colors.textSecondary,
-                    )
-                }
+                Icon(
+                    painterResource(R.drawable.ic_target),
+                    contentDescription = null,
+                    tint = colors.accentAmber,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text("Daily goal", style = typography.titleMedium, color = colors.textPrimary, modifier = Modifier.weight(1f))
                 Text("${progress.dailyGoal} XP", style = typography.monoBadge, color = colors.accentAmber)
             }
             Slider(
@@ -106,15 +105,8 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(spacing.sm))
         SettingsSection("AUDIO") {
-            Text("Output", style = typography.titleMedium, color = colors.textPrimary)
-            Text(
-                "Test the current device output before a session.",
-                style = typography.bodyMedium,
-                color = colors.textSecondary,
-            )
-            Spacer(Modifier.height(spacing.xs))
             ChunkyButton(
-                label = "Play test tone",
+                label = "Test tone",
                 onClick = onTestTone,
                 height = 48.dp,
                 modifier = Modifier.fillMaxWidth().testTag("profile_test_tone"),
@@ -123,8 +115,6 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(spacing.sm))
         SettingsSection("NOTATION") {
-            Text("Note names", style = typography.titleMedium, color = colors.textPrimary)
-            Spacer(Modifier.height(6.dp))
             ChoicePills(
                 options = listOf("Letters", "Solfège"),
                 selected = notation,
@@ -135,14 +125,14 @@ fun ProfileScreen(
         Spacer(Modifier.height(spacing.sm))
         SettingsSection("ACCESSIBILITY") {
             SettingToggle(
-                title = "Reduced motion",
-                subtitle = "Limit pulsing and camera movement.",
+                title = "Motion",
+                subtitle = "",
                 checked = reducedMotion,
                 onCheckedChange = { reducedMotion = it },
             )
             SettingToggle(
                 title = "Haptics",
-                subtitle = "Confirm answers with a light tap.",
+                subtitle = "",
                 checked = haptics,
                 onCheckedChange = { haptics = it },
             )
@@ -150,26 +140,14 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(spacing.sm))
         SettingsSection("DATA") {
-            Text(
-                "Progress is stored for this session in the prototype.",
-                style = typography.bodyMedium,
-                color = colors.textSecondary,
-            )
-            Spacer(Modifier.height(spacing.xs))
             ChunkyButton(
-                label = "Reset progress",
+                label = "Reset",
                 onClick = { confirmReset = true },
                 containerColor = colors.surface2,
                 contentColor = colors.accentDanger,
                 height = 48.dp,
                 modifier = Modifier.fillMaxWidth().testTag("profile_reset"),
             )
-        }
-
-        Spacer(Modifier.height(spacing.sm))
-        SettingsSection("ABOUT") {
-            Text("EarTraining 0.1 · AetherLab", style = typography.bodyMedium, color = colors.textSecondary)
-            Text("Built around listening, not guessing.", style = typography.monoBadge, color = colors.textMuted)
         }
 
         Spacer(Modifier.height(spacing.xl))
@@ -179,7 +157,7 @@ fun ProfileScreen(
         AlertDialog(
             onDismissRequest = { confirmReset = false },
             title = { Text("Reset progress?") },
-            text = { Text("This clears XP, streak, history and the Journey map for this session.") },
+            text = { Text("Clear XP, streak and history?") },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -219,8 +197,7 @@ private fun SettingsSection(title: String, content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.surface1)
+            .cardSurface(colors, RoundedCornerShape(20.dp))
             .padding(spacing.md),
     ) {
         Text(title, style = EarTheme.typography.monoBadge, color = colors.textMuted)
@@ -244,7 +221,9 @@ private fun SettingToggle(
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, style = typography.titleMedium, color = colors.textPrimary)
-            Text(subtitle, style = typography.bodyMedium, color = colors.textSecondary)
+            if (subtitle.isNotBlank()) {
+                Text(subtitle, style = typography.bodyMedium, color = colors.textSecondary)
+            }
         }
         Switch(checked = checked, onCheckedChange = onCheckedChange)
     }

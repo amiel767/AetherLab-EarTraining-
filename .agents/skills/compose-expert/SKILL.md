@@ -1,5 +1,6 @@
 ---
 name: compose-expert
+triggers: expert compose navhost projects whenever androidx full remember modifier atomic core launchedeffect system detects
 description: >
   Compose and Compose Multiplatform expert for UI development across Android, Desktop,
   iOS, and Web. Use whenever the user mentions Compose APIs (@Composable, remember,

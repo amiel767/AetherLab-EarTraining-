@@ -3,7 +3,7 @@ name: visual-functional-judgment
 generic: true
 description: Critically evaluate interfaces across intent, hierarchy, visual rendering, interaction behavior, accessibility and user experience. Use for UI design, redesign, screenshot review and component quality checks.
 triggers: visual, screenshot, interface, UI, UX, layout, hierarchy, affordance, usability, interaction, design critique, visual QA, capture, interface, visuel, écran, rendu, ergonomie, critique, hiérarchie
-paths: DESIGN_AGENT.md, AGENT_DESIGNER.md, DesignKit.md, AGENTS/kits/, app/src/
+paths: DESIGN_AGENT.md, AGENT_DESIGNER.md, DesignKit.md, design/, app/src/
 ---
 
 # Visual & Functional Judgment
@@ -49,5 +49,5 @@ Prioritize blockers, high-impact issues, consistency and polish. Avoid vague fee
 - A known design pattern can still be wrong for the user's context.
 - If visual capture is unavailable, state that visual judgment remains unverified.
 
-## Repository rules
+## NewKeys rules
 Follow `DESIGN_AGENT.md`, `AGENT_DESIGNER.md`, applicable skills and the repository's precedence map. Inspect the relevant kit before creating a visual component. Keep visual fidelity requirements distinct from areas where creative exploration is permitted.

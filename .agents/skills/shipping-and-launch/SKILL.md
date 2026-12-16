@@ -1,5 +1,6 @@
 ---
 name: shipping-and-launch
+triggers: shipping launch asking strategy monitoring checklist planning staged prepares launche launches setting prepare deploy
 description: Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in place before shipping. Use when you need a pre-launch checklist, when setting up monitoring, when planning a staged rollout, or when you need a rollback strategy.
 ---
 

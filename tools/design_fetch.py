@@ -37,7 +37,7 @@ MAX_TOTAL = 4_000_000
 def _get(url: str, accept: str = "application/vnd.github+json", cap: int = 1_000_000) -> bytes:
     req = urllib.request.Request(url, headers={
         "Authorization": "Bearer " + os.environ.get("GITHUB_TOKEN", ""),
-        "User-Agent": "eartraining-design-fetch",
+        "User-Agent": "newkeys-design-fetch",
         "Accept": accept,
     })
     try:

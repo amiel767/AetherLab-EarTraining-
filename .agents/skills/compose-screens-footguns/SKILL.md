@@ -1,5 +1,6 @@
 ---
 name: compose-screens-footguns
+triggers: screen footguns footgun compose screens traps sheets field shot gestures drag fields window selection
 description: "Compose screen and interaction traps: navigation, adaptive layout, window insets, pagers, toolbars, sheets, list drag and selection, sliders, text fields, settings UI, one-shot effects. Use when layout, gestures or navigation misbehave."
 ---
 

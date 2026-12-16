@@ -1,5 +1,6 @@
 ---
 name: compose-state-and-effects
+triggers: effect effects state compose holder holders sideeffect focus disposableeffect remember focu ownership launchedeffect requests
 description: Use when writing or reviewing Jetpack Compose state ownership, remember state, state hoisting, screen state holders, LaunchedEffect, DisposableEffect, SideEffect, Flow collection, navigation, snackbar, analytics, or focus requests.
 ---
 

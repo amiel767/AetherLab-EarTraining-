@@ -1,5 +1,6 @@
 ---
 name: slides
+triggers: slides slide layouts presentation token strategic formulas presentations html chart contextual strategies tokens copywriting
 description: Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.
 argument-hint: "[topic] [slide-count]"
 metadata:

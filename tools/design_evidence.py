@@ -335,7 +335,7 @@ def _stress():
     """10,504 deterministic synthetic scenarios plus positive scope matrix."""
     rng = random.Random(20261127)
     total = 0
-    with tempfile.TemporaryDirectory(prefix="eartraining-design-evidence-") as td:
+    with tempfile.TemporaryDirectory(prefix="aether-design-evidence-") as td:
         root = Path(td)
         def valid(scope="micro"):
             src = root / "source.kt"; src.write_text("package test\nfun Widget() = Unit\n")
@@ -503,7 +503,7 @@ def _stress():
             ok, errors, _ = validate(d, root=root, now=1800000000.0)
             assert not ok and any("resultat de lookup altere" in x for x in errors), (i, errors)
             total += 1
-        outside = root.parent / "eartraining-outside-probe.txt"
+        outside = root.parent / "aether-outside-probe.txt"
         outside.write_text("outside the repository\n")
         for i in range(200):
             try:
@@ -593,7 +593,7 @@ def _mutate(limit=None):
     """
     source = Path(__file__).read_text(encoding="utf-8")
     rows, survivors = [], []
-    with tempfile.TemporaryDirectory(prefix="eartraining-design-mutate-") as td:
+    with tempfile.TemporaryDirectory(prefix="aether-design-mutate-") as td:
         target = Path(td) / "tools" / "design_evidence.py"
         target.parent.mkdir(parents=True, exist_ok=True)
         for name, old, new in MUTATIONS[:limit]:

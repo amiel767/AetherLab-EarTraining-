@@ -1,5 +1,6 @@
 ---
 name: sandbox-capture-workflow
+triggers: roborazzi robolectric sandbox screenshot shot workflow capture tiny drag whenever reset progres persists pres
 description: >
   Mandatory workflow for any session that builds or translates Jetpack Compose UI
   AND needs screenshots, frame captures, Roborazzi renders, GIFs or visual
@@ -166,7 +167,7 @@ Rules:
 For a static parameter frame, leave `autoAdvance` at its default. For a
 composable that runs an infinite or timed animation, Robolectric never goes
 idle and the test dies with `AppNotIdleException` (measured on the full
-the main screen). Then, and only then:
+`MixerScreen`). Then, and only then:
 
 ```kotlin
 rule.mainClock.autoAdvance = false

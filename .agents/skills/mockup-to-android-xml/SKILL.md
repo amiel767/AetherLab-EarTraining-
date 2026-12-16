@@ -6,7 +6,7 @@ description: >
   layouts, shape drawables, colors.xml / dimens.xml / strings.xml / styles.xml —
   using measured values instead of guesses. Use when the target is a res/layout
   file, a drawable, a style, a selector, or a Views-based screen; when asked to
-  convert the DesignKit xml-res sources; or when a brief says "en XML",
+  convert the AetherDesignKit xml-res sources; or when a brief says "en XML",
   "ConstraintLayout", "layout", "drawable". Do NOT use for Compose screens:
   this repository's app is Compose, and html-to-compose-fidelity covers that.
 ---
@@ -20,7 +20,7 @@ measure is an assumption, and the report must name it.
 
 - `app/src/main/java/` is **Compose**. Do not introduce a View layout there
   without an explicit request: the two systems do not mix per screen.
-- `AGENTS/kits/DesignKit/xml-res/` holds 122 XML sources that are **not wired**
+- `design/AetherDesignKit/xml-res/` holds 122 XML sources that are **not wired**
   into `res/`. That directory is a legitimate XML target.
 - A legacy `res/layout` screen, or a brief that names XML, is a legitimate target.
 
@@ -29,7 +29,7 @@ If the target is Compose, stop and use `html-to-compose-fidelity` instead.
 ## Step 1 — Measure, never read the CSS by eye
 
 ```bash
-python3 tools/html_geom.py measure app/assets/TrainingPreview.jsx \
+python3 tools/html_geom.py measure app/assets/MixerPreview.jsx \
         --target-dp 851 --json /tmp/geom.json --top 30
 ```
 
@@ -69,7 +69,7 @@ The output is a table `element | x y w h | font | dp x/y/w/h | sp`. The factor i
 | View id | `<type>_<role>` snake_case | `tv_title`, `rv_items`, `cl_root`, `sb_volume` |
 | Color | `<role>_<variant>` | `primary_500`, `on_primary`, `panel_700` |
 | Dimension | `<usage>_<size>` | `space_8`, `corner_radius_card`, `text_body` |
-| String | `<screen>_<element>` | `settings_title`, `track_mute` |
+| String | `<screen>_<element>` | `settings_title`, `mixer_mute` |
 | Drawable | `bg_<element>_<state>` | `bg_card_normal`, `bg_card_pressed` |
 | Style | `<Screen><Element>` | `SettingsRowLabel` |
 

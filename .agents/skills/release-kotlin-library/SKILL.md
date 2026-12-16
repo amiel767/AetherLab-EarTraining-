@@ -1,5 +1,6 @@
 ---
 name: release-kotlin-library
+triggers: kotlin library release publish verifying including changelog publishing snapshots checking changelogs snapshot readines publication
 description: Use when preparing, publishing, or checking readiness for a Kotlin library release, including verifying its gradle-maven-publish-plugin prerequisite, reconciling changelogs and API snapshots, and checking publication.
 ---
 

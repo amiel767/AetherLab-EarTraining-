@@ -1,5 +1,6 @@
 ---
 name: desktop-and-build-footguns
+triggers: compilation desktop gradle footguns footgun build traps packaged link deep native signing packaging arch
 description: "Desktop JVM and build traps: JNA natives, bundling, memory, packaging, code signing, R8, deep links, Gradle and CI releases. Use when a desktop build fails packaged, signed, on another OS or arch, or in CI."
 ---
 

@@ -4,7 +4,7 @@
 Remplace le jugement de l'agent ("penser a charger un skill") par un score
 calculé sur le texte de la tache. Lit les en-tetes des SKILL.md du depot.
 
-    python3 tools/skill_select.py --text "corrige la boucle du drone"
+    python3 tools/skill_select.py --text "corrige la boucle du piano"
     python3 tools/skill_select.py --text "..." --top 3 --json
     python3 tools/skill_select.py --list
 """
@@ -100,7 +100,7 @@ SYN = {
     "veille": ["research", "monitor"],
     "xml": ["layout", "drawable", "constraintlayout"],
     "clavier": ["keyboard"],
-    "accords": ["accord", "harmonie", "instrument"],
+    "piano": ["piano", "instrument"],
     "boucle": ["loop"],
     "plugin": ["plugin", "skill"],
     "skill": ["skills"],
@@ -387,12 +387,12 @@ def score_skill(skill, task_tokens):
 
 
 SELFTEST = [
-    ("Corrige la boucle du drone, le son module et clippe", ["audio-numerics-review", "audio-artifacts-debug"]),
+    ("Corrige la boucle du piano, le son module et sature", ["audio-numerics-review", "audio-artifacts-debug"]),
     ("Fais une capture de l ecran Mixer avec Roborazzi", ["sandbox-capture-workflow"]),
-    ("Traduis la maquette du panneau de formation en XML", ["mockup-to-android-xml"]),
+    ("Traduis la maquette du panneau piano en XML", ["mockup-to-android-xml"]),
     ("Critique cette interface, elle fait trop IA", ["design-critique", "anti-slop"]),
     ("Cherche sur le web la documentation des limiteurs audio", ["deep-research"]),
-    ("Fais une direction artistique pour le Drone Studio", ["art-director", "creative-intelligence"]),
+    ("Fais une direction artistique pour la fenetre piano", ["art-director", "creative-intelligence"]),
     ("Modele un nouveau bouton avec les primitives du kit", ["creative-modeler", "kit-exploitation-and-modeling"]),
     ("Evalue l accessibilite de la fenetre de reglages", ["accessibility-auditor", "accessibility-engineering"]),
     ("Le build gradle echoue sur la tache lint", ["gradle-run", "desktop-and-build-footguns"]),
@@ -401,7 +401,7 @@ SELFTEST = [
     ("Ecris un test pour la persistance des setlists", ["test-driven-development", "compose-ui-testing-patterns"]),
     # Famille design : la regle « chercher avant de dessiner » (2026-11-27) n'a de valeur
     # que si le selecteur route bien ces taches vers les skills de kit et de design.
-    ("Cherche dans les kits un knob en verre pour le panneau de formation", ["kit-exploitation-and-modeling", "structural-reuse-intelligence"]),
+    ("Cherche dans les kits un knob en verre pour le panneau piano", ["kit-exploitation-and-modeling", "structural-reuse-intelligence"]),
     ("Convertis cette icone SVG en VectorDrawable pour l app", ["svg-to-android-vector"]),
     ("Installe un nouveau plugin et rends les hooks plus rapides", ["plugin-structure", "hook-development", "skill-development"]),
 ]
@@ -586,3 +586,13 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# Mappings FR -> EN releves sur messages reels (2026-12-15).
+SYN.update({
+    'lecture': ['playback', 'player', 'track', 'read'],
+    'piste': ['track', 'channel'],
+    'changement': ['change', 'switch'],
+    'coupe': ['cut', 'stop'],
+    'fuit': ['leak', 'memory'],
+    'retrait': ['dispose', 'remove', 'teardown'],
+})

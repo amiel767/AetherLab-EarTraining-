@@ -1,5 +1,6 @@
 ---
 name: android-benchmark-comparison
+triggers: comparison benchmark android results configuration diagnosi ranking diagnosis selecting measured performance rankings comparing result
 description: Use when comparing physical Android benchmark configurations, investigating inconsistent rankings, or selecting an Android default from measured results. Do not use for code-level Compose performance diagnosis without a configuration comparison.
 ---
 

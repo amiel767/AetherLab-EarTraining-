@@ -1,5 +1,6 @@
 ---
 name: api-and-interface-design
+triggers: interface design api designing modules endpoints guides public type endpoint backend creating frontend guide
 description: Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when creating REST or GraphQL endpoints, defining type contracts between modules, or establishing boundaries between frontend and backend.
 ---
 

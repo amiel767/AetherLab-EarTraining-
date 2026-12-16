@@ -1,5 +1,6 @@
 ---
 name: remote-api-footguns
+triggers: remote footguns api footgun retry client traps callbacks ktor envelopes auth succeed responses dropped
 description: "Remote API traps in Kotlin Multiplatform: Ktor clients, defensive parsing, Resource envelopes, OK responses that dropped your data, auth callbacks, retry backoff, downloads, websockets, clock sync. Use when calls succeed but data never lands."
 ---
 

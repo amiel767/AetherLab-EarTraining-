@@ -1,6 +1,9 @@
 package com.eartraining.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -57,6 +60,7 @@ fun AppShell(
     var lastSession by remember { mutableStateOf<SessionSummary?>(null) }
     val audioEngine = remember { audioEngineFactory() }
     val spacing = EarTheme.spacing
+    val colors = EarTheme.colors
 
     val navItems = AppTab.entries.map { tab ->
         ToggleTabItem(
@@ -113,7 +117,22 @@ fun AppShell(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(EarTheme.colors.bgCanvas)
+            .drawBehind {
+                drawRect(
+                    Brush.verticalGradient(
+                        listOf(colors.bgCanvas, colors.bgCanvasBottom),
+                    )
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        listOf(colors.accentBlue.copy(alpha = 0.075f), androidx.compose.ui.graphics.Color.Transparent),
+                        center = Offset(size.width * 0.5f, size.height * 0.02f),
+                        radius = size.height * 0.55f,
+                    ),
+                    radius = size.height * 0.55f,
+                    center = Offset(size.width * 0.5f, size.height * 0.02f),
+                )
+            }
             .statusBarsPadding()
     ) {
         if (!trainingOpen && !homeSheetOpen && !practiceSheetOpen) {

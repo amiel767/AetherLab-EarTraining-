@@ -43,9 +43,9 @@ private val scaleForest = listOf(
 )
 
 val journeyChapters = listOf(
-    JourneyChapter(0, "SECTION 1 · UNIT 1", "Interval World", intervalWorld),
-    JourneyChapter(1, "SECTION 2 · UNIT 2", "Chord Garden", chordGarden),
-    JourneyChapter(2, "SECTION 3 · UNIT 3", "Scale Forest", scaleForest),
+    JourneyChapter(0, "UNIT 1", "Interval World", intervalWorld),
+    JourneyChapter(1, "UNIT 2", "Chord Garden", chordGarden),
+    JourneyChapter(2, "UNIT 3", "Scale Forest", scaleForest),
 )
 
 val journeyLevels = journeyChapters.flatMap { it.levels }

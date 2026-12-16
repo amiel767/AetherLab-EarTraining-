@@ -1,5 +1,6 @@
 ---
 name: kotlin-concurrency-and-flow
+triggers: concurrency flow kotlin executor launch shot scope sharedflow thread statein updates cancellation launche coroutine coroutine scope fuite leak memory dispose teardown
 description: Use when writing or reviewing Kotlin coroutine scope ownership, raw Thread or Executor work, init launches, non-suspending launch APIs, runBlocking, cancellation, StateFlow, SharedFlow, Channel, stateIn, SharingStarted, state updates, or one-shot events.
 ---
 

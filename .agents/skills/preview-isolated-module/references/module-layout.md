@@ -11,7 +11,7 @@ keyboard-mapping-lab/
 ├── gradle.properties            org.gradle.workers.max=2
 └── app/
     ├── build.gradle.kts         compileSdk 36, minSdk 26, compose-bom 2024.09.00
-    └── src/main/java/com/eartraining/<module>/
+    └── src/main/java/com/aetherkeys/keyboardmappinglab/
         ├── MainActivity.kt      setContent { KeyboardMappingScreen() } with darkColorScheme
         └── ui/KeyboardMappingScreen.kt   the whole screen (758 lines)
 ```
@@ -25,7 +25,7 @@ APK: `keyboard-mapping-lab/app/build/outputs/apk/debug/app-debug.apk` (~9.5 MB).
 |---|---|
 | `KeyboardMappingScreen()` | top-level composable, holds all state |
 | `object C` | palette (bg, panel, blue, amber, rose, sage, violet, ok…) |
-| `enum Section` | HOME / TRAINING / ASSESSMENTS / LIBRARY / PROFILE |
+| `enum Section` | MIXER / DRUMPAD / SNAPSHOTS / SETLISTS |
 | `enum Mode` | CONTROL / MUSICAL |
 | `enum Trigger` | TAP / HOLD |
 | `data class Action` | id, title, group, section, trigger, hint |

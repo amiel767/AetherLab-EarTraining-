@@ -1,5 +1,6 @@
 ---
 name: compose-component-design
+triggers: design component compose shape designing caller flag placement variable root modifier boolean provided primitive
 description: Use when designing or reviewing reusable Jetpack Compose component APIs with modifier parameters, root layout placement, caller-provided variable content, primitive content parameters, optional content, or boolean shape flags.
 ---
 

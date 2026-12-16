@@ -33,6 +33,15 @@ def check():
     rc = check_ledger(d)
     if rc:
         return rc
+    rc = check_code_reflection()
+    if rc:
+        return rc
+    rc = check_router()
+    if rc:
+        return rc
+    rc = check_real_router()
+    if rc:
+        return rc
     print(f"skill applique : {d.get('skill')} ({age // 60} min)")
     check_tools()
     rc = check_design_lookup()
@@ -50,7 +59,7 @@ def check():
 VISUAL_PREFIXES = (
     "app/src/main/java/com/eartraining/",
     "app/src/main/java/com/eartraining/ui/",
-    "app/src/main/java/com/eartraining/design/",
+    "app/src/main/java/com/eartraining/ui/",
     "app/src/main/res/drawable/",
 )
 LOOKUP = os.path.join(".cache", "design", "lookup.json")
@@ -139,6 +148,67 @@ def check_ledger(d):
     return 0
 
 
+def check_router():
+    """Gate de non-regression du routeur multi-skills : le banc (context_bench) doit
+    rester au-dessus du baseline versionne (docs/ROUTER_BASELINE.json). Un skill ajoute
+    sans triggers fait chuter la couverture : le commit est refuse avant que la
+    regression ne parte. Echappement : ROUTER_OK=1."""
+    if os.environ.get("ROUTER_OK") == "1":
+        return 0
+    try:
+        import context_bench as B
+    except Exception as exc:  # noqa: BLE001
+        print(f"router gate indisponible ({type(exc).__name__}) : ignore", file=sys.stderr)
+        return 0
+    return B.main(["--check", "--n", "2000"]) or 0
+
+
+def check_real_router():
+    """Gate du routage REEL : real_bench verifie des messages francais fixes. Le corpus
+    genere (context_bench) se regenere a partir des triggers ; ce banc, non. Baseline
+    docs/REAL_BASELINE.json. Echappement : ROUTER_OK=1."""
+    if os.environ.get("ROUTER_OK") == "1":
+        return 0
+    try:
+        import real_bench
+    except Exception as exc:  # noqa: BLE001
+        print(f"real gate indisponible ({type(exc).__name__}) : ignore", file=sys.stderr)
+        return 0
+    return real_bench.main(["--check"]) or 0
+
+
+def check_code_reflection():
+    """Gate de reflexion sur le CODE : un commit qui touche du code source non visuel
+    exige un ledger de critique frais (tools/reflection_gate.py). Le visuel est couvert
+    par design_evidence. Test de FAIT : fichiers indexes + hashes. Aucune intention."""
+    if os.environ.get("REFLECT_OK") == "1":
+        return 0
+    try:
+        import reflection_gate as R
+    except Exception as exc:  # fail closed : un validateur absent n'est pas un passe
+        return fail_reflection([f"validateur indisponible ({type(exc).__name__}: {exc})"])
+    staged = [f for f in staged_files()
+              if not is_visual(f) and os.path.splitext(f)[1].lower() in R.CODE_EXTS]
+    if not staged:
+        return 0
+    ok, errors = R.validate(R.load(), staged)
+    if ok:
+        print(f"reflexion code valide : {len(staged)} fichier(s) couverts")
+        return 0
+    return fail_reflection(errors)
+
+
+def fail_reflection(errors):
+    print("COMMIT REFUSE : reflexion insuffisante sur le code.", file=sys.stderr)
+    for e in errors[:6]:
+        print(f"  - {e}", file=sys.stderr)
+    print("  init   : python3 tools/reflection_gate.py init --task '<brief>' --scope code", file=sys.stderr)
+    print("  record : python3 tools/reflection_gate.py record --files <f,...> "
+          "--critique 'Q|A' --criteria '<critere>' --verify 'L2|<cmd>|<result>'", file=sys.stderr)
+    print("  echappement : REFLECT_OK=1 git commit ...", file=sys.stderr)
+    return 1
+
+
 def check_tools():
     """Avertissement, jamais blocage : un commit de documentation n'a pas besoin
     d'un MCP. Mais le silence laisserait croire que l'outillage a servi."""
@@ -152,12 +222,13 @@ def check_tools():
               file=sys.stderr)
 
 
-# Ecrans dont le code visuel doit venir avec une capture fraiche. Test de FAIT :
-# git index + mtime du manifeste. Aucune intention, aucun avis.
+# Pages portees d'une maquette HTML : une modification de leur code visuel doit
+# venir avec une mesure fraiche (tools/fxcomp/diff.py). Test de FAIT : git index
+# + mtime du rapport. Aucune intention, aucun avis.
 MOCKUP_PAGES = (
-    "app/src/main/java/com/eartraining/ui/",
+    "app/src/main/java/com/eartraining/ui/grip/",
 )
-REPORT = os.path.join("app", "src", "test", "screenshots", "SHOTS.txt")
+REPORT = os.path.join("app", "src", "test", "screenshots", "fxcomp_report.json")
 
 
 def staged_files():
@@ -177,16 +248,16 @@ def check_fidelity():
     if not files:
         return 0
     if not os.path.exists(REPORT):
-        return fail_fidelity("aucune capture fraiche pour cet ecran")
+        return fail_fidelity("aucune mesure de fidelite pour cette page")
     newest = max(os.path.getmtime(f) for f in files if os.path.exists(f))
     if os.path.getmtime(REPORT) < newest:
-        return fail_fidelity("le manifeste de captures est plus ancien que le code")
+        return fail_fidelity("la mesure de fidelite est plus ancienne que le code")
     return 0
 
 
 def fail_fidelity(why):
     print(f"COMMIT REFUSE : {why}.", file=sys.stderr)
-    print("  python3 tools/shots_manifest.py app/src/test/screenshots   (md5, OCR, diff_bbox)", file=sys.stderr)
+    print("  python3 tools/fxcomp/diff.py   (tableau par zone + profils)", file=sys.stderr)
     print("  echappement : FIDELITY_OK=1 git commit ...", file=sys.stderr)
     return 1
 

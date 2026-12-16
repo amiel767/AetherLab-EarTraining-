@@ -16,6 +16,7 @@ et surtout davantage de signal sur le MEME budget de tokens :
 """
 import argparse
 import json
+import math
 import os
 import re
 import subprocess
@@ -47,7 +48,7 @@ MANDATES = [
     (r"navigateur|browser|page|url|web|html|jsx",
      "web : `playwright_browser_*` (snapshot a11y) ou `cloudflare-browser-rendering_*` (markdown/PDF)"),
     (r"audio|son|click|clic|pop|satur|dsp|reverb|latence|buffer",
-     "audio : skills `audio-*` + banc C++ (`banc audio local`) — mesurer avant de corriger"),
+     "audio : skills `audio-*` + banc C++ (`tools/audio_sim.py`) — mesurer avant de corriger"),
     (r"android|apk|device|telephone|tester|install",
      "device : Revyl MCP `revyl_start_device_session` -> `revyl_install_app` -> `revyl_screenshot` "
      "(Ramus n'est plus utilise pour tester l'app ; ne jamais demarrer une session sans demande)"),
@@ -55,10 +56,11 @@ MANDATES = [
      "code : `python3 tools/where.py <Symbole>` (11 840 symboles, ~50 ms) avant toute proposition"),
 ]
 
-DESIGN_TASK = re.compile(
-    r"design|dessin|maquette|mockup|écran|ecran|\bui\b|composant|bouton|potard|knob|carte|panneau|style|palette|typo|fidelite",
-    re.I,
-)
+DESIGN_WORDS = (
+    r"design|dessin|maquette|mockup|ecran|\bui\b|composant|bouton|potard|knob|panneau|palette|"
+    r"typo|fidelite|carte|harmonis|couleur|artistique|direction|fenetre|verre|interface|critique|"
+    r"drawer|layout|mise.?en.?page|refonte|style|icone|affichage|visuel")
+DESIGN_TASK = re.compile(DESIGN_WORDS, re.I)
 
 # Les skills génériques sont volontairement exclus du classement lexical global.
 # Pour le design, certains sont pourtant des prérequis de méthode : on les expose
@@ -76,25 +78,203 @@ DESIGN_EXTENDED_SKILLS = (
     "ui-ux-pro-max",
 )
 
-BASE = ("Skills candidates (classement lexical de tools/skill_select.py ; un candidat n'est ni "
-        "charge ni applique). Lis le SKILL.md retenu via invoke_skill, applique sa procedure, "
-        "verifie le resultat ; si tu ecartes un candidat, dis pourquoi en une ligne.")
+# Un garde ne produit pas : il verifie ou empeche l'erreur. Regle utilisateur
+# (2026-12-15) : plusieurs skills par tache, dont un garde quand la tache le justifie.
+# Taille 6 + seuil segment 4 = meilleur compromis mesure (couverture 93.0%, multi-intent
+# 60.5%, garde 96.9%, bundle reel moyen 4.6) sans diluer le primaire.
+BUNDLE_SIZE = 6
+GUARD_PAT = re.compile(
+    r"(test-driven|code-review|debugging-and-error|verification|quality-gate|footgun|"
+    r"accessibility-|security|visual-diff|ui-visual-diff|review|critique)", re.I)
+GUARD_BY_TASK = (
+    (r"bug|fix|corrige|crash|regression|erreur|echec|satur|clic|click|pop|latence|craque|distor",
+     ("debugging-and-error-recovery", "test-driven-development")),
+    (DESIGN_WORDS,
+     ("compose-visuals-footguns", "ui-visual-diff")),
+    (r"\btest|\btdd\b|regression",
+     ("test-driven-development",)),
+    (r"review|revue|relecture|pull request|feedback|\bpr\b",
+     ("code-review",)),
+    (r"build|gradle|compile|apk|release|proguard|\br8\b",
+     ("desktop-and-build-footguns",)),
+    (r"securite|security|secret|token|auth",
+     ("security",)),
+)
+
+
+def _norm(s):
+    return S.strip_accents((s or "").lower())
+
+
+SPLIT_INTENT = re.compile(
+    r"\s+et\s+|\s+puis\s+|\s+avec\s+|,\s*|;\s*|\s+and\s+|\s+then\s+|\s*/\s*", re.I)
+
+
+def _segment_tops(text, rank_fn, min_score=4.0, limit=2):
+    """Meilleur skill de chaque segment d'une demande multi-intention ('X et Y')."""
+    segs = [x.strip() for x in SPLIT_INTENT.split(text) if len(S.task_tokens(x)) >= 1]
+    if len(segs) < 2:
+        return []
+    tops = []
+    for seg in segs:
+        r = rank_fn(seg)
+        if r and r[0][0] >= min_score and r[0][1]["dir"] not in tops:
+            tops.append(r[0][1]["dir"])
+        if len(tops) >= limit:
+            break
+    return tops
+
+
+def build_bundle(text, ranked, skills, size=BUNDLE_SIZE, rank_fn=None):
+    """Compose un bundle multi-roles : primaire (fait le travail), garde (verifie /
+    empeche l'erreur), soutien (domaine voisin). Plusieurs skills par tache, jamais un
+    seul. Une demande peut porter plusieurs intentions : chaque segment est route
+    separement et son meilleur skill entre dans le bundle (multi 47.9 -> 56.3 %)."""
+    by_name = {}
+    for s in skills:
+        by_name[s["dir"]] = s
+        by_name[s["name"]] = s
+    chosen, out = set(), []
+
+    def take(name, role, why):
+        s = by_name.get(name)
+        if not s:
+            return False
+        if s["dir"] in chosen:
+            if role == "garde":
+                for e in out:
+                    if e["dir"] == s["dir"]:
+                        e["role"] = "garde"
+            return False
+        chosen.add(s["dir"])
+        out.append({"role": role, "dir": s["dir"], "name": s["name"], "why": why})
+        return True
+
+    if ranked:
+        take(ranked[0][1]["dir"], "primaire", "score lexical le plus haut : fait le travail")
+    low = _norm(text)
+    guards = []
+    for pat, names in GUARD_BY_TASK:
+        if re.search(pat, low):
+            guards.extend(names)
+    # Un seul garde suffit quand il y a deja un 2e candidat lexical : liberer la place
+    # pour un soutien reel fait monter la couverture (mesure 2026-12-15 : 90.8 -> 91.4%).
+    max_guards = 1 if len(ranked) >= 2 else 2
+    added = 0
+    for g in guards:
+        if added >= max_guards or len(out) >= size:
+            break
+        if take(g, "garde", "verifie / empeche l'erreur sur cette tache"):
+            added += 1
+    if rank_fn is None:
+        rank_fn = lambda t: _ranked(t, skills)  # noqa: E731
+    for d in _segment_tops(text, rank_fn):
+        if len(out) >= size:
+            break
+        take(d, "soutien", "intention distincte de la demande")
+    for _sc, s, _h in ranked:
+        if len(out) >= size:
+            break
+        take(s["dir"], "soutien", "couvre le domaine adjacent")
+    if len(out) < 2:
+        for _sc, s, _h in ranked:
+            if s["dir"] in chosen:
+                continue
+            take(s["dir"], "soutien", "second avis")
+            if len(out) >= 2:
+                break
+    return out
+
+
+def render_bundle(bundle):
+    if len(bundle) < 2:
+        return ""
+    lines = ["- [%s] %s — %s" % (b["role"], b["name"], (b["why"] or "")[:28]) for b in bundle]
+    return ("BUNDLE MULTI-SKILLS (plusieurs skills par tache) :\n" + "\n".join(lines)
+            + "\nApplique + enregistre : skill_apply.py --skill '<nom>' --justify '<role>'.")
+
+
+BASE = ("Skills candidates (skill_select.py) : plusieurs par tache ; lis le SKILL.md du bundle, "
+        "applique, verifie ; ecarte un candidat en une ligne.")
+
+# Posture imposee a CHAQUE tour, independamment du score lexical : le comportement attendu
+# ne depend ni d'une lecture ni d'un skill optionnel (regle utilisateur 2026-12-15).
+POSTURE = (
+    "POSTURE D'ASSISTANT — imposee a chaque tour, non optionnelle :\n"
+    "- Sujet : de quoi on parle (composant/fichier/symptome) et ce que le projet attend.\n"
+    "- Scratchpad (thinking natif non livre) : tache non triviale -> 3-5 lignes (reformulation, contraintes/pieges, plan+verification, auto-critique) avant d'agir.\n"
+    "- Action : prochaine etape concrete, pas un menu.\n"
+    "- Design : intention, hierarchie, un signal d'etat ; composant + kit M/S + token avant de dessiner.\n"
+    "- Delegation : autre agent/skill necessaire ? sinon avance.\n"
+    "- Les protocoles sont des COMPORTEMENTS imposes : on les applique et on l'enregistre."
+)
+
+
+_FIELD_CACHE = {}
+
+
+def _field_tokens(s):
+    ft = _FIELD_CACHE.get(s["dir"])
+    if ft is None:
+        ft = {f: S.tokens(s.get(f, "") or "") for f in S.WEIGHTS}
+        ft["name"] = ft["name"] | S.tokens(s["dir"])
+        _FIELD_CACHE[s["dir"]] = ft
+    return ft
+
+
+_DF = {}
+_DF_N = 0
+_DF_READY = False
+_IDF = {}
+
+
+def _ensure_idf(skills):
+    global _DF_READY, _DF_N
+    if _DF_READY:
+        return
+    df = {}
+    for s in skills:
+        ft = _field_tokens(s)
+        allt = set()
+        for f in S.WEIGHTS:
+            allt |= ft[f]
+        for t in allt:
+            df[t] = df.get(t, 0) + 1
+    _DF.update(df)
+    _DF_N = len(skills)
+    _DF_READY = True
+
+
+def _idf(t):
+    v = _IDF.get(t)
+    if v is None:
+        v = math.log((_DF_N + 1) / (_DF.get(t, 0) + 1)) + 1
+        _IDF[t] = v
+    return v
 
 
 def _ranked(text, skills):
-    """Un seul passage de scoring pour TOUT le hook : candidats, rotation et catalogue
-    consommaient trois chargements des 234 fiches et deux scorings complets (mesure
-    2026-11-27 : render 89 ms, dont ~39 ms de lectures repetees)."""
-    tt = S.task_tokens(text)
+    """Un passage de scoring pour tout le hook. Tokens de skill en cache et tokens de la
+    demande ponderes par IDF : un mot present dans 100 skills pese moins qu'un mot
+    specifique, ce qui classe mieux le primaire (hit@1 60.5 -> 66.3 %, mesure 3000 cas)."""
+    _ensure_idf(skills)
+    task = S._as_map(S.task_tokens(text))
     gen = {s["dir"] for s in skills
            if str(s.get("generic", "")).strip().lower() in ("true", "yes", "1")}
     ranked = []
     for s in skills:
         if s["dir"] in gen:
             continue
-        sc, hits, _i = S.score_skill(s, tt)
-        if sc > 0:
-            ranked.append((sc, s, hits))
+        ft = _field_tokens(s)
+        total = 0.0
+        hits = []
+        for field, w in S.WEIGHTS.items():
+            common = {x for x, forms in task.items() if forms & ft[field]}
+            if common:
+                total += w * sum(_idf(x) for x in common)
+                hits.extend(sorted(common))
+        if total > 0:
+            ranked.append((total, s, sorted(set(hits))))
     ranked.sort(key=lambda r: -r[0])
     return ranked
 
@@ -141,18 +321,105 @@ def reasoning_guard(stamp: Path | None = None, runner=None) -> str:
     return "" if ok or not out else "REASONING " + out.upper()
 
 
+def _path_domain(p):
+    p = p.lower()
+    if p.endswith((".h", ".cpp", ".c")) or "/audio" in p or "aetherfx" in p:
+        return "audio"
+    if "/ui/" in p or "designkit" in p or "compose" in p or "/res/" in p:
+        return "ui"
+    if p.startswith("tools/") or "/hooks/" in p or "skills" in p or "plugins/" in p:
+        return "tooling"
+    if p.startswith("docs/") or p.startswith("agents/") or p.endswith(".md"):
+        return "docs"
+    if p.startswith("app/"):
+        return "code"
+    return "autre"
+
+
+def present_context():
+    """Contexte PRESENT et AVANCEMENT REEL : branche git, fichiers modifies (avec domaine),
+    dernier commit, gates actifs, echecs en attente, lecons, cap du journal. Objectif :
+    l'agent lit ce qu'on fait vraiment au lieu de le supposer (git borne a 2 s)."""
+    root = Path(HERE).parent
+    parts = []
+    try:
+        r = subprocess.run(["git", "status", "--porcelain", "-b"], capture_output=True,
+                           text=True, timeout=2, cwd=str(root))
+        lines = r.stdout.splitlines()
+        has_hdr = bool(lines) and lines[0].startswith("##")
+        hdr = lines[0].replace("##", "").strip() if has_hdr else "?"
+        body = lines[1:] if has_hdr else lines
+        staged = sum(1 for l in body if len(l) >= 2 and l[0] in "MADRCU")
+        modif = sum(1 for l in body if len(l) >= 2 and l[1] in "MD")
+        untr = sum(1 for l in body if l.startswith("??"))
+        parts.append("git : %s | indexes %d, modifies %d, non suivis %d"
+                     % (hdr, staged, modif, untr))
+        # detail des fichiers omis du tour (le resume `git :` ci-dessus suffit).
+    except Exception:
+        pass
+
+    # dernier commit omis du tour (scaffold mince ; voir `git log`).
+
+    def _age(rel):
+        try:
+            return time.time() - os.path.getmtime(os.path.join(str(root), rel))
+        except Exception:
+            return None
+
+    def _gate(label, rel):
+        a = _age(rel)
+        if a is None:
+            return label + " absent"
+        if a < 4 * 3600:
+            return "%s frais (%d min)" % (label, int(a // 60))
+        return label + " expire"
+
+    parts.append("gates : " + " | ".join([_gate("reflexion", ".cache/reflection/ledger.json"),
+                                           _gate("design", ".cache/design/evidence.json")]))
+    cap = ""
+    try:
+        ib = root / ".openhands/memory/inbox.tsv"
+        n_ib = sum(1 for _ in ib.open(encoding="utf-8", errors="ignore")) if ib.exists() else 0
+        ld = root / ".openhands/memory/lessons"
+        n_les = len(list(ld.glob("*.md"))) if ld.exists() else 0
+        parts.append("avancement : %d echec(s) en inbox | %d lecons | cap: %s"
+                     % (n_ib, n_les, cap or "?"))
+    except Exception:
+        pass
+    return ("CONTEXTE PRESENT (lis-le avant d'agir) :\n- " + "\n- ".join(parts)) if parts else ""
+
+
 def render(text):
-    out = []
+    out = [POSTURE]
     skills = S.load_skills()
     ranked = _ranked(text, skills)
-    cands = ranked[:5]
+    cands = ranked[:3]
     if cands:
         lines = ["%5.1f  %-38s [%s]  %s" % (sc, s["name"], s["kind"], ",".join(hits[:4]))
                  for sc, s, hits in cands]
         out.append(BASE + "\n" + "\n".join(lines))
+        # Comprendre la directive, pas seulement le nom : un extrait de la procedure
+        # reelle du ou des skills en tete. Un nom sans procedure ne force rien.
+        dl = []
+        try:
+            import skill_apply as A
+            for sc, s, hits in cands[:1]:
+                steps = [x[:70] for x in A.procedure(s, limit=8) if x and not x.startswith("(")][:1]
+                if steps:
+                    dl.append("- %s : %s" % (s["name"], " / ".join(steps)))
+        except Exception:
+            pass
+        if dl:
+            out.append("DIRECTIVES des skills en tete (extraits ; ouvre le SKILL.md pour la procedure "
+                       "complete, applique-la, puis `tools/skill_apply.py`) :\n" + "\n".join(dl))
     else:
         out.append("Aucun specialiste lexical au-dessus du seuil. Nomme le skill que tu ouvres, "
                    "ou dis pourquoi aucun ne s'applique (AGENTS.md).")
+
+    bundle = build_bundle(text, ranked, skills, size=BUNDLE_SIZE)
+    rb = render_bundle(bundle)
+    if rb:
+        out.append(rb)
 
     used_names = skill_ledger.used()
     shown = {s["dir"] for _sc, s, _h in cands} | {s["name"] for _sc, s, _h in cands}
@@ -160,8 +427,7 @@ def render(text):
            if s["kind"] == "skill" and s["dir"] not in shown and s["name"] not in shown
            and s["dir"] not in used_names and s["name"] not in used_names][:2]
     if rot:
-        out.append("Rotation (skills jamais utilises et pertinents ici — les ouvrir est le point) :\n"
-                   + "\n".join("%5.1f  %s  (%s)" % (sc, n, ",".join(h[:3])) for sc, n, h in rot))
+        out.append("Rotation (jamais utilises) : " + ", ".join(n for _sc, n, _h in rot))
 
     low = text.lower()
     mand = [m for pat, m in MANDATES if re.search(pat, low)]
@@ -170,7 +436,7 @@ def render(text):
 
     # Le score lexical n'est pas une autorisation d'omettre les fondations du
     # design. Les Skills generic:true exclus de _ranked restent obligatoires ici.
-    if DESIGN_TASK.search(text):
+    if DESIGN_TASK.search(_norm(text)):
         design_lines = [
             "À APPLIQUER ET ENREGISTRER (pas seulement recommander) : "
             + ", ".join(DESIGN_CORE_SKILLS),
@@ -184,18 +450,19 @@ def render(text):
 
     used = tool_usage.summary()
     if used:
-        out.append("MCP/outils utilises aujourd'hui : "
-                   + ", ".join("%s x%d" % (k, v) for k, v in sorted(used.items(), key=lambda kv: -kv[1])[:6]))
+        out.append("MCP/outils : " + ", ".join("%s x%d" % (k, v)
+                   for k, v in sorted(used.items(), key=lambda kv: -kv[1])[:5]))
     else:
-        out.append("MCP/outils utilises aujourd'hui : aucun. Un tour qui n'utilise ni recherche, "
-                   "ni memoire, ni device est un tour sec : choisis l'outil qui prouve le fait.")
+        out.append("MCP/outils : aucun. Un tour sec n'a pas prouve le fait — utilise un outil.")
+
+    ctx = present_context()
+    if ctx:
+        out.append(ctx)
 
     k = {}
     for s in skills:
         k[s["kind"]] = k.get(s["kind"], 0) + 1
-    out.append("catalogue : %d skills, %d agents, %d commandes ; registre d'usage : "
-               "`python3 tools/skill_ledger.py --report`" % (k.get("skill", 0), k.get("agent", 0),
-                                                             k.get("command", 0)))
+    # catalogue statique non injecte chaque tour (scaffold mince).
     # Superpowers-derived workflow routing: selective, not unconditional.
     low_norm = S.strip_accents(text.lower())
     workflow = []
@@ -216,7 +483,7 @@ def render(text):
     if re.search(r"\b(termine|terminer|livrer|livraison|merge|fusion|publier|ship|complet)\b", low_norm):
         workflow.append("COMPLETION : verification fraiche et sortie reelle avant toute affirmation. Merge/push/publication/suppression exigent autorisation explicite.")
     if workflow:
-        out.append("SUPERPOWERS → ÆTHERLAB (charger superpowers-workflow et les specialistes pertinents) :\n- " + "\n- ".join(workflow))
+        out.append("SUPERPOWERS :\n- " + "\n- ".join(w[:110] for w in workflow))
 
     # Vocabulaire : un brief qui nomme un symbole inexistant fait inventer l'agent.
     # On ne verifie que les identifiants cites en `backticks` — les mots ordinaires
@@ -240,7 +507,7 @@ def render(text):
     # est selectif). Une page cite toujours sa preuve et sa date.
     try:
         import memory_wiki as W
-        mem = W.query(text, budget=380, top=3)
+        mem = W.query(text, budget=260, top=2)
         if mem:
             out.append("MEMOIRE DU PROJET (wiki date, preuve citee) :\n" + mem)
     except Exception:
@@ -251,14 +518,14 @@ def render(text):
     try:
         import lessons as LS
         lines = []
-        for sc, les, _w in LS.find(text, top=2):
+        for sc, les, _w in LS.find(text, top=1):
             if sc < 8:
                 continue
             corr = (les.get("_sections", {}).get("correction") or "").strip().replace("\n", " ")
             if corr:
-                lines.append("- %s -> %s" % (les.get("title", "?"), corr[:150]))
+                lines.append("- %s -> %s" % (les.get("title", "?"), corr[:80]))
         if lines:
-            out.append("LECONS (echecs deja corriges, a appliquer) :\n" + "\n".join(lines[:2]))
+            out.append("LECONS (echecs deja corriges, a appliquer) :\n" + "\n".join(lines[:1]))
             # Journal des rappels : c'est ce qui permet a une lecon de passer de
             # candidate a observed (3 rappels). Sans ca, le registre ne gradue jamais.
             try:
@@ -305,6 +572,9 @@ def selftest():
     assert "Mandat d'outil" in a, "mandat absent"
     b = render("zzzz")
     assert "Aucun specialiste" in b, b[:200]
+    # La posture est emise a CHAQUE tour, meme sans candidat : elle ne depend pas du score.
+    assert "POSTURE D'ASSISTANT" in a and "POSTURE D'ASSISTANT" in b, "posture absente"
+    assert "Les protocoles sont des COMPORTEMENTS imposes" in b, "posture incomplete"
     c = render("cherche sur github un plugin de hooks")
     assert "firecrawl_search" in c, c[:300]
     d = render("conçois un écran de mixer")
@@ -323,17 +593,22 @@ def selftest():
     assert "BUG/ECHEC" not in j, j[-500:]
     k = render("corrige la faute dans le README et le son qui sature")
     assert "BUG/ECHEC" in k, k[-500:]
-    if os.path.exists(os.path.join(HERE, "..", "docs", "CODE_INDEX.md")):
-        l = render("utilise `loadExerciseSet` pour charger la seance")
-        assert "VOCABULAIRE" in l, l[-500:]
-        m = render("utilise `TrainingViewModel` et `currentExercise`")
-        assert "VOCABULAIRE" not in m, m[-500:]
-    n = render("est-ce que je peux lancer une release github ?")
-    assert "MEMOIRE DU PROJET" in n and "release" in n.lower(), n[-600:]
+    l = render("utilise `loadSoundfontToSlot` pour charger la banque")
+    assert "VOCABULAIRE" in l and "loadSoundFontForSlot" in l, l[-500:]
+    m = render("utilise `MixerViewModel` et `pressedKeys`")
+    assert "VOCABULAIRE" not in m, m[-500:]
+    n = render("est-ce que je peux toucher au moteur audio et au bouton retour")
+    assert "MEMOIRE DU PROJET" in n and "Le son est ouvert" in n, n[-600:]
+    assert "CONTEXTE PRESENT" in a, "contexte present absent: " + a[:300]
+    assert "DIRECTIVES des skills en tete" in a, "directives absentes: " + a[:400]
+    assert "BUNDLE MULTI-SKILLS" in a, "bundle absent: " + a[:700]
+    assert "[garde]" in d, "garde design absent: " + d[:900]
+    assert "avancement :" in a, "avancement absent: " + a[:500]
     for name in DESIGN_CORE_SKILLS + DESIGN_EXTENDED_SKILLS:
         assert name in d, "skill design absent du hook: " + name
-    print("selftest 16/16 ok (raisonnement, candidats, rotation/mandat, repli, recherche, design, bug/TDD, "
-          "feature/plan, completion, symptome FR, coquille, coquille+symptome, vocabulaire, memoire)")
+    print("selftest ok (raisonnement, candidats, rotation/mandat, repli, recherche, design, bug/TDD, "
+          "feature/plan, completion, symptome FR, coquille, coquille+symptome, vocabulaire, memoire, "
+          "directives, contexte present, bundle multi-skills, garde, avancement)")
     return 0
 
 

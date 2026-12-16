@@ -1,5 +1,6 @@
 ---
 name: kotlin-control-flow
+triggers: control flow kotlin early cast conditions else exhaustivenes expression casts type returns return nullable
 description: "Use when writing or reviewing Kotlin branching and control flow: when expressions, guard conditions, sealed type exhaustiveness, smart casts, nullable branching, early returns, or replacing complex if/else chains."
 ---
 

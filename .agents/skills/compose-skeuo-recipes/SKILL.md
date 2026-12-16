@@ -1,5 +1,6 @@
 ---
 name: compose-skeuo-recipes
+triggers: recipes recipe skeuo compose molette dessiner mesuree geom drawscope skeuomorphes measure relief helpers cylindre
 description: Helpers Kotlin DrawScope pour dessiner en Compose des composants skeuomorphes précis (cylindre strié, molette, knob, pad, LED, fente) pilotés par une spec mesurée. Utiliser dès qu'un composant a du volume, du relief ou une texture.
 ---
 
@@ -8,9 +9,9 @@ description: Helpers Kotlin DrawScope pour dessiner en Compose des composants sk
 ## Quand l'utiliser
 Tout composant avec volume/texture : molette, slider, knob, bouton relief, pad, LED, écran verre, fente. Pour du flat simple (rectangle uni, texte), pas besoin.
 
-> **Dépôt EarTraining — kit COMPILÉ et VÉRIFIÉ le 2026-12-06.**
-> La source de vérité est `app/src/main/java/com/eartraining/skeuo/SkeuoKit.kt` (paquet
-> `com.eartraining.skeuo`), pas `assets/SkeuoKit.kt` qui n'en est qu'une copie de transport.
+> **Dépôt NewKeys- — kit COMPILÉ et VÉRIFIÉ le 2026-12-06.**
+> La source de vérité est `app/src/main/java/com/aetherlab/skeuo/SkeuoKit.kt` (paquet
+> `com.aetherlab.skeuo`), pas `assets/SkeuoKit.kt` qui n'en est qu'une copie de transport.
 > `:app:compileDebugKotlin` → OK ; rendu comparé à la capture réelle : **VERDICT PASS**
 > (`ssim=0.866, dE=3.8, prof=(0.90,0.94), edges=0.79`, stries 8 px des deux côtés).
 > Preset mesuré : `PITCH_WHEEL_SPEC`.
@@ -30,7 +31,7 @@ Tout composant avec volume/texture : molette, slider, knob, bouton relief, pad, 
 
 ## Comment
 1. Récupère `spec.json` + `layers.md` (voir `ui-spec-extract`).
-2. Utilise `com.eartraining.skeuo.SkeuoKit` (déjà dans le module, compilé). Ne recopie `assets/SkeuoKit.kt` que pour un autre projet.
+2. Utilise `com.aetherlab.skeuo.SkeuoKit` (déjà dans le module, compilé). Ne recopie `assets/SkeuoKit.kt` que pour un autre projet.
 3. Crée un `WheelSpec` (ou la spec de ta recette) avec les nombres de la spec. Aucun littéral visuel en dehors de la spec.
 4. Appelle le composant ; l'ordre des couches est fixé dans le helper : slot → body → ridges → capShade → specular → bevel → led.
 5. Passe à `ui-visual-diff`.

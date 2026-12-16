@@ -1,5 +1,6 @@
 ---
 name: deliver-issue
+triggers: deliver issue including named tracker implementation descendants explicitly descendant reviewed clarification planning delivery asked
 description: Use when explicitly asked to deliver a named tracker issue and its descendants, including clarification, planning, implementation and reviewed delivery.
 disable-model-invocation: true
 compatibility: "Requires a supported tracker/code-host binding and independent final review; never installs providers."

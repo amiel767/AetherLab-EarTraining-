@@ -274,59 +274,58 @@ SEED = [
     ("user", "Reponses en francais, directes",
      "L'utilisateur ecrit en francais et attend une reponse en francais, sans remplissage. "
      "Il corrige vite une reponse qui ignore ses consignes.",
-     "messages utilisateur ; AGENTS.md (style)", "high", "langue, style"),
+     "messages utilisateur 2026-12-02 ; AGENTS.md (style)", "high", "langue, style"),
+    ("user", "UI de l'app en anglais, chaines dans strings.xml",
+     "Tout libelle d'interface est en anglais et vit dans strings.xml, jamais en dur.",
+     "AGENTS.md, regle du depot", "high", "ui, i18n"),
     ("user", "Aucun workflow ou release GitHub sans accord explicite",
-     "Construire l'APK en local et pousser le commit est autorise ; declencher un workflow "
-     "ou une release exige un accord explicite.",
-     "AGENTS.md, regle de depot", "high", "git, release"),
+     "Construire l'APK en local et pousser le commit est autorise ; declencher release.yml "
+     "ou un workflow exige un accord explicite.",
+     "AGENTS.md, regle 2026-10-26", "high", "git, release"),
+    ("user", "Chaque commit est pousse immediatement",
+     "Aucun travail non pousse en fin d'etape. Le push ne declenche aucun workflow.",
+     "AGENTS.md, regle 2026-11-24", "high", "git"),
     ("user", "Journal des messages utilisateur, verbatim",
      "Chaque message utilisateur est recopie verbatim dans docs/journal/AAAA-MM-JJ.md, "
      "avant la premiere action puis a chaque message. Jamais de resume.",
-     "AGENTS.md, regle de depot", "high", "journal, memoire"),
+     "AGENTS.md, regle 2026-11-08", "high", "journal, memoire"),
     ("user", "Toute modification d'UI livre un lien vers les captures",
-     "Apres un changement d'interface : regenerer les captures, les compresser, donner l'URL. "
-     "Un rapport visuel sans lien n'est pas complet.",
-     "AGENTS.md, regle de depot", "high", "ui, captures"),
-    ("project", "Plateforme Android native",
-     "L'application EarTraining est un projet Android natif ; la navigation et les ecrans "
-     "sont concus pour Android en priorite.",
-     "ARCHITECTURE_PLAN.md §2", "high", "plateforme, android"),
-    ("project", "Feel before naming",
-     "Ressentir et discriminer avant d'exiger le vocabulaire theorique. Les noms, la theorie "
-     "et les fonctions arrivent au moment utile, pas avant l'ecoute.",
-     "ARCHITECTURE_PLAN.md §1 et §4", "high", "pedagogie"),
-    ("project", "La qualite audio est fondatrice",
-     "La qualite, la coherence et la fiabilite des stimuli audio sont aussi importantes que "
-     "l'interface ; les exercices sont generes par des regles musicales verifiables.",
-     "ARCHITECTURE_PLAN.md §1 et §15", "high", "audio, qualite"),
-    ("project", "Pas de QCM-only",
-     "Ne pas reduire l'entrainement auditif a des questionnaires a choix multiples : "
-     "reconnaissance, discrimination, rappel, prediction et application sont evalues.",
-     "ARCHITECTURE_PLAN.md §5 et §19", "high", "pedagogie, evaluation"),
-    ("project", "XP et streaks ne sont pas la finalite",
-     "La progression ne doit pas etre obtenue en repetant des exercices faciles. Les "
-     "recompenses valorisent la maitrise, la retention et le transfert.",
-     "ARCHITECTURE_PLAN.md §10 et §19", "high", "gamification"),
-    ("project", "Sample-Pack est un depot separe",
-     "Le depot amiel767/Sample-Pack contient les packs audio ; il ne faut pas le confondre "
-     "avec EarTraining ni supposer que ses packs sont immediatement integrables.",
-     "ARCHITECTURE_PLAN.md §24", "high", "audio, packs"),
-    ("project", "Trois coachs muets",
-     "Trois personnages recurrents (musicien, exploratrice, esprit musical) accompagnent "
-     "l'apprentissage. Ils sont muets : expressions, vocalisations non verbales et textes.",
-     "ARCHITECTURE_PLAN.md §26", "high", "ux, mascottes"),
-    ("project", "Pocket Mode audio-first",
-     "Le Pocket Mode doit fonctionner sans regarder l'ecran : consignes vocales, reponses "
-     "audio, sessions courtes, pause et arret immediats.",
-     "ARCHITECTURE_PLAN.md §9", "high", "ux, pocket-mode"),
-    ("decision", "Le plan d'architecture fait foi",
-     "ARCHITECTURE_PLAN.md est la reference de conception du produit ; ce n'est pas encore "
-     "une specification technique exhaustive. Les points marques a specifier le restent.",
-     "ARCHITECTURE_PLAN.md, statut du document", "high", "plan, reference"),
-    ("project", "Representations musicales interchangeables",
-     "L'utilisateur choisit la representation (cercle de notes, clavier, noms, notation, "
-     "degres, intervalles) sans que cela change la source musicale ni la reponse attendue.",
-     "ARCHITECTURE_PLAN.md §21", "high", "ux, representation"),
+     "Apres un changement d'interface : regenerer les captures, les compresser, donner l'URL.",
+     "AGENTS.md, regle 2026-11-14", "high", "ui, captures"),
+    ("user", "Ne pas mettre en avant la fiche Leads",
+     "Ne pas produire d'inventaire des controles Leads sans demande explicite.",
+     "AGENTS.md, regle 2026-11-11", "high", "perimetre"),
+    ("user", "Les JSX ne sont pas une reference sauf demande",
+     "La reference visuelle est le Compose reel et les captures Roborazzi, pas app/assets/*.jsx.",
+     "AGENTS.md, regle 2026-11-26", "high", "design, reference"),
+    ("project", "Le son est ouvert",
+     "Le moteur audio, les fx_*.h, la chaine master, les packs et les presets sont dans le "
+     "perimetre : on corrige les defauts sonores signales.",
+     "AGENTS.md, 2026-11-14 (levee de la contrainte)", "high", "audio, perimetre"),
+    ("project", "audioSlots a 10 entrees, tracks 8",
+     "audioSlots indices 0..9 (0..7 pistes, 8 drum, 9 pad) ; tracks n'a que 8 entrees. "
+     "Le nom fiable d'un soundfont est audioSlots[slot].soundFontPath.",
+     "AGENTS.md, architecture des slots audio", "high", "audio, architecture"),
+    ("project", "Le retour est NeuBackButton uniquement",
+     "Toute fenetre avec un retour utilise com.aether.ui.NeuBackButton ; interdits : "
+     "Icons.*.ArrowBack, IconButton rond maison, drawable de retour.",
+     "AGENTS.md, regle 2026-11-26", "high", "ui, composant"),
+    ("project", "L'arpeggiator ne s'ajoute jamais sans action explicite",
+     "Le rack d'une piste ne gagne un arp que si l'utilisateur pose la carte ; "
+     "arpCardPresent() filtre le flux et saveArp() sort si la carte est absente.",
+     "AGENTS.md, invariants FX ; test ArpNoAutoAddTest", "high", "fx, audio"),
+    ("decision", "Pas de debug : release signee",
+     "La livraison est une release signee (aetherlab-1.0.x.apk), pas un app-debug.apk. "
+     "Les builds debug servent seulement a verifier qu'une modification compile.",
+     "AGENTS.md, regle 2026-11-13", "high", "build, release"),
+    ("decision", "Anti-jitter supprime",
+     "La paire antiJitter/jitterWindowMs, ses cles persistees, ses lignes de reglages et "
+     "le debounce CC sont retires. Ne pas reintroduire sous un autre nom sans demande.",
+     "AGENTS.md, decision utilisateur 2026-11-23", "high", "midi"),
+    ("project", "Omni = midiChannel 0",
+     "midiChannel 0 signifie Omni (accepte tous les canaux) ; 1..16 = canaux 1..16. "
+     "Le matching moteur gere les deux cas.",
+     "AGENTS.md, Track Settings V2", "high", "midi"),
 ]
 
 

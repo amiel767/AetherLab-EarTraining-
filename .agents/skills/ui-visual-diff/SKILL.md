@@ -1,11 +1,12 @@
 ---
 name: ui-visual-diff
+triggers: visual diff chaque profil alignement profils comparison compare rendu luminance utiliser chiffre rend fail
 description: Compare un rendu UI à sa référence et rend un verdict PASS/FAIL chiffré (SSIM, ΔE, profils de luminance, stries, alignement) avec aperçu REF|OUT|ΔE. À utiliser après chaque rendu, avant de déclarer une tâche UI terminée.
 ---
 
 # Comparaison visuelle avec verdict
 
-> **Dépôt EarTraining — vérifié le 2026-12-06.** La boucle complète sur la molette pitch réelle est
+> **Dépôt NewKeys- — vérifié le 2026-12-06.** La boucle complète sur la molette pitch réelle est
 > passée de `ssim=0.336` (FAIL) à `ssim=0.866, dE=3.8, prof=(0.90,0.94), edges=0.79` (**PASS**) en
 > 5 corrections, chacune dictée par le 1er `→` du rapport. Journal : `work/pitchwheel/journal.md`.
 >

@@ -1,5 +1,6 @@
 ---
 name: footgun-scan
+triggers: scan footgun shape codebase committing matching open known trap shapes diff confirm multiplatform
 description: "Scan a Kotlin or Compose Multiplatform diff for known footgun shapes and open the matching trap to confirm each hit. Use before committing, when reviewing a Kotlin change, or to audit a codebase."
 ---
 

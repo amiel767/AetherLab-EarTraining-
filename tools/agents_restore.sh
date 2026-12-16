@@ -39,7 +39,7 @@ if [ -f tools/git-hooks/pre-commit ]; then
 fi
 
 missing=""
-{ [ -x "${JAVA_HOME:-/nonexistent}/bin/java" ] || [ -x /usr/lib/jvm/java-21-openjdk-amd64/bin/java ]; } || missing="$missing jdk"
+{ [ -x "${JAVA_HOME:-/nonexistent}/bin/java" ] || [ -x /workspace/jdk/current/bin/java ]; } || missing="$missing jdk"
 [ -d "${ANDROID_HOME:-/workspace/android-sdk}" ] || missing="$missing sdk"
 [ -f local.properties ] || missing="$missing local.properties"
 if [ -z "$missing" ]; then echo "env       ok"; else echo "env       à réinstaller:$missing (voir AGENTS.md)"; fi

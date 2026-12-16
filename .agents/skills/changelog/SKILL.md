@@ -1,5 +1,6 @@
 ---
 name: changelog
+triggers: changelog evidence entrie note unreleased pull-request release updating preparing against history reconciling issue specified
 description: Use when updating or reviewing Unreleased changelog entries, reconciling a changelog against Git history and issue or PR evidence, or preparing changelog notes for a specified release.
 ---
 

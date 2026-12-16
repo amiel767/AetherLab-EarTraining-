@@ -1,11 +1,12 @@
 ---
 name: ui-translate-xml-html-compose
+triggers: drawable html xml compose layout constraintlayout translate angles vers exactes table argb maquette absolute
 description: Tables exactes de conversion HTML/CSS/XML vers Jetpack Compose : px vers dp, angles de dégradé, ARGB, box-shadow, flex et absolute. À utiliser pour porter une maquette HTML ou un layout XML en Compose sans dérive de couleurs ni de proportions.
 ---
 
 # Traduction HTML/CSS/XML ↔ Compose
 
-> **Dépôt EarTraining — vérifié le 2026-12-06.** `scripts/verify_mapping.py` applique les tables à la
+> **Dépôt NewKeys- — vérifié le 2026-12-06.** `scripts/verify_mapping.py` applique les tables à la
 > vraie maquette `AGENTS/docs/mockups/sheets-editor.html` (880 px, `linear-gradient(180deg)`,
 > `border-radius:20px`, `rgba(0,0,0,.55)`, `#141B27`) : **12/12 conversions PASS**, dont
 > `180deg → (dx,dy)=(0,1)` vertical, `rgba(0,0,0,.55) → 0x8C000000`, `#11223344 → 0x44112233`.

@@ -1,5 +1,6 @@
 ---
 name: compose-focus-navigation
+triggers: focus navigation focu compose behavior accessibility initial keyboard event events focusrequester focuspropertie desktop focusproperties
 description: Use when writing or reviewing Jetpack Compose UI for TV, keyboard, desktop, accessibility focus, D-pad navigation, FocusRequester, focusProperties, key events, or initial focus behavior.
 ---
 

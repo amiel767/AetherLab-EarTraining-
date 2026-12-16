@@ -49,7 +49,7 @@ BOOST = 1.15          # facteur applique a un skill du domaine courant
 # Un sujet = ses mots. Le francais et l'anglais, accents retires par strip_accents.
 TOPICS: dict[str, tuple[str, ...]] = {
     "product_audio": (
-        "accords", "son", "audio", "satur", "sature", "crete", "clic", "clique",
+        "piano", "son", "audio", "satur", "sature", "crete", "clic", "clique",
         "sax", "synth", "detonn", "moteur", "fader", "velocite", "mixage",
         "sample", "banque", "ep", "drumpad", "latence", "clipping", "jank",
         "reverb", "boucle", "note", "accord", "voice", "dsp", "loudness",
@@ -230,7 +230,7 @@ def selftest() -> int:
             fails.append(f"garde: une demande UI explicite a ete demotee -> {got}")
         # 5. la decroissance doit rendre la main : beaucoup de messages audio ensuite
         for _ in range(6):
-            update("le le son du drone clippe a la crete, le sax claque")
+            update("le piano sature a la crete, le sax claque")
         topic, _ = current_topic()
         if topic != "product_audio":
             fails.append(f"decroissance: sujet {topic} apres 6 messages audio")

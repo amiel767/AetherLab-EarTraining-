@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Ne garde qu'une poignee de captures representatives ; jette le reste.
 
-La galerie s'etait remplie de captures dont la plupart ne montraient plus rien
-d'actuel. Une galerie ne sert qu'a montrer un CHANGEMENT : quelques images
+La galerie s'etait remplie de 118 captures dont la plupart ne montraient plus
+rien d'actuel (12 variantes de modele de piano, 5 variantes Goodizer, anciens
+essais). Une galerie ne sert qu'a montrer un CHANGEMENT : quelques images
 suffisent, et une liste blanche explicite vaut mieux qu'un nettoyage au jugé
 qu'il faudrait refaire a chaque session.
 
@@ -16,19 +17,26 @@ import sys
 
 SRC = "app/src/test/screenshots"
 
-# Le peu qui reste : une capture par espace produit, celles qui montrent le
-# travail courant (home, training, drone, pocket, assessments, library, profile).
+# Le peu qui reste : une capture par ecran, celles qui montrent le travail
+# courant (mixer, clavier, setlists, sheets, reglages, FX, Æther).
 KEEP = {
-    "home_journey",          # Home et carte de progression
-    "training_exercise",     # Training, un exercice
-    "training_answer",       # Training, etat de reponse
-    "drone_studio",          # Drone Studio
-    "pocket_mode",           # Pocket Mode audio-first
-    "assessments_result",    # Assessments, resultat
-    "library_color",         # Library, une couleur
-    "profile_ear_map",       # Profile, Ear Profile
-    "mascot_states",         # Les trois coachs
-    "settings_audio",        # Reglages audio
+    "full_mixer",            # Mixer, vue d'ensemble
+    "channel_strip",         # Mixer, une piste
+    "bottom_bar_active",     # Mixer, barre du bas
+    "virtual_keyboard",      # Clavier virtuel
+    "setlist_8_tracks",      # Setlists
+    "sheets_empty",          # Sheets (etape 1 : page vide)
+    "settings_interface_card",   # Reglages
+    "settings_track_colors_page",  # Reglages, couleurs de piste
+    "sf_glass_loaded",       # Soundfonts
+    "drumpad_page",          # DrumPad (titre simple, plus de LiveLooper)
+    "drumstation_page",      # Drumstation (sequenceur de pas)
+    "aether_window_list",    # Fenetre Æther Instruments
+    "ae_piano_window",       # Æther Piano
+    "ae_organ_window",       # Æther Organ
+    "fx_rack",               # Fenetre FX
+    "fxslots_filled",        # FX, cartes
+    "ae_eq_flat",            # Prism (bouton retour)
 }
 
 

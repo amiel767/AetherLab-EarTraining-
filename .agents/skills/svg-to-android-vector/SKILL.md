@@ -1,5 +1,6 @@
 ---
 name: svg-to-android-vector
+triggers: vector android svg svg2vector drawable tintable wire match canva convert over hands hand drawn
 description: Convert SVG icons to Android VectorDrawable XML with tools/svg2vector.py, then wire them into Compose with a tintable drawable. Use when someone hands over .svg files for an Android UI, when an icon must match a mockup exactly, or when a hand-drawn Canvas icon should be replaced by a real asset.
 ---
 

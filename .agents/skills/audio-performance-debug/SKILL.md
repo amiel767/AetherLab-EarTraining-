@@ -1,5 +1,6 @@
 ---
 name: audio-performance-debug
+triggers: debug performance audio sound loudness dsp xruns glitche dropouts strategy count regressions cause causes
 description: >
   Profiling strategy for audio CPU issues — xruns, spikes, and buffer underruns. Use when
   the user reports CPU overload, audio glitches under load, or performance regressions.

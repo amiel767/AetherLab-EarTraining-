@@ -18,13 +18,35 @@ ce fichier décrit **comment travailler** dans ce dépôt.
 | `AGENTS/kits/StudioKit/` | catalogue `S001..S138` (INDEX + README) |
 | `AGENTS/kits/SOURCES.md`, `ref/`, `research/` | sources de design, licences, références |
 | `AGENTS/PROTOCOLE_AGENT_PRECISION.md`, `AGENTS/docs/` | protocoles adaptatifs, exécution design, qualité d'agent |
-| `.agents/skills/` | 142 skills (Compose, Kotlin, audio, design, méthode) |
+| `.agents/skills/` | 144 skills (Compose, Kotlin, audio, design, méthode), chacun avec `triggers:` pour le routeur |
 | `plugins/ear-toolkit/`, `ear-learning/`, `ear-ops/` | agents, commandes, checklists |
 | `tools/` | chaîne d'agents : sélection de skills, preuve design, mémoire, captures, veille |
 | `design/` | Design System Pack (thème AetherLab) : spec, tokens Kotlin, composants, analyse et page de rendu |
-| `app/` | Module Android `com.eartraining` : `AppShell` thème AetherLab, Settings en haut à gauche, navigation basse (dock + capsule remplie) |
+| `app/` | Module Android `com.eartraining` : `AppShell` thème AetherLab, Settings en haut à gauche, navigation basse (dock + thumb smoked lens, icônes seules) |
 | `.openhands/hooks/` + `hooks.json` | hooks de session, de message et d'usage |
 | `.openhands/memory/` | index, wiki daté, leçons, rétro, boîte d'échecs |
+
+## POSTURE D'ASSISTANT — imposée à chaque tour (2026-12-16)
+
+Comportement forcé, injecté par `tools/hook_context.py` (`POSTURE`, toujours émis,
+même sans skill routé) et vérifié par `--selftest`. Ce n'est pas une option.
+
+Avant d'agir, passer explicitement par cinq points :
+
+1. **Sujet** — de quoi on parle (écran, composant, fichier, symptôme) et ce que le projet attend là.
+2. **Scratchpad** — tâche non triviale : 3-5 lignes (reformulation, contraintes/pièges, plan+vérification, auto-critique) avant l'action.
+3. **Action** — la prochaine étape concrète, pas un menu.
+4. **Design** — intention, hiérarchie, un seul signal d'état ; composant + kit `M###`/`S###` + token avant de dessiner.
+5. **Délégation** — un autre agent/skill est-il nécessaire ; sinon, avancer.
+
+Plusieurs skills par tâche : le hook compose un bundle `primaire + garde + soutien`
+(voir `tools/hook_context.py`, `BUNDLE_SIZE`). On lit les `SKILL.md` du bundle, on
+applique, on vérifie, et on enregistre (`tools/skill_apply.py --skill ... --justify ...`).
+Un skill sans `triggers:` est invisible du routeur : le gate `skill_gate.py` refuse
+le commit si la couverture du banc régresse.
+
+Le code non visuel exige une critique écrite avant commit (`tools/reflection_gate.py`) ;
+le visuel exige `tools/design_evidence.py` (lookup, inspect, décision, vérification).
 | `docs/journal/` | journal verbatim des messages utilisateur |
 | `docs/DESIGN_SYSTEM_ANALYSIS.md` | audit du pack design et ordre d'intégration |
 
@@ -35,11 +57,10 @@ en bas (voir ci-dessous). Les composants du pack sont importés un par un.
 Navigation posée (2026-12-09) : la barre haute `AetherTabRow` a été rejetée. La
 recherche Pinterest/Dribbble et `AGENTS/DesignKit.md` §12 placent la navigation
 principale en bas ; le `Tab row` haut reste réservé aux sous-sections. La direction
-retenue est A, puis affinée en v2 : `LiquidBubbleBottomBar` (dock 64 dp, encoche
-liquide, bulle active 46 dp, ressort 0.68/0.88, label actif 9 sp, glyphes seuls
-pour les inactifs). La barre garde `bottom_bar`, `tab_capsule` et `tab_<Tab>` pour
-les tests, et `selectable` expose `selected` aux lecteurs d'écran. Ne pas
-réintroduire la barre haute.
+retenue est `ToggleBottomBar` : dock 64 dp, thumb « smoked lens », quatre segments
+égaux, **icônes seules** (le `label` ne sert qu'à `contentDescription`). La barre
+garde `bottom_bar`, `tab_indicator` et `tab_<Tab>` pour les tests, et `selectable`
+expose `selected` aux lecteurs d'écran. Ne pas réintroduire la barre haute.
 
 **Quatre onglets, quatre intentions (2026-12-09)** — `AppTab` = `Home`,
 `Practice`, `Progress`, `Profile`. `Training` n'est plus un onglet : c'est une
@@ -101,6 +122,9 @@ Noyau vertical posé (2026-12-09) : Home + Training branchés sur un moteur audi
   `bottom_profile.png`, `bottom_360.png`, `bottom_360_progress.png`.
 - Recherche UI : `docs/research/GAME_UI_RESEARCH.md` (Duolingo 6.108.3, palette,
   path, music layouts) + `docs/research/duolingo/`, `docs/research/other/`.
+- Environnement : `source /workspace/.ear_env` (écrit par `tools/env_restore.sh`).
+  `session_start.sh` installe JDK/SDK, plugins, skills et le pre-commit à chaque
+  démarrage ; le fast-path ne prend que ~2 s quand tout est déjà là.
 - Commande capture : `./gradlew :app:recordRoborazziDebug --tests
   "com.eartraining.HomeTrainingCaptureTest" --tests
   "com.eartraining.BottomBarCaptureTest" -Proborazzi.test.record=true

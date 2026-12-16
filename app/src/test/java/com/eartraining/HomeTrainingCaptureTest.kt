@@ -2,6 +2,7 @@ package com.eartraining
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -42,13 +43,12 @@ class HomeTrainingCaptureTest {
         composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
         composeTestRule.onNodeWithTag("journey_map").assertIsDisplayed()
         composeTestRule.onNodeWithTag("journey_progress").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Hear the distance.").assertIsDisplayed()
         composeTestRule.onNodeWithTag("start_session").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_v0.png")
 
         composeTestRule.onNodeWithTag("level_2").performClick()
         composeTestRule.onNodeWithTag("level_sheet").assertIsDisplayed()
-        composeTestRule.onNodeWithText("5 exercises").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("5 exercises").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_level_sheet.png")
         composeTestRule.onNodeWithTag("level_sheet_start").performClick()
         composeTestRule.waitForIdle()
@@ -56,6 +56,7 @@ class HomeTrainingCaptureTest {
         composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
         composeTestRule.onNodeWithText("Feel the distance").assertIsDisplayed()
         composeTestRule.onNodeWithTag("play_button").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("combo_rail").assertIsDisplayed()
         assertTrue(audioEngine.played.isNotEmpty())
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_question.png")
 

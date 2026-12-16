@@ -1,5 +1,6 @@
 ---
 name: kotlin-api-design
+triggers: design kotlin api field declarations designing classes platform type types classe ownership extension value
 description: Use when designing or reviewing Kotlin function ownership, member or extension functions, factories, single-field domain types, value classes, data classes, Kotlin Multiplatform expect/actual declarations, or platform service boundaries.
 ---
 

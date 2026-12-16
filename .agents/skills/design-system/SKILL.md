@@ -1,5 +1,6 @@
 ---
 name: design-system
+triggers: system design specs layer variables generation presentation token compliant strategic three variable presentations scales
 description: Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creation. Use for design tokens, systematic design, brand-compliant presentations.
 argument-hint: "[component or token]"
 license: MIT

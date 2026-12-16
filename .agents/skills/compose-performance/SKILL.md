@@ -1,5 +1,6 @@
 ---
 name: compose-performance
+triggers: performance compose phase read skippability rate readonlycomposable contract unstable cros snapshot compiler stability parameter memoire memory fuite leak startup demarrage
 description: Use when investigating Jetpack Compose recomposition cost, compiler stability reports, skippability, unstable parameters, frame-rate State reads, cross-phase snapshot back-writing, or @ReadOnlyComposable contracts.
 ---
 

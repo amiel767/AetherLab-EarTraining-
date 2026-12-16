@@ -1,5 +1,6 @@
 ---
 name: ui-spec-extract
+triggers: extract spec ratio depuis profil visuel rendu luminance utiliser lumiere coder composant ressemble stries
 description: Transforme une image de référence d'UI en spec JSON chiffrée (ratio, palette hex, profil de luminance, période de stries, lumière) via extract_spec.py. À utiliser avant de coder un composant visuel depuis une image, ou quand un rendu ne ressemble pas à la référence.
 ---
 
@@ -7,7 +8,7 @@ description: Transforme une image de référence d'UI en spec JSON chiffrée (ra
 
 Objectif : remplacer « à l'œil » par des mesures. Dépendances : `numpy`, `Pillow`.
 
-> **Dépôt EarTraining — vérifié sur une capture réelle le 2026-12-06** (`training_keyboard_open.png`,
+> **Dépôt NewKeys- — vérifié sur une capture réelle le 2026-12-06** (`mixer_keyboard_open.png`,
 > molette pitch). Mesures obtenues sur le corps 124×152 px, comparées au code source :
 > ratio `0.8158` (code : 124/152), `stripes.period_px = 8.0` (code : `2.9.dp × 2.75 px/dp = 7.97`),
 > `stripes.count = 19`, `cylinder_hint.edge_vs_center_lum_x = -15.9` (bords sombres).

@@ -1,5 +1,6 @@
 ---
 name: webview-footguns
+triggers: webview footguns footgun traps startup classes freezes classe vanishe provider trap freeze killed renderer
 description: "WebView traps across device classes: startup that freezes low-RAM phones, a killed renderer that takes the app with it, devices with no usable provider, AndroidView lifecycle and cookies. Use when a web screen freezes, vanishes or crashes only on some devices."
 ---
 

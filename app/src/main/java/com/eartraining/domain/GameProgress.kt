@@ -13,6 +13,10 @@ data class GameProgress(
     val dailyFraction: Float
         get() = (dailyXp.toFloat() / dailyGoal.coerceAtLeast(1)).coerceIn(0f, 1f)
 
+    /** XP inside the current level, for the HUD ring. */
+    val levelFraction: Float
+        get() = ((xp % 100).toFloat() / 100f).coerceIn(0f, 1f)
+
     fun afterSession(correct: Int, total: Int, advanceLesson: Boolean = true): GameProgress {
         val earned = correct * 10 + if (correct == total) 15 else 0
         val nextDaily = dailyXp + earned

@@ -1,5 +1,6 @@
 ---
 name: using-chrisbanes-skills
+triggers: chrisbanes skills skill chrisbane overlap configuration several physical decision evidence concerns concern especially benchmark
 description: Use when routing Kotlin or Jetpack Compose work, or physical Android benchmark evidence that needs a configuration decision, especially when several Kotlin or Compose concerns overlap.
 ---
 

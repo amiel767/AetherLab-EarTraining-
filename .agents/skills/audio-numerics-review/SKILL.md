@@ -1,5 +1,6 @@
 ---
 name: audio-numerics-review
+triggers: review code-review numeric revue audio sound loudness dsp relecture numerics feedback numerical proactively space
 description: >
   Reviews audio DSP code for numerical correctness. Use when the user asks to review,
   audit, or check DSP code for correctness issues — filters, feedback loops, fixed-point

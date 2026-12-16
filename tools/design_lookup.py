@@ -7,11 +7,11 @@ memoire invente des valeurs ; ici il doit d'abord trouver une entree de kit, une
 reference locale ou un skill de design, et le prouver.
 
 Ce que l'outil interroge (tout est local, ~1,2 Mo, donc instantane) :
-  1. `AGENTS/kits/DesignKit/INDEX.md`            — 228 entrees M001..M228 compilees
-  2. `AGENTS/kits/StudioKit/INDEX.md`            — 138 entrees S001..S138
+  1. `AGENTS/kits/AetherDesignKit/INDEX.md`      — 228 entrees M001..M228 compilees
+  2. `AGENTS/kits/AetherStudioKit/INDEX.md`      — 138 entrees S001..S138
   3. `AGENTS/kits/ref/**`, `AGENTS/kits/research/**`  — references et jeux de donnees
   4. `.agents/skills/*/SKILL.md`            — skills de design (nom + description + triggers)
-  5. le code du kit (`app/src/main/java/com/eartraining/**`)    — composables reellement disponibles
+  5. le code du kit (`com/aetherlab/**`)    — composables reellement disponibles
 
 Chaque appel ecrit `.cache/design/lookup.json` : c'est la preuve que la recherche a
 eu lieu, et le hook `pre-commit` l'exige pour un fichier visuel (voir skill_gate.py).
@@ -39,12 +39,12 @@ DESIGN_SKILLS = (
 )
 
 INDEXES = (
-    ("M", os.path.join(ROOT, "AGENTS", "kits", "DesignKit", "INDEX.md")),
-    ("S", os.path.join(ROOT, "AGENTS", "kits", "StudioKit", "INDEX.md")),
+    ("M", os.path.join(ROOT, "AGENTS", "kits", "AetherDesignKit", "INDEX.md")),
+    ("S", os.path.join(ROOT, "AGENTS", "kits", "AetherStudioKit", "INDEX.md")),
 )
 
-REF_DIRS = (os.path.join(ROOT, "AGENTS", "kits", "ref"),
-            os.path.join(ROOT, "AGENTS", "kits", "research"))
+REF_DIRS = (os.path.join(ROOT, "design", "ref"),
+            os.path.join(ROOT, "design", "research"))
 
 
 # Vocabulaire FR <-> EN : les index des kits sont en francais, les noms de composants
@@ -177,7 +177,7 @@ def search_skills(toks, limit=6):
 
 
 def search_kit_code(toks, limit=5):
-    base = os.path.join(ROOT, "app", "src", "main", "java", "com", "eartraining")
+    base = os.path.join(ROOT, "app", "src", "main", "java", "com", "aetherlab")
     hits = []
     if not os.path.isdir(base):
         return hits
@@ -271,7 +271,7 @@ def selftest():
     STAMP = os.path.join("/tmp", "design_lookup_selftest.json")
     try:
         a = render("knob verre arc conique")
-        assert "DesignKit" in a or "Kit" in a, a[:300]
+        assert "AetherDesignKit" in a or "Kit" in a, a[:300]
         assert os.path.exists(STAMP), "stamp non ecrit"
         b = render("zzzqqq introuvable")
         assert "Aucune source locale" in b, b[:200]

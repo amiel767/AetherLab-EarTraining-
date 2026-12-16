@@ -1,5 +1,6 @@
 ---
 name: ci-cd-and-automation
+triggers: automation quality gates runner setup configure gate strategies pipelines setting establish pipeline automate automates
 description: Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you need to automate quality gates, configure test runners in CI, or establish deployment strategies.
 ---
 

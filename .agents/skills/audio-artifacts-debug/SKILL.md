@@ -1,5 +1,6 @@
 ---
 name: audio-artifacts-debug
+triggers: artifact debug audio sound artifacts loudness dsp silence quality phase latency once describes checklist
 description: >
   Systematic checklist for diagnosing audio artifacts. Use when the user describes a
   sound quality problem — clicks, pops, crackling, silence, DC offset, aliasing, phase

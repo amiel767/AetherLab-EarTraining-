@@ -1,5 +1,6 @@
 ---
 name: compose-visuals-footguns
+triggers: visuals footguns footgun compose visual traps displays shimmer glass display band glas shares buckets couleur couleurs color palette panneau panel clignote flicker blink gradient ombre shadow bouton clignote visuel
 description: "Compose look-and-feel traps: theme and colour tokens, artwork palettes, gradients and scrims, shimmer, glass and particle effects, animation, image loading, charts and stats displays (percent changes, shares, buckets). Use when a visual bands, pops, freezes or misleads."
 ---
 

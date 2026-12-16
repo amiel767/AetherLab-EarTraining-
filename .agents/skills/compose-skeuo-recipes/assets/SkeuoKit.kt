@@ -1,4 +1,4 @@
-package com.eartraining.skeuo
+package com.aetherlab.skeuo
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
@@ -213,7 +213,7 @@ fun SkeuoWheel(spec: WheelSpec, modifier: Modifier = Modifier) {
 }
 
 /**
- * Preset mesure sur la molette pitch reelle (`training_keyboard_open.png`, corps 124x152 px).
+ * Preset mesure sur la molette pitch reelle (`mixer_keyboard_open.png`, corps 124x152 px).
  * Source de verite du code d'origine : VirtualKeyboard.kt `PitchBendStrip`.
  */
 val PITCH_WHEEL_SPEC = WheelSpec(

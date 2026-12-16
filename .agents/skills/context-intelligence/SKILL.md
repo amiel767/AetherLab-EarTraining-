@@ -13,7 +13,7 @@ Construct the minimum sufficient, evidence-backed context needed to make the nex
 
 ## Retrieval protocol
 1. Read the current request and identify named projects, artifacts, decisions and constraints.
-2. Follow mandatory project boot instructions. In this repository, read the required agent documents in their prescribed order.
+2. Follow mandatory project boot instructions. In NewKeys, read the required agent documents in their prescribed order.
 3. Inspect the exact target file and its callers/usages before changing it.
 4. Search project indexes, code indexes, kit indexes and skill catalogs before inventing or asking.
 5. Retrieve prior conversation/project notes only when they materially affect correctness.

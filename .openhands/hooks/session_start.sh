@@ -9,6 +9,14 @@ t0=$(date +%s%N)
 cd "$dir" 2>/dev/null || true
 
 out=""
+# Environnement de build : installe AVANT le reste pour que les outils qui
+# compilent ou mesurent trouvent un JDK/SDK des le premier tour. Idempotent.
+if [ ! -x /workspace/jdk/current/bin/java ] || [ ! -x /workspace/android-sdk/platforms/android-36/android.jar ] || [ ! -d /workspace/android-sdk/build-tools/36.0.0 ] || [ ! -f "$dir/debug.keystore" ]; then
+  E=$(bash tools/env_restore.sh 2>&1 | tail -1)
+  [ -n "$E" ] && out="$E "
+fi
+[ -f /workspace/.ear_env ] && . /workspace/.ear_env 2>/dev/null || true
+
 if [ -f "$dir/tools/agents_restore.sh" ]; then
   out=$(bash tools/agents_restore.sh 2>&1 | tail -3 | tr '\n' ' ')
 else
@@ -95,11 +103,11 @@ fi
 # Environnement de build : il est efface a chaque wipe, et un build qui echoue pour
 # un JDK absent coute plus cher qu'une ligne ici.
 env=""
-[ -x /usr/lib/jvm/java-21-openjdk-amd64/bin/java ] || env="$env jdk"
+[ -x /workspace/jdk/current/bin/java ] || env="$env jdk"
 [ -d /workspace/android-sdk/platforms/android-36 ] || env="$env sdk"
 [ -f "$dir/local.properties" ] || env="$env local.properties"
 [ -f "$dir/debug.keystore" ] || env="$env keystore"
-[ -n "$env" ] && out="$out env a installer:$env (restore_env.sh + tools/install_sdk.sh)."
+[ -n "$env" ] && out="$out env a installer:$env (tools/env_restore.sh)."
 
 # Cle Cloud : le sandbox est amnesique et les secrets ne sont pas exportes dans
 # le processus du hook. Resolution en cascade, sans jamais ecrire la cle dans le
@@ -129,7 +137,7 @@ if [ -f "$dir/tools/org_reasoning.py" ]; then
   [ -n "$RS" ] && out="$out $RS."
 fi
 
-out="$out docs: AGENTS/AGENT_MASTER.md en premier."
+out="$out env: source /workspace/.ear_env. docs: AGENTS/AGENT_MASTER.md en premier."
 
 ms=$(( ($(date +%s%N) - t0) / 1000000 ))
 printf '%s session_start %sms\n' "$(date -Is)" "$ms" >> "$log" 2>/dev/null

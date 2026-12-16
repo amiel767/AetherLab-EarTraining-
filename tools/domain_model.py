@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Vocabulaire du projet : verifie, pas suppose.
 
-Le depot a un cas documente : un brief peut demander un symbole qui n'existe pas
-(un ancien nom, une faute de casse). Un agent qui suit un brief fautif invente un
-symbole, et le bug est decouvert a la compilation.
+Le depot a un cas documente : un brief demandait `loadSoundfontToSlot`, qui
+n'existe pas (le vrai nom est `loadSoundFontForSlot`). Un agent qui suit un brief
+fautif invente un symbole, et le bug est decouvert a la compilation.
 
 Ici on extrait les identifiants d'un texte et on les confronte a
 `docs/CODE_INDEX.md` (~9 200 symboles uniques), avec la suggestion la plus proche.
 C'est le `domain-modeling` de Matt Pocock, rendu executable et mesurable.
 
-    python3 tools/domain_model.py --check "corrige `loadExerciseSet`"
+    python3 tools/domain_model.py --check "corrige `loadSoundfontToSlot`"
     python3 tools/domain_model.py --check-file brief.md
     python3 tools/domain_model.py --glossary            # inventaire par famille
     python3 tools/domain_model.py --selftest
@@ -122,14 +122,12 @@ def selftest() -> int:
             print("  FAIL  " + label)
 
     syms, fam = load_symbols()
-    if not syms:
-        check_("mot de plateforme ignore", not extract("Android Compose Gradle WebP MIDI"))
-        print("selftest domain_model : index absent (code pas encore cree) — 1/1 ok")
-        return 0
     check_("index charge", len(syms) > 8000)
-    r = {x["name"]: x for x in check("appelle `loadExerciseSet` puis TrainingViewModel", syms)}
-    check_("faux symbole detecte", "loadExerciseSet" in r and not r["loadExerciseSet"]["known"])
-    check_("symbole reel reconnu", "TrainingViewModel" not in r)
+    r = {x["name"]: x for x in check("appelle `loadSoundfontToSlot` puis MixerViewModel", syms)}
+    check_("faux symbole detecte", "loadSoundfontToSlot" in r and not r["loadSoundfontToSlot"]["known"])
+    check_("suggestion propose le vrai nom",
+           r["loadSoundfontToSlot"]["suggestion"] == "loadSoundFontForSlot")
+    check_("symbole reel reconnu", "MixerViewModel" not in r)
     check_("mot de plateforme ignore", not extract("Android Compose Gradle WebP MIDI"))
     check_("glossaire non vide", len(glossary(fam)) > 0)
     print("selftest domain_model : %d/%d ok" % (ok, ok + fail))

@@ -1,5 +1,6 @@
 ---
 name: engineering-method-footguns
+triggers: method engineering footguns footgun shared traps bottom handles debugging read first logs experiment discriminating
 description: "Debugging-method traps: run the discriminating experiment first, read build logs bottom-up, treat an empty actual as unwritten, audit shared handles before removing a feature, read commit history critically. Use when a fix is not converging."
 ---
 

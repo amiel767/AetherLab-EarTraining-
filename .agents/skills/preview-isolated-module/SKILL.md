@@ -1,5 +1,6 @@
 ---
 name: preview-isolated-module
+triggers: module preview isolated robolectric shot emulator branch page commits over compiled captured hands interactive
 description: This skill should be used when the user asks to "compile the new PR", "capture the new commits", "preview a module", "show a preview in the economical format", "build an emulator visualization", or hands over a PR/branch that ships an isolated Android module (like keyboard-mapping-lab) that must be compiled, captured, and delivered as an interactive page. Also use for "keyboard-mapping-lab-preview" and any "preview" of a standalone Compose screen.
 ---
 
@@ -23,10 +24,10 @@ HTML page that emulates the screen** — all in the economical delivery format
 ## Step 1 — Locate the module and its PR
 
 ```bash
-cd /workspace/project/<depot>
+cd /workspace/project/NewKeys-
 git fetch origin --prune
 # list PRs; the head ref names the module branch
-curl -s "https://api.github.com/repos/amiel767/AetherLab-EarTraining-/pulls?state=open" \
+curl -s "https://api.github.com/repos/amiel767/NewKeys-/pulls?state=open" \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
   | python3 -c "import sys,json;[print(p['number'],p['title'],p['head']['ref']) for p in json.load(sys.stdin)]"
 ```
@@ -93,7 +94,7 @@ Write a capture test under
 
 ```bash
 ./gradlew -p keyboard-mapping-lab :app:recordRoborazziDebug \
-  --tests "com.eartraining.<module>.<Module>CaptureTest" \
+  --tests "com.aetherkeys.keyboardmappinglab.KeyboardMappingCaptureTest" \
   --no-daemon --max-workers=2
 ```
 

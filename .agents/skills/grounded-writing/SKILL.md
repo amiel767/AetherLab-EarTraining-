@@ -1,5 +1,6 @@
 ---
 name: grounded-writing
+triggers: writing grounded publish under public internal including text replies draft explicit documentation replie send
 description: Use when drafting or reviewing public developer documentation, other text the user will publish or send, or a user-owned draft under an explicit editorial review, including review comments, replies, and internal technical reports.
 ---
 
