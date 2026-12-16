@@ -70,7 +70,7 @@ fun JourneyChapterSection(
     val colors = EarTheme.colors
     val chapterStart = chapter.levels.first().index
     val completedInChapter = (completedCount - chapterStart).coerceIn(0, chapter.levels.size)
-    val unlocked = completedCount >= chapterStart
+    val unlocked = chapter.available && completedCount >= chapterStart
     val bannerColor = if (unlocked) lerp(accent, colors.bgCanvasBottom, 0.28f) else colors.surface2
     val bannerInset = lerp(bannerColor, colors.bgCanvasBottom, 0.28f)
     val bannerText = when {
@@ -137,7 +137,7 @@ fun JourneyChapterSection(
                     modifier = if (chapter.index == 0) Modifier.testTag("journey_progress") else Modifier,
                 ) {
                     Text(
-                        "$completedInChapter/${chapter.levels.size}",
+                        if (chapter.available) "$completedInChapter/${chapter.levels.size}" else "SOON",
                         style = EarTheme.typography.monoBadge.copy(fontSize = 11.sp),
                         color = bannerText.copy(alpha = 0.9f),
                     )
@@ -200,8 +200,8 @@ fun JourneyChapterSection(
 
             Column(Modifier.fillMaxWidth()) {
                 chapter.levels.forEachIndexed { index, level ->
-                    val current = level.index == currentIndex
-                    val completed = level.index < completedCount
+                    val current = chapter.available && level.index == currentIndex
+                    val completed = chapter.available && level.index < completedCount
                     val rowHeight = rowHeights[index]
                     val xOffset = maxWidth * nodeX[index % nodeX.size]
 
@@ -215,6 +215,7 @@ fun JourneyChapterSection(
                             level = level,
                             completed = completed,
                             current = current,
+                            available = chapter.available,
                             accent = accent,
                             onClick = { onLevelClick(level) },
                             modifier = Modifier.offset(x = xOffset),
@@ -240,6 +241,7 @@ private fun JourneyNode(
     level: JourneyLevel,
     completed: Boolean,
     current: Boolean,
+    available: Boolean,
     accent: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -258,21 +260,25 @@ private fun JourneyNode(
         )
         value
     }
-    val isBoss = level.kind == JourneyLevelKind.Boss
+    val isBossKind = level.kind == JourneyLevelKind.Boss
+    val isBoss = available && isBossKind && (completed || current)
     val faceSize = if (current) 80.dp else 72.dp
     val lip = if (current) 9.dp else 7.dp
     val outerSize = if (current) 94.dp else 84.dp
     val faceColor = when {
+        !available -> colors.surface3
         completed || current -> accent
         isBoss -> colors.accentAmber
         else -> colors.surface3
     }
     val lipColor = when {
+        !available -> colors.bgCanvasBottom
         completed || current -> lerp(accent, colors.bgCanvasBottom, 0.58f)
         isBoss -> lerp(colors.accentAmber, colors.bgCanvasBottom, 0.58f)
         else -> colors.bgCanvasBottom
     }
     val outline = when {
+        !available -> colors.hairline
         completed || current -> lerp(accent, colors.bgCanvasBottom, 0.38f)
         isBoss -> lerp(colors.accentAmber, colors.bgCanvasBottom, 0.34f)
         else -> colors.hairline
@@ -280,7 +286,7 @@ private fun JourneyNode(
     val glyph = when {
         completed -> "✓"
         current -> "★"
-        isBoss -> "♛"
+        isBossKind -> "♛"
         else -> listOf("♪", "♫", "♬", "♩", "♛")[level.index % 5]
     }
     val glyphColor = when {
@@ -289,6 +295,7 @@ private fun JourneyNode(
         else -> colors.textMuted.copy(alpha = 0.72f)
     }
     val state = when {
+        !available -> "coming soon"
         completed -> "completed"
         current -> "current"
         else -> "locked"

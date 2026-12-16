@@ -35,7 +35,10 @@ class HomeTrainingCaptureTest {
     fun homeMapOpensLevelSheetAndTraining() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { audioEngine })
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()
@@ -89,7 +92,10 @@ class HomeTrainingCaptureTest {
     fun homeScrollsThroughChapters() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { audioEngine })
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()
@@ -109,7 +115,10 @@ class HomeTrainingCaptureTest {
     fun fiveCorrectAnswersShowResultAndHomeSummary() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { audioEngine })
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()
@@ -141,7 +150,10 @@ class HomeTrainingCaptureTest {
     fun practiceStartsSessionAndExploresTools() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { audioEngine })
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()

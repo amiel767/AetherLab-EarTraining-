@@ -29,7 +29,10 @@ class BottomBarCaptureTest {
     fun fourTabsRenderAndNavigate() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { TestAudioEngine() })
+                AppShell(
+                    audioEngineFactory = { TestAudioEngine() },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()
@@ -74,7 +77,10 @@ class BottomBarCaptureTest {
     fun fourTabsFitAt360dp() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { TestAudioEngine() })
+                AppShell(
+                    audioEngineFactory = { TestAudioEngine() },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()

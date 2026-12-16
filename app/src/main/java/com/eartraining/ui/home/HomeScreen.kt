@@ -60,8 +60,9 @@ fun HomeScreen(
     }
 
     val completedCount = progress.completedLessons.coerceIn(0, journeyLevels.size)
-    val currentIndex = if (completedCount >= journeyLevels.size) -1 else completedCount
-    val nextLevel = journeyLevels.getOrNull(currentIndex) ?: journeyLevels.last()
+    val currentIndex = journeyLevels
+        .firstOrNull { it.available && it.index >= completedCount }
+        ?.index ?: -1
 
     Box(
         modifier = modifier
@@ -157,8 +158,8 @@ fun HomeScreen(
         }
 
         selectedLevel?.let { level ->
-            val completed = level.index < completedCount
-            val unlocked = completed || level.index == currentIndex
+            val completed = level.available && level.index < completedCount
+            val unlocked = level.available && (completed || level.index == currentIndex)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -208,18 +209,26 @@ fun HomeScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     StatPill(R.drawable.ic_target, "${level.exerciseCount}", colors.accentTeal, "${level.exerciseCount} exercises")
                     StatPill(
-                        if (completed) R.drawable.ic_check else if (unlocked) R.drawable.ic_bolt else R.drawable.ic_lock,
                         when {
+                            !level.available -> R.drawable.ic_lock
+                            completed -> R.drawable.ic_check
+                            unlocked -> R.drawable.ic_bolt
+                            else -> R.drawable.ic_lock
+                        },
+                        when {
+                            !level.available -> "Soon"
                             completed -> "Done"
                             unlocked -> "Ready"
                             else -> "Locked"
                         },
                         when {
+                            !level.available -> colors.textMuted
                             completed -> colors.accentSage
                             unlocked -> colors.accentAmber
                             else -> colors.textMuted
                         },
                         when {
+                            !level.available -> "Coming soon"
                             completed -> "Completed"
                             unlocked -> "Ready"
                             else -> "Locked"
@@ -229,6 +238,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(spacing.md))
                 ChunkyButton(
                     label = when {
+                        !level.available -> "Soon"
                         completed -> "Replay"
                         unlocked -> "Play"
                         else -> "Locked"

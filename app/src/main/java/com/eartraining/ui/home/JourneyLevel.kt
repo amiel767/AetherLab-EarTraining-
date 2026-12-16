@@ -9,6 +9,7 @@ data class JourneyLevel(
     val detail: String,
     val kind: JourneyLevelKind = JourneyLevelKind.Lesson,
     val exerciseCount: Int = 5,
+    val available: Boolean = true,
 )
 
 data class JourneyChapter(
@@ -16,6 +17,7 @@ data class JourneyChapter(
     val section: String,
     val title: String,
     val levels: List<JourneyLevel>,
+    val available: Boolean = true,
 )
 
 private val intervalWorld = listOf(
@@ -27,25 +29,25 @@ private val intervalWorld = listOf(
 )
 
 private val chordGarden = listOf(
-    JourneyLevel(5, "Major", "Major colours", "Root · third · fifth", exerciseCount = 5),
-    JourneyLevel(6, "Minor", "Minor colours", "Root · flat third · fifth", exerciseCount = 4),
-    JourneyLevel(7, "Suspend", "Suspended", "Second or fourth instead of third", exerciseCount = 3),
-    JourneyLevel(8, "Invert", "Turn it over", "Same notes, new bass", exerciseCount = 4),
-    JourneyLevel(9, "Boss", "Chord checkpoint", "Five chords, no hints", JourneyLevelKind.Boss, exerciseCount = 5),
+    JourneyLevel(5, "Major", "Major colours", "Root · third · fifth", exerciseCount = 5, available = false),
+    JourneyLevel(6, "Minor", "Minor colours", "Root · flat third · fifth", exerciseCount = 4, available = false),
+    JourneyLevel(7, "Suspend", "Suspended", "Second or fourth instead of third", exerciseCount = 3, available = false),
+    JourneyLevel(8, "Invert", "Turn it over", "Same notes, new bass", exerciseCount = 4, available = false),
+    JourneyLevel(9, "Boss", "Chord checkpoint", "Five chords, no hints", JourneyLevelKind.Boss, exerciseCount = 5, available = false),
 )
 
 private val scaleForest = listOf(
-    JourneyLevel(10, "Major scale", "Seven steps", "Whole · whole · half · whole · whole · whole", exerciseCount = 4),
-    JourneyLevel(11, "Minor scale", "A darker colour", "Natural minor, then harmonic", exerciseCount = 4),
-    JourneyLevel(12, "Modes", "Same notes, new home", "Dorian · Phrygian · Lydian", exerciseCount = 3),
-    JourneyLevel(13, "Cadence", "Hear the ending", "Authentic · plagal · deceptive", exerciseCount = 4),
-    JourneyLevel(14, "Boss", "Scale checkpoint", "Five scales, no hints", JourneyLevelKind.Boss, exerciseCount = 5),
+    JourneyLevel(10, "Major scale", "Seven steps", "Whole · whole · half · whole · whole · whole", exerciseCount = 4, available = false),
+    JourneyLevel(11, "Minor scale", "A darker colour", "Natural minor, then harmonic", exerciseCount = 4, available = false),
+    JourneyLevel(12, "Modes", "Same notes, new home", "Dorian · Phrygian · Lydian", exerciseCount = 3, available = false),
+    JourneyLevel(13, "Cadence", "Hear the ending", "Authentic · plagal · deceptive", exerciseCount = 4, available = false),
+    JourneyLevel(14, "Boss", "Scale checkpoint", "Five scales, no hints", JourneyLevelKind.Boss, exerciseCount = 5, available = false),
 )
 
 val journeyChapters = listOf(
     JourneyChapter(0, "UNIT 1", "Interval World", intervalWorld),
-    JourneyChapter(1, "UNIT 2", "Chord Garden", chordGarden),
-    JourneyChapter(2, "UNIT 3", "Scale Forest", scaleForest),
+    JourneyChapter(1, "UNIT 2", "Chord Garden", chordGarden, available = false),
+    JourneyChapter(2, "UNIT 3", "Scale Forest", scaleForest, available = false),
 )
 
 val journeyLevels = journeyChapters.flatMap { it.levels }

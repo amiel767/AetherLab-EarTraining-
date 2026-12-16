@@ -3,6 +3,7 @@ package com.eartraining.domain
 enum class SessionMode(val label: String) {
     Lesson("Lesson"),
     Practice("Practice"),
+    Assessment("Checkpoint"),
 }
 
 data class PracticeConfig(

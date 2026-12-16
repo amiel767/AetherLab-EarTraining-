@@ -33,27 +33,60 @@ class MusicMapTest {
     }
 
     @Test
+    fun newPlayerStartsWithNoFakeProgress() {
+        val progress = GameProgress()
+        assertEquals(0, progress.xp)
+        assertEquals(0, progress.streak)
+        assertEquals(0, progress.completedLessons)
+        assertEquals(1, progress.level)
+    }
+
+    @Test
     fun perfectSessionAdvancesProgress() {
-        val next = GameProgress().afterSession(correct = 5, total = 5)
-        assertEquals(185, next.xp)
-        assertEquals(95, next.dailyXp)
-        assertEquals(4, next.streak)
-        assertEquals(3, next.completedLessons)
+        val next = GameProgress().afterSession(correct = 5, total = 5, todayEpochDay = 100)
+        assertEquals(65, next.xp)
+        assertEquals(65, next.dailyXp)
+        assertEquals(1, next.streak)
+        assertEquals(1, next.completedLessons)
+        assertEquals(1, next.level)
     }
 
     @Test
     fun practiceSessionDoesNotAdvanceTheJourney() {
-        val next = GameProgress().afterSession(correct = 5, total = 5, advanceLesson = false)
-        assertEquals(185, next.xp)
-        assertEquals(2, next.completedLessons)
+        val next = GameProgress().afterSession(
+            correct = 5,
+            total = 5,
+            advanceLesson = false,
+            todayEpochDay = 100,
+        )
+        assertEquals(65, next.xp)
+        assertEquals(0, next.completedLessons)
     }
 
     @Test
     fun imperfectSessionStillAdvancesTheLesson() {
-        val next = GameProgress().afterSession(correct = 3, total = 5)
-        assertEquals(150, next.xp)
-        assertEquals(60, next.dailyXp)
-        assertEquals(4, next.streak)
-        assertEquals(3, next.completedLessons)
+        val next = GameProgress().afterSession(correct = 3, total = 5, todayEpochDay = 100)
+        assertEquals(30, next.xp)
+        assertEquals(30, next.dailyXp)
+        assertEquals(0, next.streak)
+        assertEquals(1, next.completedLessons)
+    }
+
+    @Test
+    fun secondSessionSameDayDoesNotFarmStreak() {
+        val first = GameProgress().afterSession(correct = 5, total = 5, todayEpochDay = 100)
+        val second = first.afterSession(correct = 5, total = 5, todayEpochDay = 100)
+        assertEquals(1, second.streak)
+        assertEquals(130, second.dailyXp)
+        assertEquals(2, second.completedLessons)
+        assertEquals(2, second.level)
+    }
+
+    @Test
+    fun newDayResetsDailyXpAndCanAdvanceStreak() {
+        val first = GameProgress().afterSession(correct = 5, total = 5, todayEpochDay = 100)
+        val second = first.afterSession(correct = 5, total = 5, todayEpochDay = 101)
+        assertEquals(2, second.streak)
+        assertEquals(65, second.dailyXp)
     }
 }

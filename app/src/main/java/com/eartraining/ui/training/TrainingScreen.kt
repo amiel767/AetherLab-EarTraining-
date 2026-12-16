@@ -85,6 +85,7 @@ fun TrainingScreen(
     title: String = "Feel the distance.",
     exitLabel: String = "Back to Home",
     eyebrow: String = "LESSON COMPLETE",
+    isAssessment: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
@@ -93,6 +94,9 @@ fun TrainingScreen(
     var isPlaying by remember { mutableStateOf(false) }
     var exerciseVisual by remember { mutableStateOf(ExerciseVisual.Circle) }
     var circleNotation by remember { mutableStateOf(CircleNotation.Nashville) }
+    var questionStartedAt by remember(state.index, state.questions) {
+        mutableStateOf(System.currentTimeMillis())
+    }
     val current = state.current
     val wrong = state.answers.count { !it.isCorrect }
     val hearts = (5 - wrong).coerceAtLeast(0)
@@ -126,6 +130,7 @@ fun TrainingScreen(
             onBackHome = onBackHome,
             exitLabel = exitLabel,
             eyebrow = eyebrow,
+            isAssessment = isAssessment,
             modifier = modifier,
         )
         return
@@ -290,7 +295,8 @@ fun TrainingScreen(
                         enabled = !answered,
                         onClick = {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onStateChange(state.select(interval))
+                            val latency = (System.currentTimeMillis() - questionStartedAt).coerceAtLeast(0)
+                            onStateChange(state.select(interval, latency))
                         },
                         modifier = Modifier.weight(1f),
                     )
@@ -580,6 +586,7 @@ private fun TrainingResult(
     onBackHome: () -> Unit,
     exitLabel: String,
     eyebrow: String,
+    isAssessment: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
@@ -609,8 +616,13 @@ private fun TrainingResult(
             },
         )
         Spacer(Modifier.height(4.dp))
+        Text(eyebrow, style = typography.monoBadge, color = colors.accentAmber)
         Text(
-            if (perfect) "Perfect!" else "Nice!",
+            when {
+                isAssessment -> "Checkpoint"
+                perfect -> "Perfect!"
+                else -> "Nice!"
+            },
             style = typography.titleLarge,
             color = if (perfect) colors.accentAmber else colors.textPrimary,
         )
@@ -625,6 +637,11 @@ private fun TrainingResult(
             ResultStat(R.drawable.ic_bolt, "+$earnedXp", colors.accentAmber, Modifier.weight(1f))
             ResultStat(R.drawable.ic_target, "${summary.percent}%", colors.accentSage, Modifier.weight(1f))
             ResultStat(R.drawable.ic_heart, "$hearts/5", colors.accentDanger, Modifier.weight(1f))
+        }
+
+        if (isAssessment) {
+            Spacer(Modifier.height(spacing.md))
+            AssessmentBreakdown(state.answers)
         }
 
         Spacer(Modifier.height(spacing.lg))
@@ -644,6 +661,66 @@ private fun TrainingResult(
             containerColor = colors.surface2,
             contentColor = colors.textPrimary,
         )
+    }
+}
+
+@Composable
+private fun AssessmentBreakdown(answers: List<TrainingAnswer>) {
+    val colors = EarTheme.colors
+    val spacing = EarTheme.spacing
+    val typography = EarTheme.typography
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .cardSurface(colors, RoundedCornerShape(20.dp))
+            .padding(spacing.md)
+            .testTag("checkpoint_breakdown"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("BY INTERVAL", style = typography.monoBadge, color = colors.accentAmber)
+            Spacer(Modifier.weight(1f))
+            Text("${answers.count { it.isCorrect }}/${answers.size}", style = typography.monoBadge, color = colors.textMuted)
+        }
+        Spacer(Modifier.height(spacing.xs))
+        Interval.entries.forEach { interval ->
+            val scoped = answers.filter { it.correctInterval == interval }
+            if (scoped.isEmpty()) return@forEach
+            val correct = scoped.count { it.isCorrect }
+            val fraction = correct.toFloat() / scoped.size
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IntervalGlyph(
+                    semitones = interval.semitones,
+                    color = colors.accentBlue,
+                    modifier = Modifier.width(36.dp).height(14.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(interval.shortName, style = typography.monoBadge, color = colors.textSecondary)
+                Spacer(Modifier.width(10.dp))
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(7.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(colors.surface3),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(fraction)
+                            .height(7.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(if (fraction >= 0.8f) colors.accentSage else colors.accentAmber),
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                Text("$correct/${scoped.size}", style = typography.monoBadge, color = colors.textPrimary)
+            }
+        }
     }
 }
 

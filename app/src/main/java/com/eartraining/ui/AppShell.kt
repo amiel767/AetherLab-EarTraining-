@@ -20,10 +20,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eartraining.audio.AndroidAudioEngine
 import com.eartraining.audio.AudioEngine
+import com.eartraining.data.AndroidProgressStore
+import com.eartraining.data.ProgressSnapshot
+import com.eartraining.data.ProgressStore
+import com.eartraining.domain.EarProfile
+import com.eartraining.domain.EvidenceEvent
 import com.eartraining.domain.GameProgress
 import com.eartraining.domain.PracticeConfig
 import com.eartraining.domain.SessionMode
@@ -32,6 +38,7 @@ import com.eartraining.domain.SessionSummary
 import com.eartraining.domain.TrainingState
 import com.eartraining.ui.home.HomeScreen
 import com.eartraining.ui.home.JourneyLevel
+import com.eartraining.ui.home.JourneyLevelKind
 import com.eartraining.ui.navigation.AppTab
 import com.eartraining.ui.navigation.ToggleBottomBar
 import com.eartraining.ui.navigation.ToggleTabItem
@@ -46,7 +53,13 @@ import com.eartraining.ui.training.TrainingScreen
 fun AppShell(
     modifier: Modifier = Modifier,
     audioEngineFactory: () -> AudioEngine = { AndroidAudioEngine() },
+    progressStore: ProgressStore? = null,
 ) {
+    val context = LocalContext.current
+    val store = progressStore ?: remember {
+        AndroidProgressStore(context.applicationContext)
+    }
+    val initial = remember(store) { store.load() }
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.Home) }
     var trainingOpen by remember { mutableStateOf(false) }
     var homeSheetOpen by remember { mutableStateOf(false) }
@@ -55,9 +68,10 @@ fun AppShell(
     var sessionMode by remember { mutableStateOf(SessionMode.Lesson) }
     var sessionTitle by remember { mutableStateOf("Feel the distance.") }
     var practiceConfig by remember { mutableStateOf(PracticeConfig()) }
-    var progress by remember { mutableStateOf(GameProgress()) }
-    var history by remember { mutableStateOf(emptyList<SessionRecord>()) }
-    var lastSession by remember { mutableStateOf<SessionSummary?>(null) }
+    var progress by remember { mutableStateOf(initial.progress) }
+    var history by remember { mutableStateOf(initial.history) }
+    var lastSession by remember { mutableStateOf(initial.lastSession) }
+    var earProfile by remember { mutableStateOf(initial.earProfile) }
     val audioEngine = remember { audioEngineFactory() }
     val spacing = EarTheme.spacing
     val colors = EarTheme.colors
@@ -70,8 +84,23 @@ fun AppShell(
         )
     }
 
+    fun persist() {
+        store.save(
+            ProgressSnapshot(
+                progress = progress,
+                history = history,
+                lastSession = lastSession,
+                earProfile = earProfile,
+            )
+        )
+    }
+
     fun openLesson(level: JourneyLevel) {
-        sessionMode = SessionMode.Lesson
+        sessionMode = if (level.kind == JourneyLevelKind.Boss) {
+            SessionMode.Assessment
+        } else {
+            SessionMode.Lesson
+        }
         sessionTitle = level.skill
         practiceConfig = PracticeConfig(title = level.skill)
         trainingState = TrainingState.new(
@@ -106,8 +135,9 @@ fun AppShell(
         progress = progress.afterSession(
             correct = summary.correct,
             total = summary.total,
-            advanceLesson = sessionMode == SessionMode.Lesson,
+            advanceLesson = sessionMode != SessionMode.Practice,
         )
+        persist()
     }
 
     DisposableEffect(audioEngine) {
@@ -152,7 +182,25 @@ fun AppShell(
                 TrainingScreen(
                     state = trainingState,
                     audioEngine = audioEngine,
-                    onStateChange = { trainingState = it },
+                    onStateChange = { next ->
+                        val gainedAnswer = next.answers.size > trainingState.answers.size
+                        trainingState = next
+                        if (gainedAnswer) {
+                            val answer = next.answers.last()
+                            val question = next.questions[next.answers.lastIndex]
+                            earProfile = earProfile.record(
+                                EvidenceEvent(
+                                    skill = question.exercise.interval.name,
+                                    selected = answer.selected.name,
+                                    correct = answer.isCorrect,
+                                    direction = question.exercise.direction.name,
+                                    timbre = question.exercise.timbre.name,
+                                    latencyMs = answer.latencyMs,
+                                )
+                            )
+                            persist()
+                        }
+                    },
                     onFinished = ::finishSession,
                     onAgain = {
                         trainingState = TrainingState.new(
@@ -164,11 +212,16 @@ fun AppShell(
                     },
                     onBackHome = {
                         trainingOpen = false
-                        selectedTab = if (sessionMode == SessionMode.Lesson) AppTab.Home else AppTab.Practice
+                        selectedTab = if (sessionMode == SessionMode.Practice) AppTab.Practice else AppTab.Home
                     },
                     title = sessionTitle,
-                    exitLabel = if (sessionMode == SessionMode.Lesson) "Back to map" else "Back to practice",
-                    eyebrow = if (sessionMode == SessionMode.Lesson) "LESSON COMPLETE" else "PRACTICE COMPLETE",
+                    exitLabel = if (sessionMode == SessionMode.Practice) "Back to practice" else "Back to map",
+                    eyebrow = when (sessionMode) {
+                        SessionMode.Practice -> "PRACTICE COMPLETE"
+                        SessionMode.Assessment -> "UNIT CHECKPOINT"
+                        SessionMode.Lesson -> "LESSON COMPLETE"
+                    },
+                    isAssessment = sessionMode == SessionMode.Assessment,
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
@@ -191,18 +244,24 @@ fun AppShell(
                     AppTab.Progress -> ProgressScreen(
                         progress = progress,
                         history = history,
+                        earProfile = earProfile,
                         onTrainFocus = { selectedTab = AppTab.Practice },
                         modifier = Modifier.fillMaxSize(),
                     )
 
                     AppTab.Profile -> ProfileScreen(
                         progress = progress,
-                        onDailyGoalChange = { progress = progress.copy(dailyGoal = it) },
+                        onDailyGoalChange = {
+                            progress = progress.copy(dailyGoal = it)
+                            persist()
+                        },
                         onReset = {
                             progress = GameProgress()
                             history = emptyList()
                             lastSession = null
+                            earProfile = EarProfile()
                             trainingState = TrainingState.new(System.nanoTime())
+                            store.clear()
                             selectedTab = AppTab.Home
                         },
                         onTestTone = { audioEngine.playNote(69) },

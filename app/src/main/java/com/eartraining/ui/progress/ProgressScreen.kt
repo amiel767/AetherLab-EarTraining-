@@ -35,9 +35,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.eartraining.R
+import com.eartraining.domain.EarProfile
 import com.eartraining.domain.GameProgress
 import com.eartraining.domain.Interval
 import com.eartraining.domain.SessionRecord
+import com.eartraining.domain.SkillState
 import com.eartraining.ui.components.ChunkyButton
 import com.eartraining.ui.components.AccuracyRing
 import com.eartraining.ui.components.DailyGoalRing
@@ -62,6 +64,9 @@ private data class IntervalMastery(
     val interval: Interval,
     val correct: Int,
     val total: Int,
+    val state: SkillState,
+    val averageLatencyMs: Long,
+    val confusions: Map<String, Int>,
 ) {
     val accuracy: Int get() = if (total == 0) 0 else (correct * 100) / total
 }
@@ -70,6 +75,7 @@ private data class IntervalMastery(
 fun ProgressScreen(
     progress: GameProgress,
     history: List<SessionRecord>,
+    earProfile: EarProfile,
     onTrainFocus: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -78,15 +84,22 @@ fun ProgressScreen(
     val typography = EarTheme.typography
     var section by rememberSaveable { mutableStateOf(ProgressSection.Overview) }
 
-    val answers = remember(history) { history.flatMap { it.answers } }
-    val correct = answers.count { it.isCorrect }
-    val accuracy = if (answers.isEmpty()) 0 else (correct * 100) / answers.size
-    val mastery = remember(history) {
+    val mastery = remember(earProfile) {
         Interval.entries.map { interval ->
-            val scoped = answers.filter { it.correctInterval == interval }
-            IntervalMastery(interval, scoped.count { it.isCorrect }, scoped.size)
+            val stat = earProfile.stat(interval)
+            IntervalMastery(
+                interval = interval,
+                correct = stat.correct,
+                total = stat.attempts,
+                state = stat.state,
+                averageLatencyMs = stat.averageLatencyMs,
+                confusions = stat.confusions,
+            )
         }
     }
+    val correct = mastery.sumOf { it.correct }
+    val total = mastery.sumOf { it.total }
+    val accuracy = if (total == 0) 0 else (correct * 100) / total
     val weakest = mastery.filter { it.total > 0 }.minByOrNull { it.accuracy }
 
     Column(
@@ -210,45 +223,45 @@ private fun OverviewSection(
                 Spacer(Modifier.height(6.dp))
                 StatPill(
                     R.drawable.ic_check,
-                    "${history.sumOf { it.correct }}/${history.sumOf { it.total }}",
+                    "${mastery.sumOf { it.correct }}/${mastery.sumOf { it.total }}",
                     colors.accentSage,
                     "Correct answers",
                 )
             }
         }
         Spacer(Modifier.height(spacing.sm))
+        Text("LAST 7", style = typography.monoBadge, color = colors.textMuted)
+        Spacer(Modifier.height(4.dp))
         Row(
             modifier = Modifier.fillMaxWidth().height(64.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
-            if (history.isEmpty()) {
-                repeat(7) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .height(10.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(colors.surface3),
-                    )
+            val recent = history.takeLast(7)
+            repeat(7 - recent.size) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .height(10.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(colors.surface3),
+                )
+            }
+            recent.forEach { record ->
+                val barColor = when {
+                    record.percent >= 80 -> colors.accentSage
+                    record.percent >= 50 -> colors.accentAmber
+                    else -> colors.accentDanger
                 }
-            } else {
-                history.takeLast(7).forEach { record ->
-                    val barColor = when {
-                        record.percent >= 80 -> colors.accentSage
-                        record.percent >= 50 -> colors.accentAmber
-                        else -> colors.accentDanger
-                    }
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .height((10 + record.percent * 0.48f).dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(barColor),
-                    )
-                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .height((10 + record.percent * 0.48f).dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(barColor),
+                )
             }
         }
     }
@@ -309,32 +322,44 @@ private fun SkillsSection(mastery: List<IntervalMastery>) {
         Spacer(Modifier.height(spacing.xs))
         mastery.forEach { item ->
             Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IntervalGlyph(
                     semitones = item.interval.semitones,
-                    color = colors.accentBlue,
-                    modifier = Modifier.width(44.dp).height(16.dp),
+                    color = if (item.state == SkillState.NotAssessed) colors.textMuted else colors.accentBlue,
+                    modifier = Modifier.width(40.dp).height(15.dp),
                 )
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(9.dp))
                 Column(Modifier.weight(1f)) {
                     Text(item.interval.displayName, style = typography.titleMedium, color = colors.textPrimary)
-                    Spacer(Modifier.height(5.dp))
-                    AccuracyBar(item.accuracy / 100f, colors.accentBlue)
+                    Spacer(Modifier.height(4.dp))
+                    AccuracyBar(
+                        fraction = item.accuracy / 100f,
+                        color = when (item.state) {
+                            SkillState.Stable -> colors.accentSage
+                            SkillState.Fragile -> colors.accentDanger
+                            SkillState.Learning -> colors.accentAmber
+                            SkillState.NotAssessed -> colors.textMuted
+                        },
+                    )
+                    if (item.state == SkillState.Fragile || item.state == SkillState.Learning) {
+                        confusionLabel(item.confusions)?.let { label ->
+                            Spacer(Modifier.height(4.dp))
+                            Text(label, style = typography.labelSmall, color = colors.accentDanger)
+                        }
+                    }
                 }
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    if (item.total == 0) "—" else "${item.accuracy}%",
-                    style = typography.monoBadge,
-                    color = if (item.total == 0) colors.textMuted else colors.textPrimary,
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    "${item.correct}/${item.total}",
-                    style = typography.monoBadge,
-                    color = colors.textMuted,
-                )
+                Spacer(Modifier.width(10.dp))
+                Column(horizontalAlignment = Alignment.End) {
+                    SkillStateChip(item.state)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        if (item.total == 0) "0/0" else "${item.correct}/${item.total}",
+                        style = typography.monoBadge,
+                        color = colors.textMuted,
+                    )
+                }
             }
         }
     }
@@ -357,6 +382,8 @@ private fun HistorySection(history: List<SessionRecord>, onTrainFocus: () -> Uni
             WorldGlyph(R.drawable.ic_clock, colors.accentAmber)
             Spacer(Modifier.height(6.dp))
             Text("No runs", style = typography.titleLarge, color = colors.textPrimary)
+            Spacer(Modifier.height(4.dp))
+            Text("Five answers start your Ear Profile.", style = typography.bodyMedium, color = colors.textSecondary)
             Spacer(Modifier.height(spacing.sm))
             ChunkyButton(
                 label = "Start",
@@ -401,6 +428,31 @@ private fun HistorySection(history: List<SessionRecord>, onTrainFocus: () -> Uni
                 )
             }
         }
+    }
+}
+
+private fun confusionLabel(confusions: Map<String, Int>): String? {
+    val top = confusions.maxByOrNull { it.value } ?: return null
+    val interval = runCatching { Interval.valueOf(top.key) }.getOrNull() ?: return null
+    return "↔ ${interval.shortName} ×${top.value}"
+}
+
+@Composable
+private fun SkillStateChip(state: SkillState) {
+    val colors = EarTheme.colors
+    val color = when (state) {
+        SkillState.Stable -> colors.accentSage
+        SkillState.Fragile -> colors.accentDanger
+        SkillState.Learning -> colors.accentAmber
+        SkillState.NotAssessed -> colors.textMuted
+    }
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(color.copy(alpha = 0.14f))
+            .padding(horizontal = 7.dp, vertical = 3.dp),
+    ) {
+        Text(state.label, style = EarTheme.typography.monoBadge, color = color)
     }
 }
 

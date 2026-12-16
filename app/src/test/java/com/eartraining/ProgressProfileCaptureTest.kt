@@ -3,9 +3,12 @@ package com.eartraining
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import com.eartraining.data.ProgressSnapshot
+import com.eartraining.domain.SessionSummary
 import com.eartraining.ui.AppShell
 import com.eartraining.ui.theme.EarTrainingTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -31,7 +34,17 @@ class ProgressProfileCaptureTest {
     fun progressSectionsAndFocusLink() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { audioEngine })
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(
+                        ProgressSnapshot(
+                            progress = demoSnapshot().progress,
+                            history = demoHistory(),
+                            lastSession = SessionSummary(3, 5),
+                            earProfile = demoEarProfile(),
+                        )
+                    ),
+                )
             }
         }
         composeTestRule.waitForIdle()
@@ -48,8 +61,29 @@ class ProgressProfileCaptureTest {
 
         composeTestRule.onNodeWithTag("progress_tab_history").performClick()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("progress_empty").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Interval distance").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_history.png")
+    }
+
+    @Test
+    fun emptyHistoryOffersStart() {
+        composeTestRule.setContent {
+            EarTrainingTheme {
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(),
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("tab_Progress").performClick()
+        composeTestRule.mainClock.advanceTimeBy(600)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("progress_tab_history").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("progress_empty").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_history_empty.png")
 
         composeTestRule.onNodeWithTag("progress_start").performClick()
         composeTestRule.waitForIdle()
@@ -60,7 +94,10 @@ class ProgressProfileCaptureTest {
     fun profileSettingsAndReset() {
         composeTestRule.setContent {
             EarTrainingTheme {
-                AppShell(audioEngineFactory = { audioEngine })
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
             }
         }
         composeTestRule.waitForIdle()

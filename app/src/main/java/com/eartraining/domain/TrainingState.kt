@@ -9,6 +9,7 @@ data class TrainingAnswer(
     val selected: Interval,
     val correctInterval: Interval,
     val isCorrect: Boolean,
+    val latencyMs: Long = 0,
 )
 
 data class TrainingState(
@@ -23,11 +24,11 @@ data class TrainingState(
     val isFinished: Boolean get() = index >= questions.size
     val isLastQuestion: Boolean get() = index == questions.lastIndex
 
-    fun select(interval: Interval): TrainingState {
+    fun select(interval: Interval, latencyMs: Long = 0): TrainingState {
         val question = current ?: return this
         if (answer != null) return this
         val isCorrect = interval == question.exercise.interval
-        val nextAnswer = TrainingAnswer(interval, question.exercise.interval, isCorrect)
+        val nextAnswer = TrainingAnswer(interval, question.exercise.interval, isCorrect, latencyMs)
         return copy(
             answer = nextAnswer,
             correct = correct + if (isCorrect) 1 else 0,
