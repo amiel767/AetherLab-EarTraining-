@@ -83,8 +83,6 @@ fun PracticeScreen(
                 .padding(horizontal = spacing.lg, vertical = spacing.sm)
                 .testTag("practice_screen"),
         ) {
-            Text("WORKOUT", style = typography.monoBadge, color = colors.accentTeal)
-            Spacer(Modifier.height(2.dp))
             Text("Pick a run.", style = typography.displayLarge, color = colors.textPrimary)
 
             Spacer(Modifier.height(spacing.md))
@@ -121,7 +119,7 @@ fun PracticeScreen(
             }
 
             Spacer(Modifier.height(spacing.md))
-            SectionLabel("BUILD A SESSION")
+            SectionLabel("MODES")
             Spacer(Modifier.height(spacing.xs))
             Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
                 PracticeCard(
@@ -172,7 +170,7 @@ fun PracticeScreen(
             }
 
             Spacer(Modifier.height(spacing.md))
-            SectionLabel("TRAIN BY SKILL")
+            SectionLabel("SKILLS")
             Spacer(Modifier.height(spacing.xs))
             SkillRow("Intervals", R.drawable.ic_waves, true) { target = PracticeConfig() }
             SkillRow("Chords", R.drawable.ic_chord, false) {}
@@ -181,7 +179,7 @@ fun PracticeScreen(
             SkillRow("Context", R.drawable.ic_note, false) {}
 
             Spacer(Modifier.height(spacing.md))
-            SectionLabel("EXPLORE")
+            SectionLabel("MORE")
             Spacer(Modifier.height(spacing.xs))
             Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
                 ExploreCard(
@@ -427,8 +425,6 @@ private fun PracticeConfigSheet(
                     .background(colors.hairline),
             )
             Spacer(Modifier.height(spacing.md))
-            Text("CONFIGURE SESSION", style = typography.monoBadge, color = colors.accentAmber)
-            Spacer(Modifier.height(4.dp))
             Text(draft.title, style = typography.displayLarge, color = colors.textPrimary)
 
             Spacer(Modifier.height(spacing.sm))
