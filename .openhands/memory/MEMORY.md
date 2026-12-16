@@ -330,3 +330,11 @@ toute décision de conception.
   `origin/main`, non poussés).
 - Captures : page `https://work-1-odqcjpkfljdepxmq.prod-runtime.all-hands.dev/shots/`
   (serveur `python3 -m http.server 12000 --directory /workspace/dl/pub`).
+
+## Process gates (2026-12-16)
+- Ne jamais coder avant `session_start.sh` + `skill_hint.sh` + `skill_apply` +
+  `reflection_gate init` + `design_evidence init`. Le pré-commit les vérifie.
+- Texte visible de 1-2 phrases + un emoji avant chaque appel d'outil.
+- `design_evidence` scope `screen` = 8 skills, lookup, inspect, décision, UX,
+  modèle, 6 rôles (fallback accepté), verify avec capture.
+- Hook réel : `.git/hooks/pre-commit` -> `tools/skill_gate.py --commit`.
