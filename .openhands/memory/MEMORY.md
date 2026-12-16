@@ -307,3 +307,26 @@ toute décision de conception.
   ce total ; le sheet affiche « N exercises » et le training « 1/N ».
 - Tests : `JourneyLevelTest` verifie 3/4/5 et `HomeTrainingCaptureTest` verifie
   « 5 exercises » dans le sheet. 32 tests, 0 echec.
+
+## NewKeys + Game HUD (2026-12-16)
+- **NewKeys intégré** : triggers sur les 144 skills, `session_start.sh` (env +
+  plugins + pre-commit + `numpy`/`Pillow` si absents), `agents_restore.sh`,
+  `context_bench`, `real_bench`, `reflection_gate`, `design_evidence`,
+  `env_restore`. Deux skills ajoutés : `claude-code-porting`,
+  `deep-reflection-protocol`.
+- **GameKit** (`ui/components/GameKit.kt`) : `LevelOrb`, `StatPill`, `IconChip`,
+  `IntervalGlyph`, `EarRadar`, `AccuracyRing`, `StarRow`, `StarBurst`,
+  `PressTile`, `ComboRail`, `cardSurface`.
+- **Règle visuelle** : icône = sens, nombre = état ; une seule source de lumière
+  (halo bleu en haut + sheen `cardSurface`), pas de bordure 1 px.
+- **Moins de texte** : Practice dit `Pick a run.` puis `MODES` / `SKILLS` /
+  `MORE` ; plus de `WORKOUT` ni `CONFIGURE SESSION`. Training : `Feel the
+  distance`, chips d'icônes, rail de combo, feedback court.
+- **Piège pre-commit** : après une édition visuelle, relancer
+  `design_lookup.py`, ajouter un événement `lookup` frais, puis re-enregistrer
+  les `verify` (hash des captures) et les `inspect` (hash des sources). Le
+  `reflection_gate` hashe aussi chaque fichier de code.
+- Commits : `bd5dcf9`, `4367b9c`, `2a69780`, `8c508fb` (4 commits d'avance sur
+  `origin/main`, non poussés).
+- Captures : page `https://work-1-odqcjpkfljdepxmq.prod-runtime.all-hands.dev/shots/`
+  (serveur `python3 -m http.server 12000 --directory /workspace/dl/pub`).
