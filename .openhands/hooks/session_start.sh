@@ -17,6 +17,14 @@ if [ ! -x /workspace/jdk/current/bin/java ] || [ ! -x /workspace/android-sdk/pla
 fi
 [ -f /workspace/.ear_env ] && . /workspace/.ear_env 2>/dev/null || true
 
+# Outils Python de critique visuelle : numpy/Pillow manquent dans un sandbox neuf.
+# Installation silencieuse et idempotente, sans bloquer le demarrage.
+if ! python3 -c 'import numpy, PIL' >/dev/null 2>&1; then
+  python3 -m pip install --quiet --disable-pip-version-check numpy pillow >/dev/null 2>&1 \
+    || python3 -m pip install --user --quiet --disable-pip-version-check numpy pillow >/dev/null 2>&1 \
+    || true
+fi
+
 if [ -f "$dir/tools/agents_restore.sh" ]; then
   out=$(bash tools/agents_restore.sh 2>&1 | tail -3 | tr '\n' ' ')
 else
