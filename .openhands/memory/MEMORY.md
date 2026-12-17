@@ -338,3 +338,15 @@ toute décision de conception.
 - `design_evidence` scope `screen` = 8 skills, lookup, inspect, décision, UX,
   modèle, 6 rôles (fallback accepté), verify avec capture.
 - Hook réel : `.git/hooks/pre-commit` -> `tools/skill_gate.py --commit`.
+
+## Flat-glass UI pass (2026-12-17)
+- Le clavier 3D n'est plus dans une carte : il pose directement sur le canvas
+  dans Practice et Training. Les cartes sont `surface1` plat + sheen 3,5 % ;
+  `ChunkyButton` est plat avec scale 0,985 au press ; `JourneyNode` est un
+  disque plat ; la barre basse reste dans le flux avec un fade de 28 dp.
+- `PianoKeyboardTest` exige `-Proborazzi.test.record=true` : sans record, le
+  `captureRoboImage` ne force pas le draw, `hitPolys` reste vide et les clics
+  renvoient -1. Ce n'est pas une regression du clavier.
+- Unslop : `practice_harmony` 80 -> 65, `profile_v0` 80 -> 65, les autres
+  captures stables. Commit `0366f54`.
+- Page filtrée : `https://work-1-odqcjpkfljdepxmq.prod-runtime.all-hands.dev/shots/eartraining-flat-v1/`
