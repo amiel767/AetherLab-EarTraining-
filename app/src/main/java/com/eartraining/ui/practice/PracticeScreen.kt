@@ -205,9 +205,6 @@ fun PracticeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = spacing.xs)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(colors.surface1)
-                        .padding(spacing.md)
                         .testTag("practice_harmony"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -243,9 +240,6 @@ fun PracticeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = spacing.xs)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(colors.surface1)
-                        .padding(spacing.md)
                         .testTag("practice_keys"),
                 ) {
                     PianoKeyboard(
@@ -261,7 +255,7 @@ fun PracticeScreen(
                 null -> Unit
             }
 
-            Spacer(Modifier.height(spacing.xl))
+            Spacer(Modifier.height(120.dp))
         }
 
         target?.let { config ->

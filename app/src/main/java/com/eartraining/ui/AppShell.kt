@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -268,6 +269,22 @@ fun AppShell(
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
+            }
+            if (!trainingOpen && !homeSheetOpen && !practiceSheetOpen) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .height(28.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    colors.bgCanvas,
+                                ),
+                            )
+                        ),
+                )
             }
         }
 

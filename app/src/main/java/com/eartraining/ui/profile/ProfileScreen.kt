@@ -17,11 +17,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.Icon
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -95,12 +94,31 @@ fun ProfileScreen(
                 Text("Daily goal", style = typography.titleMedium, color = colors.textPrimary, modifier = Modifier.weight(1f))
                 Text("${progress.dailyGoal} XP", style = typography.monoBadge, color = colors.accentAmber)
             }
-            Slider(
-                value = progress.dailyGoal.toFloat(),
-                onValueChange = { onDailyGoalChange(it.roundToInt()) },
-                valueRange = 20f..120f,
-                modifier = Modifier.testTag("profile_daily_goal"),
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("profile_daily_goal"),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                listOf(30, 50, 70, 90, 110).forEach { goal ->
+                    val selected = progress.dailyGoal == goal
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(38.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(if (selected) colors.accentAmber else colors.surface2)
+                            .clickable { onDailyGoalChange(goal) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            "$goal",
+                            style = typography.monoBadge,
+                            color = if (selected) colors.onAccentAmber else colors.textSecondary,
+                        )
+                    }
+                }
+            }
         }
 
         Spacer(Modifier.height(spacing.sm))
@@ -225,7 +243,17 @@ private fun SettingToggle(
                 Text(subtitle, style = typography.bodyMedium, color = colors.textSecondary)
             }
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = colors.onAccentBlue,
+                checkedTrackColor = colors.accentBlue,
+                uncheckedThumbColor = colors.textMuted,
+                uncheckedTrackColor = colors.surface3,
+                uncheckedBorderColor = colors.hairline,
+            ),
+        )
     }
 }
 

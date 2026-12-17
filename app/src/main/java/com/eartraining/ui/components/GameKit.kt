@@ -61,18 +61,12 @@ fun Modifier.cardSurface(
     shape: RoundedCornerShape = RoundedCornerShape(24.dp),
 ): Modifier = this
     .clip(shape)
-    .background(
-        Brush.linearGradient(
-            colors = listOf(colors.surface2.copy(alpha = 0.92f), colors.surface1),
-            start = Offset.Zero,
-            end = Offset(0f, 1400f),
-        )
-    )
+    .background(colors.surface1)
     .drawBehind {
         drawRect(
             brush = Brush.verticalGradient(
-                colors = listOf(Color.White.copy(alpha = 0.05f), Color.Transparent),
-                endY = size.height * 0.38f,
+                colors = listOf(Color.White.copy(alpha = 0.035f), Color.Transparent),
+                endY = size.height * 0.34f,
             )
         )
     }

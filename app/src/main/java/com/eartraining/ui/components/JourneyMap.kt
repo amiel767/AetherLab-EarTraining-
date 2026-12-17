@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -81,39 +82,21 @@ fun JourneyChapterSection(
 
     Column(modifier = modifier.fillMaxWidth()) {
         val bannerShape = RoundedCornerShape(18.dp)
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(88.dp)
-                .shadow(
-                    elevation = 12.dp,
-                    shape = bannerShape,
-                    ambientColor = colors.bgCanvasBottom,
-                    spotColor = colors.bgCanvasBottom,
-                ),
-        ) {
-            // Duolingo-style extruded base: a darker lip sits under the card.
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .offset(y = 6.dp)
-                    .clip(bannerShape)
-                    .background(lerp(bannerColor, colors.bgCanvasBottom, 0.52f)),
-            )
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(bannerShape)
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                lerp(bannerColor, Color.White, 0.07f),
-                                bannerColor,
-                                lerp(bannerColor, colors.bgCanvasBottom, 0.18f),
-                            )
+                .clip(bannerShape)
+                .background(bannerColor)
+                .drawBehind {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color.White.copy(alpha = 0.04f), Color.Transparent),
+                            endY = size.height * 0.55f,
                         )
                     )
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                }
+                .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
@@ -156,7 +139,6 @@ fun JourneyChapterSection(
                     }
                 }
             }
-        }
 
         Spacer(Modifier.height(14.dp))
 
@@ -263,25 +245,12 @@ private fun JourneyNode(
     val isBossKind = level.kind == JourneyLevelKind.Boss
     val isBoss = available && isBossKind && (completed || current)
     val faceSize = if (current) 80.dp else 72.dp
-    val lip = if (current) 9.dp else 7.dp
     val outerSize = if (current) 94.dp else 84.dp
     val faceColor = when {
         !available -> colors.surface3
         completed || current -> accent
         isBoss -> colors.accentAmber
         else -> colors.surface3
-    }
-    val lipColor = when {
-        !available -> colors.bgCanvasBottom
-        completed || current -> lerp(accent, colors.bgCanvasBottom, 0.58f)
-        isBoss -> lerp(colors.accentAmber, colors.bgCanvasBottom, 0.58f)
-        else -> colors.bgCanvasBottom
-    }
-    val outline = when {
-        !available -> colors.hairline
-        completed || current -> lerp(accent, colors.bgCanvasBottom, 0.38f)
-        isBoss -> lerp(colors.accentAmber, colors.bgCanvasBottom, 0.34f)
-        else -> colors.hairline
     }
     val glyph = when {
         completed -> "✓"
@@ -321,76 +290,29 @@ private fun JourneyNode(
             Canvas(Modifier.fillMaxSize()) {
                 val ringRadius = size.minDimension / 2f - 4.dp.toPx()
                 drawCircle(
-                    color = colors.textPrimary.copy(alpha = 0.14f),
-                    radius = ringRadius + 4.dp.toPx(),
-                    center = center,
-                )
-                drawCircle(
-                    color = colors.textPrimary.copy(alpha = 0.88f),
+                    color = colors.textPrimary.copy(alpha = 0.55f),
                     radius = ringRadius,
                     center = center,
-                    style = Stroke(width = 4.5.dp.toPx()),
+                    style = Stroke(width = 2.dp.toPx()),
                 )
             }
         }
 
         Box(
             modifier = Modifier
-                .size(width = faceSize, height = faceSize + lip)
+                .size(faceSize)
                 .shadow(
-                    elevation = if (current) 24.dp else 14.dp,
+                    elevation = if (current) 8.dp else 5.dp,
                     shape = CircleShape,
                     ambientColor = colors.bgCanvasBottom,
                     spotColor = colors.bgCanvasBottom,
-                ),
+                )
+                .clip(CircleShape)
+                .background(faceColor),
             contentAlignment = Alignment.Center,
         ) {
-            Canvas(Modifier.fillMaxSize()) {
-                val diameter = faceSize.toPx()
-                val radius = diameter / 2f
-                val faceCenter = Offset(size.width / 2f, radius)
-                drawCircle(
-                    color = lipColor,
-                    radius = radius,
-                    center = Offset(faceCenter.x, faceCenter.y + lip.toPx()),
-                )
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            lerp(faceColor, Color.White, 0.18f),
-                            faceColor,
-                        ),
-                        center = Offset(size.width * 0.34f, radius * 0.62f),
-                        radius = radius * 1.15f,
-                    ),
-                    radius = radius,
-                    center = faceCenter,
-                )
-                drawCircle(
-                    color = outline,
-                    radius = radius - 1.dp.toPx(),
-                    center = faceCenter,
-                    style = Stroke(width = 2.dp.toPx()),
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.12f),
-                    radius = radius - 5.dp.toPx(),
-                    center = faceCenter,
-                    style = Stroke(width = 1.2.dp.toPx()),
-                )
-                drawArc(
-                    color = Color.White.copy(alpha = 0.18f),
-                    startAngle = 205f,
-                    sweepAngle = 125f,
-                    useCenter = false,
-                    topLeft = Offset(6.dp.toPx(), 5.dp.toPx()),
-                    size = Size(diameter - 12.dp.toPx(), diameter - 12.dp.toPx()),
-                    style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
-                )
-            }
             Text(
                 text = glyph,
-                modifier = Modifier.offset(y = -lip / 2),
                 style = EarTheme.typography.titleMedium.copy(
                     fontSize = if (current) 30.sp else 26.sp,
                     fontWeight = FontWeight.Bold,
@@ -407,39 +329,20 @@ private fun StartBubble(
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
-    val shape = RoundedCornerShape(11.dp)
     Box(
         modifier = modifier
             .width(84.dp)
-            .height(36.dp)
-            .shadow(9.dp, shape),
+            .height(34.dp)
+            .clip(RoundedCornerShape(11.dp))
+            .background(colors.accentBlue)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(32.dp)
-                .offset(y = 4.dp)
-                .clip(shape)
-                .background(lerp(colors.textPrimary, colors.bgCanvasBottom, 0.42f)),
+        Text(
+            "START",
+            style = EarTheme.typography.monoBadge.copy(fontSize = 10.sp),
+            color = colors.onAccentBlue,
         )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(32.dp)
-                .clip(shape)
-                .background(colors.textPrimary)
-                .clickable { onClick() },
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                "START",
-                style = EarTheme.typography.labelSmall.copy(
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-                color = colors.bgCanvasBottom,
-            )
-        }
     }
 }
 

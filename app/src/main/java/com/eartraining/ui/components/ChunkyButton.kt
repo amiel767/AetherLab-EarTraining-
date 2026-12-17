@@ -1,6 +1,6 @@
 package com.eartraining.ui.components
 
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,14 +19,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eartraining.ui.theme.EarTheme
-
-private fun Color.darken(factor: Float = 0.72f): Color =
-    copy(red = red * factor, green = green * factor, blue = blue * factor, alpha = alpha)
 
 @Composable
 fun ChunkyButton(
@@ -37,16 +35,19 @@ fun ChunkyButton(
     modifier: Modifier = Modifier,
     containerColor: Color = EarTheme.colors.accentBlue,
     contentColor: Color = EarTheme.colors.onAccentBlue,
-    lipColor: Color = containerColor.darken(),
     height: Dp = 56.dp,
     enabled: Boolean = true,
     leading: String? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val faceOffset by animateDpAsState(
-        targetValue = if (pressed && enabled) 3.dp else 0.dp,
-        label = "chunkyFace",
+    val scale by animateFloatAsState(
+        targetValue = if (pressed && enabled) 0.985f else 1f,
+        label = "chunkyScale",
+    )
+    val alpha by animateFloatAsState(
+        targetValue = if (pressed && enabled) 0.90f else 1f,
+        label = "chunkyAlpha",
     )
     val shape = EarTheme.shapes.cardMedium
 
@@ -54,28 +55,32 @@ fun ChunkyButton(
         modifier = modifier
             .defaultMinSize(minHeight = EarTheme.spacing.minTouchTarget)
             .height(height)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                this.alpha = alpha
+            }
+            .clip(shape)
+            .background(if (enabled) containerColor else EarTheme.colors.surface2)
+            .drawBehind {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        colors = listOf(Color.White.copy(alpha = 0.10f), Color.Transparent),
+                        endY = size.height * 0.55f,
+                    )
+                )
+            }
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick,
-            )
+            ),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = 4.dp)
-                .clip(shape)
-                .background(if (enabled) lipColor else EarTheme.colors.surface2)
-        )
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(height - 4.dp)
-                .offset(y = faceOffset)
-                .clip(shape)
-                .background(if (enabled) containerColor else EarTheme.colors.surface2)
+                .fillMaxSize()
                 .padding(horizontal = EarTheme.spacing.lg),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,

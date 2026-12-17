@@ -325,8 +325,6 @@ fun TrainingScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .cardSurface(colors, RoundedCornerShape(20.dp))
-                        .padding(10.dp)
                         .testTag("training_music_map"),
                 ) {
                     Row(
@@ -494,7 +492,7 @@ private fun AcousticAnswerPill(
 
     Row(
         modifier = modifier
-            .height(64.dp)
+            .height(60.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(bg)
             .clickable(
@@ -515,14 +513,13 @@ private fun AcousticAnswerPill(
             modifier = Modifier.width(40.dp).height(18.dp),
         )
         Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f)) {
-            Text(interval.displayName, style = typography.labelLarge, color = fg, maxLines = 1)
-            Text(
-                interval.shortName,
-                style = typography.monoBadge,
-                color = fg.copy(alpha = 0.72f),
-            )
-        }
+        Text(
+            interval.displayName,
+            modifier = Modifier.weight(1f),
+            style = typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 17.sp),
+            color = fg,
+            maxLines = 2,
+        )
         if (revealed && isCorrect) {
             Icon(
                 painterResource(R.drawable.ic_check),

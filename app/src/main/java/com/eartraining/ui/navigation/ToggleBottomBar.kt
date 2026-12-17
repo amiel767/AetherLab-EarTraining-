@@ -110,13 +110,13 @@ fun <T> ToggleBottomBar(
             modifier = Modifier
                 .fillMaxSize()
                 .shadow(
-                    elevation = 16.dp,
+                    elevation = 6.dp,
                     shape = trackShape,
                     ambientColor = colors.bgCanvasBottom,
                     spotColor = colors.bgCanvasBottom,
                 )
                 .clip(trackShape)
-                .background(colors.bgCanvasBottom.copy(alpha = 0.80f))
+                .background(colors.bgCanvasBottom.copy(alpha = 0.96f))
                 .drawWithContent {
                     drawContent()
                     // Draw 1.dp inner specular rim (top brighter -> bottom subtle) inside clipped bounds
@@ -145,20 +145,13 @@ fun <T> ToggleBottomBar(
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .shadow(
-                        elevation = 6.dp,
+                        elevation = 2.dp,
                         shape = thumbShape,
                         ambientColor = colors.bgCanvasBottom,
                         spotColor = colors.bgCanvasBottom,
                     )
                     .clip(thumbShape)
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                colors.surface3.copy(alpha = 0.94f),
-                                colors.surface2.copy(alpha = 0.88f),
-                            ),
-                        ),
-                    )
+                    .background(colors.surface3.copy(alpha = 0.94f))
                     .drawWithContent {
                         drawContent()
                         // Top-edge specular sheen fading to same color alpha 0 (never Color.Transparent)

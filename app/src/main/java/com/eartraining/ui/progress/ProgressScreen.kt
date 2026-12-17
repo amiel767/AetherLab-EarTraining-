@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -232,36 +233,37 @@ private fun OverviewSection(
         Spacer(Modifier.height(spacing.sm))
         Text("LAST 7", style = typography.monoBadge, color = colors.textMuted)
         Spacer(Modifier.height(4.dp))
+        val recent = history.takeLast(7)
+        val offset = 7 - recent.size
         Row(
-            modifier = Modifier.fillMaxWidth().height(64.dp),
+            modifier = Modifier.fillMaxWidth().height(60.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.Bottom,
         ) {
-            val recent = history.takeLast(7)
-            repeat(7 - recent.size) {
+            repeat(7) { index ->
+                val record = recent.getOrNull(index - offset)
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxWidth()
-                        .height(10.dp)
+                        .fillMaxHeight()
                         .clip(RoundedCornerShape(6.dp))
-                        .background(colors.surface3),
-                )
-            }
-            recent.forEach { record ->
-                val barColor = when {
-                    record.percent >= 80 -> colors.accentSage
-                    record.percent >= 50 -> colors.accentAmber
-                    else -> colors.accentDanger
+                        .background(colors.surface2.copy(alpha = 0.55f)),
+                    contentAlignment = Alignment.BottomCenter,
+                ) {
+                    if (record != null) {
+                        val barColor = when {
+                            record.percent >= 80 -> colors.accentSage
+                            record.percent >= 50 -> colors.accentAmber
+                            else -> colors.accentDanger
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .fillMaxHeight(record.percent.coerceIn(4, 100) / 100f)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(barColor),
+                        )
+                    }
                 }
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .height((10 + record.percent * 0.48f).dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(barColor),
-                )
             }
         }
     }
