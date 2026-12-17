@@ -355,3 +355,17 @@ toute décision de conception.
 - Unslop après restauration : home 55, practice 65, training 65, progress 80,
   profile 65. Commit `481318e`.
 - Page filtrée : `https://work-1-odqcjpkfljdepxmq.prod-runtime.all-hands.dev/shots/eartraining-relief-v2/`
+
+## Intégration NewKeys (2026-12-17)
+- Hooks/skills/plugins installés au démarrage : `session_start.sh` ->
+  `tools/env_restore.sh` + `tools/agents_restore.sh` + deps numpy/Pillow.
+  `--check` rend 144/144 skills, plugins ear-learning/ear-ops/ear-toolkit,
+  pre-commit `skill_gate`.
+- `PianoKeyboardTest` Robolectric : sans mode record, le Canvas n'est pas
+  dessiné et `hitPolys` reste vide. Forcer `roborazzi.test.record=true`
+  avant chaque test, puis cliquer la géométrie rendue.
+- Écran question : `BoxWithConstraints` + `heightIn(min = viewport)` +
+  `Arrangement.SpaceBetween` dans le scroll ancre les réponses en bas sans
+  casser `performScrollTo`.
+- Practice : chips d'icônes teintés par mode (amber/blue/violet/danger) ;
+  Explore blue/violet. Plus de couleurs sans ajouter de texte.
