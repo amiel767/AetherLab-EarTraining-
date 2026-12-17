@@ -82,21 +82,39 @@ fun JourneyChapterSection(
 
     Column(modifier = modifier.fillMaxWidth()) {
         val bannerShape = RoundedCornerShape(18.dp)
-        Row(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(88.dp)
-                .clip(bannerShape)
-                .background(bannerColor)
-                .drawBehind {
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(Color.White.copy(alpha = 0.04f), Color.Transparent),
-                            endY = size.height * 0.55f,
+                .shadow(
+                    elevation = 10.dp,
+                    shape = bannerShape,
+                    ambientColor = colors.bgCanvasBottom,
+                    spotColor = colors.bgCanvasBottom,
+                ),
+        ) {
+            // Duolingo-style extruded base: a darker lip sits under the card.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .offset(y = 4.dp)
+                    .clip(bannerShape)
+                    .background(lerp(bannerColor, colors.bgCanvasBottom, 0.55f)),
+            )
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(bannerShape)
+                    .background(bannerColor)
+                    .drawBehind {
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(Color.White.copy(alpha = 0.05f), Color.Transparent),
+                                endY = size.height * 0.55f,
+                            )
                         )
-                    )
-                }
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                    }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
@@ -139,6 +157,7 @@ fun JourneyChapterSection(
                     }
                 }
             }
+        }
 
         Spacer(Modifier.height(14.dp))
 
@@ -252,6 +271,8 @@ private fun JourneyNode(
         isBoss -> colors.accentAmber
         else -> colors.surface3
     }
+    val lip = if (current) 7.dp else 5.dp
+    val lipColor = lerp(faceColor, colors.bgCanvasBottom, 0.55f)
     val glyph = when {
         completed -> "✓"
         current -> "★"
@@ -300,19 +321,34 @@ private fun JourneyNode(
 
         Box(
             modifier = Modifier
-                .size(faceSize)
+                .size(width = faceSize, height = faceSize + lip)
                 .shadow(
-                    elevation = if (current) 8.dp else 5.dp,
-                    shape = CircleShape,
+                    elevation = if (current) 14.dp else 9.dp,
+                    shape = RoundedCornerShape(percent = 50),
                     ambientColor = colors.bgCanvasBottom,
                     spotColor = colors.bgCanvasBottom,
-                )
-                .clip(CircleShape)
-                .background(faceColor),
+                ),
             contentAlignment = Alignment.Center,
         ) {
+            Canvas(Modifier.fillMaxSize()) {
+                val diameter = faceSize.toPx()
+                val radius = diameter / 2f
+                val faceCenter = Offset(size.width / 2f, radius)
+                drawCircle(lipColor, radius, Offset(faceCenter.x, faceCenter.y + lip.toPx()))
+                drawCircle(faceColor, radius, faceCenter)
+                drawArc(
+                    color = Color.White.copy(alpha = 0.16f),
+                    startAngle = 205f,
+                    sweepAngle = 125f,
+                    useCenter = false,
+                    topLeft = Offset(4.dp.toPx(), 3.dp.toPx()),
+                    size = Size(diameter - 8.dp.toPx(), diameter - 8.dp.toPx()),
+                    style = Stroke(2.dp.toPx(), cap = StrokeCap.Round),
+                )
+            }
             Text(
                 text = glyph,
+                modifier = Modifier.offset(y = -(lip / 2)),
                 style = EarTheme.typography.titleMedium.copy(
                     fontSize = if (current) 30.sp else 26.sp,
                     fontWeight = FontWeight.Bold,
@@ -329,20 +365,41 @@ private fun StartBubble(
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
+    val shape = RoundedCornerShape(11.dp)
     Box(
         modifier = modifier
             .width(84.dp)
-            .height(34.dp)
-            .clip(RoundedCornerShape(11.dp))
-            .background(colors.accentBlue)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
+            .height(36.dp)
+            .shadow(
+                elevation = 8.dp,
+                shape = shape,
+                ambientColor = colors.bgCanvasBottom,
+                spotColor = colors.bgCanvasBottom,
+            ),
     ) {
-        Text(
-            "START",
-            style = EarTheme.typography.monoBadge.copy(fontSize = 10.sp),
-            color = colors.onAccentBlue,
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(32.dp)
+                .offset(y = 4.dp)
+                .clip(shape)
+                .background(lerp(colors.accentBlue, colors.bgCanvasBottom, 0.55f)),
         )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(32.dp)
+                .clip(shape)
+                .background(colors.accentBlue)
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "START",
+                style = EarTheme.typography.monoBadge.copy(fontSize = 10.sp),
+                color = colors.onAccentBlue,
+            )
+        }
     }
 }
 

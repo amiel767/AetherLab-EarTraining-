@@ -236,7 +236,7 @@ private fun OverviewSection(
         val recent = history.takeLast(7)
         val offset = 7 - recent.size
         Row(
-            modifier = Modifier.fillMaxWidth().height(60.dp),
+            modifier = Modifier.fillMaxWidth().height(44.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             repeat(7) { index ->

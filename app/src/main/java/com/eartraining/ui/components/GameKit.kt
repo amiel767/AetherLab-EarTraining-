@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -60,12 +62,18 @@ fun Modifier.cardSurface(
     colors: EarColorPalette,
     shape: RoundedCornerShape = RoundedCornerShape(24.dp),
 ): Modifier = this
+    .shadow(
+        elevation = 10.dp,
+        shape = shape,
+        ambientColor = colors.bgCanvasBottom,
+        spotColor = colors.bgCanvasBottom,
+    )
     .clip(shape)
-    .background(colors.surface1)
+    .background(colors.surface2.copy(alpha = 0.62f))
     .drawBehind {
         drawRect(
             brush = Brush.verticalGradient(
-                colors = listOf(Color.White.copy(alpha = 0.035f), Color.Transparent),
+                colors = listOf(Color.White.copy(alpha = 0.05f), Color.Transparent),
                 endY = size.height * 0.34f,
             )
         )
@@ -362,33 +370,37 @@ fun PressTile(
     Box(
         modifier = modifier
             .graphicsLayer { scaleX = scale; scaleY = scale }
-            .clip(shape)
-            .background(
-                Brush.linearGradient(
-                    listOf(
-                        EarTheme.colors.surface2,
-                        EarTheme.colors.surface1,
-                        EarTheme.colors.bgCanvasBottom,
-                    ),
-                    start = Offset.Zero,
-                    end = Offset(0f, 900f),
-                )
+            .shadow(
+                elevation = 8.dp,
+                shape = shape,
+                ambientColor = EarTheme.colors.bgCanvasBottom,
+                spotColor = EarTheme.colors.bgCanvasBottom,
             )
-            .drawBehind {
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        colors = listOf(Color.White.copy(alpha = 0.06f), Color.Transparent),
-                        endY = size.height * 0.42f,
-                    )
-                )
-            }
+            .clip(shape)
+            .background(EarTheme.colors.bgCanvasBottom)
             .clickable(
                 interactionSource = interaction,
                 indication = null,
                 role = Role.Button,
                 onClick = onClick,
             ),
-    ) { content() }
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 3.dp)
+                .clip(shape)
+                .background(EarTheme.colors.surface2)
+                .drawBehind {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color.White.copy(alpha = 0.05f), Color.Transparent),
+                            endY = size.height * 0.42f,
+                        )
+                    )
+                },
+        ) { content() }
+    }
 }
 
 /** Small world marker: interval, chord or scale. */

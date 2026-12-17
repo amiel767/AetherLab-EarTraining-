@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -411,7 +412,7 @@ fun TrainingScreen(
                             ExerciseVisual.Circle -> Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(210.dp),
+                                    .height(156.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 ExerciseCircle(
@@ -419,7 +420,7 @@ fun TrainingScreen(
                                     targetMidi = targetMidi,
                                     notation = circleNotation,
                                     onPitchSelected = { audioEngine.playNote(60 + it) },
-                                    modifier = Modifier.size(200.dp),
+                                    modifier = Modifier.size(152.dp),
                                 )
                             }
                             ExerciseVisual.Piano -> PianoKeyboard(
@@ -451,7 +452,7 @@ fun TrainingScreen(
                         )
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
                 ChunkyButton(
                     label = if (state.isLastQuestion) "Finish lesson" else "Next",
                     onClick = { onStateChange(state.next()) },
@@ -490,23 +491,38 @@ private fun AcousticAnswerPill(
         else -> colors.textPrimary
     }
 
-    Row(
+    val shape = RoundedCornerShape(16.dp)
+    val lipColor = bg.copy(alpha = 0.62f)
+    Box(
         modifier = modifier
             .height(60.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(bg)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                enabled = enabled,
-                role = Role.RadioButton,
-                onClick = onClick,
+            .shadow(
+                elevation = 4.dp,
+                shape = shape,
+                ambientColor = colors.bgCanvasBottom,
+                spotColor = colors.bgCanvasBottom,
             )
-            .padding(horizontal = 14.dp)
-            .testTag("answer_${interval.name}"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+            .clip(shape)
+            .background(lipColor),
     ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = 3.dp)
+                .clip(shape)
+                .background(bg)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    enabled = enabled,
+                    role = Role.RadioButton,
+                    onClick = onClick,
+                )
+                .padding(horizontal = 14.dp)
+                .testTag("answer_${interval.name}"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
         IntervalGlyph(
             semitones = interval.semitones,
             color = fg.copy(alpha = 0.85f),
@@ -520,13 +536,14 @@ private fun AcousticAnswerPill(
             color = fg,
             maxLines = 2,
         )
-        if (revealed && isCorrect) {
-            Icon(
-                painterResource(R.drawable.ic_check),
-                contentDescription = null,
-                tint = fg,
-                modifier = Modifier.size(20.dp),
-            )
+            if (revealed && isCorrect) {
+                Icon(
+                    painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = fg,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
         }
     }
 }

@@ -110,13 +110,13 @@ fun <T> ToggleBottomBar(
             modifier = Modifier
                 .fillMaxSize()
                 .shadow(
-                    elevation = 6.dp,
+                    elevation = 12.dp,
                     shape = trackShape,
                     ambientColor = colors.bgCanvasBottom,
                     spotColor = colors.bgCanvasBottom,
                 )
                 .clip(trackShape)
-                .background(colors.bgCanvasBottom.copy(alpha = 0.96f))
+                .background(colors.bgCanvasBottom.copy(alpha = 0.92f))
                 .drawWithContent {
                     drawContent()
                     // Draw 1.dp inner specular rim (top brighter -> bottom subtle) inside clipped bounds
@@ -145,7 +145,7 @@ fun <T> ToggleBottomBar(
                     .width(segmentWidth)
                     .fillMaxHeight()
                     .shadow(
-                        elevation = 2.dp,
+                        elevation = 5.dp,
                         shape = thumbShape,
                         ambientColor = colors.bgCanvasBottom,
                         spotColor = colors.bgCanvasBottom,
