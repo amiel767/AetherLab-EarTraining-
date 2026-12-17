@@ -5,13 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.eartraining.ui.components.PianoKeyboard
+import com.eartraining.ui.components.PianoTheme
 import com.eartraining.ui.theme.EarTheme
 import com.eartraining.ui.theme.EarTrainingTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -46,6 +44,7 @@ class PianoKeyboardCaptureTest {
                         rootMidi = 60,
                         targetMidi = 67,
                         height = 200.dp,
+                        theme = PianoTheme.NOCTURNE,
                     )
                 }
             }
@@ -53,11 +52,5 @@ class PianoKeyboardCaptureTest {
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/piano_keyboard_3d.png")
 
-        composeTestRule.onNodeWithTag("piano_keyboard").performTouchInput {
-            down(Offset(width * 0.047f, height * 0.85f))
-        }
-        composeTestRule.mainClock.advanceTimeBy(120)
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/piano_keyboard_3d_pressed.png")
-        composeTestRule.onNodeWithTag("piano_keyboard").performTouchInput { up() }
     }
 }

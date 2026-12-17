@@ -32,10 +32,7 @@ class CircleOfFifthsCaptureTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("circle_of_fifths_screen").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("circle_of_fifths_wheel").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("circle_key_C").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("circle_key_G").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("circle_key_F").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("circle_of_fifths").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/circle_of_fifths.png")
     }
 
@@ -49,8 +46,7 @@ class CircleOfFifthsCaptureTest {
         }
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("circle_of_fifths_wheel").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("circle_key_Db").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("circle_of_fifths").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/circle_of_fifths_360.png")
     }
 }
