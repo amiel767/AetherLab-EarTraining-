@@ -55,14 +55,13 @@ class ProgressProfileCaptureTest {
         composeTestRule.onNodeWithTag("progress_screen").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_v0.png")
 
-        composeTestRule.onNodeWithTag("progress_tab_skills").performClick()
+        composeTestRule.onNodeWithTag("progress_history").performScrollTo()
+        composeTestRule.waitForIdle()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_history.png")
+
+        composeTestRule.onNodeWithTag("progress_skills").performScrollTo()
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_skills.png")
-
-        composeTestRule.onNodeWithTag("progress_tab_history").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText("Interval distance").assertIsDisplayed()
-        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_history.png")
     }
 
     @Test
@@ -80,12 +79,10 @@ class ProgressProfileCaptureTest {
         composeTestRule.onNodeWithTag("tab_Progress").performClick()
         composeTestRule.mainClock.advanceTimeBy(600)
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("progress_tab_history").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("progress_empty").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("progress_screen").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_history_empty.png")
 
-        composeTestRule.onNodeWithTag("progress_start").performClick()
+        composeTestRule.onNodeWithTag("progress_train_focus").performScrollTo().performClick()
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("practice_screen").assertIsDisplayed()
     }
@@ -115,5 +112,30 @@ class ProgressProfileCaptureTest {
         composeTestRule.onNodeWithTag("profile_reset_confirm").performClick()
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
+    }
+
+    @Test
+    fun paperLightThemeSwitches() {
+        composeTestRule.setContent {
+            EarTrainingTheme {
+                AppShell(
+                    audioEngineFactory = { audioEngine },
+                    progressStore = InMemoryProgressStore(demoSnapshot()),
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("tab_Profile").performClick()
+        composeTestRule.mainClock.advanceTimeBy(600)
+        composeTestRule.onNodeWithText("Paper Light").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/profile_light.png")
+
+        composeTestRule.onNodeWithTag("tab_Home").performClick()
+        composeTestRule.mainClock.advanceTimeBy(600)
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
+        composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_light.png")
     }
 }

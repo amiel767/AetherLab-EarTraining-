@@ -5,15 +5,19 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * AetherLab dark palette, v2.
+ * AetherLab Studio Arcade palette (v3).
  *
- * The dark surfaces move to a deeper studio navy while the semantic accents stay
- * warm and musical. Text colours keep the AetherLab paper/ink relationship.
+ * Keeps every existing EarColorPalette property name so untouched components
+ * (PianoKeyboard, CircleOfFifths, AetherMascot, etc.) continue to compile
+ * without changes, while adding refined 3D lip and dock tokens.
+ *
+ * Rule: no pure #000000 or #FFFFFF on primary surfaces.
  */
 @Immutable
 data class EarColorPalette(
     val isDark: Boolean = true,
-    // AetherLab Slate & Soft Blue: slate surfaces, soft blue, sage, amber, rose.
+
+    // Tonal slate surfaces (60 / 30 / 10 depth by luminance)
     val bgCanvas: Color = Color(0xFF141B27),
     val bgCanvasBottom: Color = Color(0xFF0F141D),
     val surface1: Color = Color(0xFF1A2230),
@@ -24,36 +28,65 @@ data class EarColorPalette(
 
     // Typography
     val textPrimary: Color = Color(0xFFE9EDF5),
-    val textSecondary: Color = Color(0xFFA9B4C6),
-    val textMuted: Color = Color(0xFF7F8A9C),
+    val textSecondary: Color = Color(0xFF9AA6B9),
+    val textMuted: Color = Color(0xFF808CA1),
 
-    // Brand accents: rose replaces the old teal token so the app keeps one warm signal.
-    val accentBlue: Color = Color(0xFF8FB2E8),
-    val onAccentBlue: Color = Color(0xFF0F1726),
-    val accentAmber: Color = Color(0xFFD8A24A),
-    val onAccentAmber: Color = Color(0xFF1A1208),
-    val accentTeal: Color = Color(0xFFC2587A),
-    val onAccentTeal: Color = Color(0xFF1F0B14),
-    val accentSage: Color = Color(0xFF86A394),
-    val onAccentSage: Color = Color(0xFF0F1726),
-    val accentDanger: Color = Color(0xFFE8708F),
-    val onAccentDanger: Color = Color(0xFF1F0A12),
+    // Core semantic accents (1 role per accent)
+    val accentBlue: Color = Color(0xFF58A6FF),
+    val accentBlueLip: Color = Color(0xFF2664B3),
+    val onAccentBlue: Color = Color(0xFF0C1829),
 
-    // Chromatic mascot states, decoupled from answer hints
-    val mascotIdle: Color = Color(0xFF7F8A9C),
-    val mascotListening: Color = Color(0xFF8FB2E8),
-    val mascotCurious: Color = Color(0xFFD8A24A),
-    val mascotCelebrate: Color = Color(0xFF86A394),
-    val mascotHesitate: Color = Color(0xFFE8708F),
-    val mascotObsidian: Color = Color(0xFF0F141D),
-    val mascotSleepy: Color = Color(0xFFC2587A),
+    val accentAmber: Color = Color(0xFFF0AC3E),
+    val accentAmberLip: Color = Color(0xFFB87514),
+    val onAccentAmber: Color = Color(0xFF221604),
+
+    // Preserved token name mapped cleanly to mint/emerald for success & stability
+    val accentTeal: Color = Color(0xFF46CFA0),
+    val accentTealLip: Color = Color(0xFF21916B),
+    val onAccentTeal: Color = Color(0xFF072017),
+
+    val accentSage: Color = Color(0xFF46CFA0),
+    val accentSageLip: Color = Color(0xFF21916B),
+    val onAccentSage: Color = Color(0xFF072017),
+
+    val accentDanger: Color = Color(0xFFEE6C8A),
+    val accentDangerLip: Color = Color(0xFFB33856),
+    val onAccentDanger: Color = Color(0xFF240910),
+
+    val accentViolet: Color = Color(0xFF9B82F3),
+    val accentVioletLip: Color = Color(0xFF654CC2),
+    val onAccentViolet: Color = Color(0xFF120B2E),
+
+    // Unit 1 banner gradient stops
+    val unitBannerStart: Color = Color(0xFF214F96),
+    val unitBannerEnd: Color = Color(0xFF3F84E0),
+    val unitBannerLip: Color = Color(0xFF173A70),
+
+    // Floating smoked-glass dock tokens
+    val dockBg: Color = Color(0xE00F141D),
+    val dockBorder: Color = Color(0x1FE9EDF5),
+    val dockPill: Color = Color(0xFF232C3E),
+    val dockPillEdge: Color = Color(0x7358A6FF),
+
+    // Training feedback tray backgrounds
+    val feedbackSuccessBg: Color = Color(0xFF102920),
+    val feedbackErrorBg: Color = Color(0xFF31151E),
+
+    // Chromatic mascot states (expressive only, never pre-answer hints)
+    val mascotIdle: Color = Color(0xFF8893A7),
+    val mascotListening: Color = Color(0xFF58A6FF),
+    val mascotCurious: Color = Color(0xFFF0AC3E),
+    val mascotCelebrate: Color = Color(0xFF46CFA0),
+    val mascotHesitate: Color = Color(0xFFEE6C8A),
+    val mascotObsidian: Color = Color(0xFF0D131F),
+    val mascotSleepy: Color = Color(0xFF9B82F3),
     val mascotAuraStops: List<Color> = listOf(
-        Color(0xFF8FB2E8),
-        Color(0xFF86A394),
-        Color(0xFFC2587A),
-        Color(0xFFD8A24A),
-        Color(0xFFE8708F),
-        Color(0xFF8FB2E8),
+        Color(0xFF58A6FF),
+        Color(0xFF46CFA0),
+        Color(0xFF9B82F3),
+        Color(0xFFF0AC3E),
+        Color(0xFFEE6C8A),
+        Color(0xFF58A6FF),
     ),
 )
 
@@ -74,15 +107,40 @@ val AetherPaperLightPalette = EarColorPalette(
     textMuted = Color(0xFF5A667C),
 
     accentBlue = Color(0xFF3A6AAE),
-    onAccentBlue = Color(0xFFF7FAFF),
-    accentAmber = Color(0xFF8A5A12),
-    onAccentAmber = Color(0xFFF7FAFF),
-    accentTeal = Color(0xFF8A3A55),
-    onAccentTeal = Color(0xFFF7FAFF),
-    accentSage = Color(0xFF2F6B57),
-    onAccentSage = Color(0xFFF7FAFF),
-    accentDanger = Color(0xFF9A3E5C),
-    onAccentDanger = Color(0xFFF7FAFF),
+    accentBlueLip = Color(0xFF23477B),
+    onAccentBlue = Color(0xFFF4F7FC),
+
+    accentAmber = Color(0xFFD68D1E),
+    accentAmberLip = Color(0xFF99600A),
+    onAccentAmber = Color(0xFF221604),
+
+    accentTeal = Color(0xFF2F8F6F),
+    accentTealLip = Color(0xFF1D624B),
+    onAccentTeal = Color(0xFFF4F7FC),
+
+    accentSage = Color(0xFF2F8F6F),
+    accentSageLip = Color(0xFF1D624B),
+    onAccentSage = Color(0xFFF4F7FC),
+
+    accentDanger = Color(0xFFC24365),
+    accentDangerLip = Color(0xFF8C2A44),
+    onAccentDanger = Color(0xFFF4F7FC),
+
+    accentViolet = Color(0xFF6B53C9),
+    accentVioletLip = Color(0xFF473594),
+    onAccentViolet = Color(0xFFF4F7FC),
+
+    unitBannerStart = Color(0xFF214F96),
+    unitBannerEnd = Color(0xFF3F84E0),
+    unitBannerLip = Color(0xFF173A70),
+
+    dockBg = Color(0xEBF1F4F9),
+    dockBorder = Color(0x1F141B27),
+    dockPill = Color(0xFFE4ECFA),
+    dockPillEdge = Color(0x663A6AAE),
+
+    feedbackSuccessBg = Color(0xFFDDF5EC),
+    feedbackErrorBg = Color(0xFFFCE4EB),
 
     mascotIdle = Color(0xFF5A667C),
     mascotListening = Color(0xFF3A6AAE),
@@ -90,11 +148,11 @@ val AetherPaperLightPalette = EarColorPalette(
     mascotCelebrate = Color(0xFF2F6B57),
     mascotHesitate = Color(0xFF9A3E5C),
     mascotObsidian = Color(0xFF141B27),
-    mascotSleepy = Color(0xFF8A3A55),
+    mascotSleepy = Color(0xFF6B53C9),
     mascotAuraStops = listOf(
         Color(0xFF3A6AAE),
         Color(0xFF2F6B57),
-        Color(0xFF8A3A55),
+        Color(0xFF6B53C9),
         Color(0xFF8A5A12),
         Color(0xFF9A3E5C),
         Color(0xFF3A6AAE),

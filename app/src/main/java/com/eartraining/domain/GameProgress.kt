@@ -26,21 +26,35 @@ data class GameProgress(
         advanceLesson: Boolean = true,
         todayEpochDay: Long = LocalDate.now().toEpochDay(),
     ): GameProgress {
-        val earned = correct * 10 + if (correct == total) 15 else 0
+        val earned = correct * 10 + if (total > 0 && correct == total) 15 else 0
         val sameDay = lastActiveDay == todayEpochDay
+        val wasYesterday = lastActiveDay == todayEpochDay - 1L
         val baseDaily = if (sameDay) dailyXp else 0
         val nextDaily = baseDaily + earned
         val nextXp = xp + earned
+
+        val crossedGoalNow = baseDaily < dailyGoal && nextDaily >= dailyGoal
+        val nextStreak = when {
+            crossedGoalNow && (wasYesterday || lastActiveDay == 0L || (sameDay && streak == 0)) -> streak + 1
+            crossedGoalNow && sameDay -> streak + 1
+            crossedGoalNow -> 1
+            !sameDay && !wasYesterday && lastActiveDay != 0L -> 0
+            else -> streak
+        }
+
+        val passed = total > 0 && correct * 5 >= total * 3 // >= 60% required to advance
+        val nextCompleted = if (advanceLesson && passed) {
+            (completedLessons + 1).coerceAtMost(totalLessons)
+        } else {
+            completedLessons
+        }
+
         return copy(
             xp = nextXp,
             dailyXp = nextDaily,
-            streak = if (!sameDay && nextDaily >= dailyGoal) streak + 1 else streak,
+            streak = nextStreak,
             level = 1 + nextXp / 100,
-            completedLessons = if (advanceLesson) {
-                (completedLessons + 1).coerceAtMost(totalLessons)
-            } else {
-                completedLessons
-            },
+            completedLessons = nextCompleted,
             lastActiveDay = todayEpochDay,
         )
     }

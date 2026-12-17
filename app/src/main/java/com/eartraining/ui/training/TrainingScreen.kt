@@ -2,19 +2,22 @@ package com.eartraining.ui.training
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,47 +37,51 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eartraining.R
 import com.eartraining.audio.AudioEngine
 import com.eartraining.audio.ToneSynth
 import com.eartraining.domain.Interval
+import com.eartraining.domain.IntervalDirection
 import com.eartraining.domain.Pitch
 import com.eartraining.domain.SessionSummary
 import com.eartraining.domain.TrainingAnswer
 import com.eartraining.domain.TrainingState
 import com.eartraining.ui.components.AetherMascot
+import com.eartraining.ui.components.AnimatedFlameBadge
+import com.eartraining.ui.components.AnimatedHeartBadge
 import com.eartraining.ui.components.ChunkyButton
 import com.eartraining.ui.components.CircleNotation
 import com.eartraining.ui.components.ExerciseCircle
-import com.eartraining.ui.components.ComboBurst
-import com.eartraining.ui.components.ComboRail
+import com.eartraining.ui.components.HudStatPill
 import com.eartraining.ui.components.MascotBodyForm
 import com.eartraining.ui.components.MascotMood
 import com.eartraining.ui.components.PianoKeyboard
-import com.eartraining.ui.components.IconChip
-import com.eartraining.ui.components.IntervalGlyph
-import com.eartraining.ui.components.ProgressSegments
-import com.eartraining.ui.components.StarBurst
-import com.eartraining.ui.components.StarRow
-import com.eartraining.ui.components.StatPill
 import com.eartraining.ui.components.WaveformStrip
-import com.eartraining.ui.components.cardSurface
-import com.eartraining.ui.components.nashvilleDegree
 import com.eartraining.ui.theme.EarTheme
+import kotlinx.coroutines.delay
 
 private enum class ExerciseVisual { Circle, Piano }
 
+/**
+ * Redesigned TrainingScreen (v3):
+ * - Clean top HUD (Exit, mint gradient progress bar, animated heart pill)
+ * - Direction chip + animated combo streak badge
+ * - Reactive AetherMascot with crisp tonal speech bubble
+ * - Recessed listening stage with waveform + tactile 3D Play/Stop button
+ * - 2x2 tactile 3D answer tiles (m3/M3/P5/P8)
+ * - Duolingo-style anchored bottom feedback tray + optional post-answer Circle/Piano reveal
+ *
+ * Keeps ExerciseCircle and PianoKeyboard untouched.
+ */
 @Composable
 fun TrainingScreen(
     state: TrainingState,
@@ -83,21 +90,26 @@ fun TrainingScreen(
     onFinished: (SessionSummary) -> Unit,
     onAgain: () -> Unit,
     onBackHome: () -> Unit,
-    title: String = "Feel the distance.",
-    exitLabel: String = "Back to Home",
+    title: String = "Interval World",
+    exitLabel: String = "Back to map",
     eyebrow: String = "LESSON COMPLETE",
     isAssessment: Boolean = false,
+    hapticsEnabled: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
     val spacing = EarTheme.spacing
     val typography = EarTheme.typography
+
     var isPlaying by remember { mutableStateOf(false) }
     var exerciseVisual by remember { mutableStateOf(ExerciseVisual.Circle) }
-    var circleNotation by remember { mutableStateOf(CircleNotation.Nashville) }
+    var showVisualHint by remember(state.index) { mutableStateOf(false) }
+    var heartLostShake by remember { mutableStateOf(false) }
     var questionStartedAt by remember(state.index, state.questions) {
         mutableStateOf(System.currentTimeMillis())
     }
+    var finishedReported by remember(state.questions) { mutableStateOf(false) }
+
     val current = state.current
     val wrong = state.answers.count { !it.isCorrect }
     val hearts = (5 - wrong).coerceAtLeast(0)
@@ -115,11 +127,20 @@ fun TrainingScreen(
     LaunchedEffect(state.index, state.questions) {
         if (!state.isFinished) playCurrent()
     }
+    LaunchedEffect(heartLostShake) {
+        if (heartLostShake) {
+            delay(460)
+            heartLostShake = false
+        }
+    }
     DisposableEffect(audioEngine) {
         onDispose { audioEngine.stop() }
     }
-    LaunchedEffect(state.isFinished) {
-        if (state.isFinished) onFinished(SessionSummary(state.correct, state.total))
+    LaunchedEffect(state.isFinished, state.questions) {
+        if (state.isFinished && !finishedReported) {
+            finishedReported = true
+            onFinished(SessionSummary(state.correct, state.total))
+        }
     }
 
     if (state.isFinished) {
@@ -139,10 +160,11 @@ fun TrainingScreen(
 
     val question = current ?: return
     val exercise = question.exercise
-    val peaks = remember(exercise) { ToneSynth.waveform(exercise, bars = 64) }
+    val peaks = remember(exercise) { ToneSynth.waveform(exercise, bars = 48) }
     val pianoStart = exercise.rootMidi - (exercise.rootMidi % 12)
     val targetMidi = exercise.rootMidi + exercise.interval.semitones
     val answered = state.answer != null
+    val progressFraction = if (state.total == 0) 0f else (state.index + if (answered) 1 else 0).toFloat() / state.total
 
     val mascotMood = when {
         state.answer?.isCorrect == true -> MascotMood.Proud
@@ -156,271 +178,312 @@ fun TrainingScreen(
         state.answer?.isCorrect == false -> MascotBodyForm.CatCurious
         else -> MascotBodyForm.BlobAura
     }
+    val bubbleText = when {
+        state.answer?.isCorrect == true -> "Great ear."
+        state.answer?.isCorrect == false -> "That was a ${exercise.interval.displayName}."
+        isPlaying -> "Listening..."
+        else -> "Which interval do you hear?"
+    }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = spacing.lg, vertical = spacing.sm)
-            .testTag("training_screen")
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(colors.surface1)
-                    .clickable(onClick = onBackHome)
-                    .testTag("training_exit"),
-                contentAlignment = Alignment.Center,
+    BoxWithConstraints(modifier = modifier.fillMaxSize().testTag("training_screen")) {
+        val viewportHeight = maxHeight
+        val scrollState = rememberScrollState()
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = viewportHeight)
+                .verticalScroll(scrollState)
+                .padding(horizontal = spacing.md, vertical = spacing.xs),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(Modifier.fillMaxWidth()) {
+            // Top bar: Exit + Mint Gradient Progress + Animated Heart
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Icon(
-                    painterResource(R.drawable.ic_close),
-                    contentDescription = "Exit",
-                    tint = colors.textMuted,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-            StatPill(
-                R.drawable.ic_target,
-                "${state.index + 1}/${state.total}",
-                colors.accentBlue,
-                "Question ${state.index + 1} of ${state.total}",
-            )
-            Spacer(Modifier.weight(1f))
-            StatPill(R.drawable.ic_heart, "$hearts", colors.accentDanger, "$hearts hearts")
-            StatPill(R.drawable.ic_bolt, "${state.correct * 10}", colors.accentAmber, "${state.correct * 10} XP")
-        }
-        Spacer(Modifier.height(8.dp))
-        ProgressSegments(answered = state.answers.size, total = state.total)
-        Spacer(Modifier.height(14.dp))
-
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(title, style = typography.titleLarge, color = colors.textPrimary)
-                Spacer(Modifier.height(4.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    IconChip(
-                        icon = when (exercise.direction) {
-                            com.eartraining.domain.IntervalDirection.Ascending -> R.drawable.ic_arrow_up
-                            com.eartraining.domain.IntervalDirection.Descending -> R.drawable.ic_arrow_down
-                            com.eartraining.domain.IntervalDirection.Harmonic -> R.drawable.ic_waves
-                        },
-                        tint = colors.accentTeal,
-                        description = exercise.direction.label,
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(colors.surface1)
+                        .clickable(onClick = onBackHome)
+                        .testTag("training_exit"),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painterResource(R.drawable.ic_close),
+                        contentDescription = "Exit",
+                        tint = colors.textSecondary,
+                        modifier = Modifier.size(16.dp),
                     )
-                    IconChip(
-                        icon = if (exercise.timbre == com.eartraining.domain.Timbre.Warm) R.drawable.ic_flame else R.drawable.ic_waves,
-                        tint = colors.accentAmber,
-                        description = exercise.timbre.label,
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(14.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(colors.surface3)
+                        .padding(2.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(progressFraction.coerceIn(0.03f, 1f))
+                            .clip(RoundedCornerShape(50))
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(colors.accentSage, Color(0xFF8DF2CA))
+                                )
+                            ),
+                    )
+                }
+                HudStatPill {
+                    AnimatedHeartBadge(size = 17.dp, lostShake = heartLostShake)
+                    Text(
+                        text = "$hearts",
+                        style = typography.monoBadge,
+                        color = colors.textPrimary,
                     )
                 }
             }
-            ComboBurst(combo)
-        }
 
-        Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = title,
+                style = typography.titleMedium.copy(fontSize = 15.sp),
+                color = colors.textPrimary,
+            )
+            Spacer(Modifier.height(12.dp))
 
-        // Ear-First Listening Stage with live morphing mascot
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(156.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(colors.well)
-                .padding(14.dp)
-                .testTag("listening_well"),
-        ) {
+            // Direction chip + Combo streak badge
             Row(
-                modifier = Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(colors.surface2)
+                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(
+                            when (exercise.direction) {
+                                IntervalDirection.Ascending -> R.drawable.ic_arrow_up
+                                IntervalDirection.Descending -> R.drawable.ic_arrow_down
+                                IntervalDirection.Harmonic -> R.drawable.ic_waves
+                            }
+                        ),
+                        contentDescription = null,
+                        tint = colors.textSecondary,
+                        modifier = Modifier.size(13.dp),
+                    )
+                    Text(
+                        text = exercise.direction.label,
+                        style = typography.labelSmall,
+                        color = colors.textSecondary,
+                    )
+                }
+                if (combo >= 2) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(colors.accentAmber.copy(alpha = 0.18f))
+                            .padding(horizontal = 10.dp, vertical = 5.dp)
+                            .testTag("combo_badge"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        AnimatedFlameBadge(size = 15.dp)
+                        Text(
+                            text = "Streak x$combo",
+                            style = typography.labelSmall,
+                            color = colors.accentAmber,
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            // Mascot + Speech Bubble
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 AetherMascot(
                     mood = mascotMood,
                     bodyForm = mascotForm,
                     isAudioActive = isPlaying,
-                    modifier = Modifier.size(96.dp)
+                    reducedMotion = EarTheme.reducedMotion,
+                    modifier = Modifier.size(82.dp),
                 )
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    WaveformStrip(
-                        peaks = peaks,
-                        modifier = Modifier.fillMaxWidth().height(72.dp),
-                        color = if (isPlaying) colors.accentTeal else colors.textMuted,
-                    )
-                }
-                StarBurst(
-                    trigger = state.answer?.isCorrect,
-                    color = colors.accentSage,
-                    modifier = Modifier.size(64.dp),
-                )
-                Spacer(Modifier.width(10.dp))
                 Box(
                     modifier = Modifier
-                        .size(54.dp)
-                        .clip(CircleShape)
-                        .background(colors.accentAmber)
-                        .clickable(role = Role.Button) {
-                            if (isPlaying) {
-                                audioEngine.stop()
-                                isPlaying = false
-                            } else {
-                                playCurrent()
-                            }
-                        }
-                        .testTag("play_button"),
-                    contentAlignment = Alignment.Center,
+                        .weight(1f)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(colors.surface1)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
                 ) {
-                    Icon(
-                        painter = painterResource(if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play),
-                        contentDescription = if (isPlaying) "Stop" else "Replay",
-                        tint = colors.onAccentAmber,
-                        modifier = Modifier.size(22.dp),
+                    Text(
+                        text = bubbleText,
+                        style = typography.titleMedium.copy(fontSize = 15.sp),
+                        color = colors.textPrimary,
                     )
                 }
             }
-        }
 
-        Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(16.dp))
 
-        // Clean tactile interval choices (no QCM A/B/C/D letters)
-        Interval.entries.chunked(2).forEach { row ->
+            // Recessed Listening Well
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(colors.well)
+                    .padding(14.dp)
+                    .testTag("listening_well"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                row.forEach { interval ->
-                    AcousticAnswerPill(
-                        interval = interval,
-                        answer = state.answer,
-                        enabled = !answered,
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            val latency = (System.currentTimeMillis() - questionStartedAt).coerceAtLeast(0)
-                            onStateChange(state.select(interval, latency))
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                WaveformStrip(
+                    peaks = peaks,
+                    color = if (isPlaying) colors.accentBlue else colors.textMuted,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(54.dp),
+                )
+                ChunkyButton(
+                    label = "",
+                    onClick = {
+                        if (isPlaying) {
+                            audioEngine.stop()
+                            isPlaying = false
+                        } else {
+                            playCurrent()
+                        }
+                    },
+                    containerColor = colors.accentBlue,
+                    contentColor = colors.onAccentBlue,
+                    lipColor = colors.accentBlueLip,
+                    height = 56.dp,
+                    modifier = Modifier
+                        .width(60.dp)
+                        .testTag("play_button"),
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(if (isPlaying) R.drawable.ic_stop else R.drawable.ic_play),
+                            contentDescription = if (isPlaying) "Stop" else "Play",
+                            tint = colors.onAccentBlue,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    },
+                )
             }
-            Spacer(Modifier.height(10.dp))
-        }
 
-        if (!answered) {
-            Spacer(Modifier.height(2.dp))
-        }
+            Spacer(Modifier.height(18.dp))
+            }
 
-        ComboRail(combo = combo, modifier = Modifier.fillMaxWidth().testTag("combo_rail"))
-        Spacer(Modifier.height(10.dp))
-
-        // Visual Reveal ONLY AFTER answering (ear-first pedagogy)
-        AnimatedVisibility(
-            visible = answered,
-            enter = fadeIn() + expandVertically()
-        ) {
-            Column {
-                state.answer?.let { answer ->
-                    FeedbackBanner(answer)
-                    Spacer(Modifier.height(10.dp))
+            Column(Modifier.fillMaxWidth()) {
+            // 2x2 Tactile 3D Answer Grid
+            Interval.entries.chunked(2).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    row.forEach { interval ->
+                        AnswerTile3D(
+                            interval = interval,
+                            answer = state.answer,
+                            enabled = !answered,
+                            onClick = {
+                                if (hapticsEnabled) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                }
+                                val latency = (System.currentTimeMillis() - questionStartedAt).coerceAtLeast(0)
+                                val next = state.select(interval, latency)
+                                if (next.answer?.isCorrect == false) heartLostShake = true
+                                onStateChange(next)
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
-                Column(
+                Spacer(Modifier.height(12.dp))
+            }
+
+            // Optional post-answer Circle / Piano visual reveal
+            if (answered) {
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("training_music_map"),
+                        .padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Spacer(Modifier.weight(1f))
-                        if (exerciseVisual == ExerciseVisual.Circle) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .background(colors.surface2)
-                                    .clickable {
-                                        circleNotation = if (circleNotation == CircleNotation.Nashville) {
-                                            CircleNotation.Letters
-                                        } else {
-                                            CircleNotation.Nashville
-                                        }
-                                    }
-                                    .padding(horizontal = 9.dp, vertical = 5.dp)
-                                    .semantics {
-                                        contentDescription = if (circleNotation == CircleNotation.Nashville) {
-                                            "Show letter names"
-                                        } else {
-                                            "Show Nashville numbers"
-                                        }
-                                    }
-                                    .testTag("circle_notation_toggle"),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    text = if (circleNotation == CircleNotation.Nashville) "I" else "A",
-                                    style = typography.monoBadge.copy(
-                                        fontSize = 8.sp,
-                                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                                    ),
-                                    color = colors.accentTeal,
-                                )
-                            }
-                            Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = "${Pitch.name(exercise.rootMidi)} → ${Pitch.name(targetMidi)}",
+                        style = typography.monoMetric,
+                        color = colors.textSecondary,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(colors.surface2)
+                                .clickable {
+                                    showVisualHint = true
+                                    exerciseVisual = ExerciseVisual.Circle
+                                }
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_circle_fifths),
+                                contentDescription = "Show circle of fifths",
+                                tint = if (showVisualHint && exerciseVisual == ExerciseVisual.Circle) colors.accentBlue else colors.textSecondary,
+                                modifier = Modifier.size(16.dp),
+                            )
                         }
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(colors.surface2)
                                 .clickable {
-                                    exerciseVisual = if (exerciseVisual == ExerciseVisual.Circle) {
-                                        ExerciseVisual.Piano
-                                    } else {
-                                        ExerciseVisual.Circle
-                                    }
+                                    showVisualHint = true
+                                    exerciseVisual = ExerciseVisual.Piano
                                 }
-                                .semantics {
-                                    contentDescription = if (exerciseVisual == ExerciseVisual.Circle) {
-                                        "Show piano"
-                                    } else {
-                                        "Show circle of fifths"
-                                    }
-                                }
-                                .testTag("music_view_toggle"),
-                            contentAlignment = Alignment.Center,
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
                         ) {
                             Icon(
-                                painter = painterResource(
-                                    if (exerciseVisual == ExerciseVisual.Circle) {
-                                        R.drawable.ic_piano
-                                    } else {
-                                        R.drawable.ic_circle_fifths
-                                    }
-                                ),
-                                contentDescription = null,
-                                tint = colors.textPrimary,
-                                modifier = Modifier.size(18.dp),
+                                painterResource(R.drawable.ic_piano),
+                                contentDescription = "Show piano",
+                                tint = if (showVisualHint && exerciseVisual == ExerciseVisual.Piano) colors.accentBlue else colors.textSecondary,
+                                modifier = Modifier.size(16.dp),
                             )
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Crossfade(
-                        targetState = exerciseVisual,
-                        label = "exerciseVisual",
-                    ) { visual ->
+                }
+                if (showVisualHint) {
+                    Spacer(Modifier.height(10.dp))
+                    Crossfade(targetState = exerciseVisual, label = "visualReveal") { visual ->
                         when (visual) {
                             ExerciseVisual.Circle -> Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(156.dp),
+                                    .height(154.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 ExerciseCircle(
                                     rootMidi = exercise.rootMidi,
                                     targetMidi = targetMidi,
-                                    notation = circleNotation,
+                                    notation = CircleNotation.Nashville,
                                     onPitchSelected = { audioEngine.playNote(60 + it) },
-                                    modifier = Modifier.size(152.dp),
+                                    modifier = Modifier.size(150.dp),
                                 )
                             }
                             ExerciseVisual.Piano -> PianoKeyboard(
@@ -434,40 +497,99 @@ fun TrainingScreen(
                             )
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
+                }
+            }
+
+            Spacer(Modifier.height(160.dp))
+            }
+        }
+
+        // Anchored Duolingo-style Bottom Feedback Tray
+        AnimatedVisibility(
+            visible = answered,
+            enter = slideInVertically(initialOffsetY = { it }),
+            exit = slideOutVertically(targetOffsetY = { it }),
+            modifier = Modifier.align(Alignment.BottomCenter),
+        ) {
+            state.answer?.let { answer ->
+                val ok = answer.isCorrect
+                val accent = if (ok) colors.accentSage else colors.accentDanger
+                val bg = if (ok) colors.feedbackSuccessBg else colors.feedbackErrorBg
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                        .background(bg)
+                        .padding(horizontal = spacing.md, vertical = 18.dp),
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text(
-                            "${Pitch.name(exercise.rootMidi)} → ${Pitch.name(targetMidi)}",
-                            style = typography.labelLarge,
-                            color = colors.textPrimary,
-                        )
-                        Spacer(Modifier.weight(1f))
-                        Text(
-                            "I → ${nashvilleDegree(Pitch.pitchClass(targetMidi), Pitch.pitchClass(exercise.rootMidi))}",
-                            style = typography.monoBadge.copy(fontSize = 9.sp),
-                            color = colors.accentAmber,
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(accent.copy(alpha = 0.18f)),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    painterResource(if (ok) R.drawable.ic_check else R.drawable.ic_close),
+                                    contentDescription = null,
+                                    tint = accent,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                            Column {
+                                Text(
+                                    text = if (ok) "Perfect!" else "Almost",
+                                    style = typography.titleMedium,
+                                    color = accent,
+                                )
+                                Text(
+                                    text = "${answer.correctInterval.displayName} (${answer.correctInterval.shortName}) · +${if (ok) 10 else 0} XP",
+                                    style = typography.monoBadge,
+                                    color = colors.textSecondary,
+                                )
+                            }
+                        }
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(colors.textPrimary.copy(alpha = 0.08f))
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        ) {
+                            Text(
+                                text = exercise.direction.label,
+                                style = typography.monoBadge.copy(fontSize = 10.sp),
+                                color = colors.textSecondary,
+                            )
+                        }
                     }
+                    Spacer(Modifier.height(14.dp))
+                    ChunkyButton(
+                        label = if (state.isLastQuestion) "See results" else "Continue",
+                        onClick = { onStateChange(state.next()) },
+                        containerColor = if (ok) colors.accentSage else colors.accentDanger,
+                        contentColor = if (ok) colors.onAccentSage else colors.onAccentDanger,
+                        lipColor = if (ok) colors.accentSageLip else colors.accentDangerLip,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("next_question"),
+                    )
                 }
-                Spacer(Modifier.height(8.dp))
-                ChunkyButton(
-                    label = if (state.isLastQuestion) "Finish lesson" else "Next",
-                    onClick = { onStateChange(state.next()) },
-                    containerColor = colors.accentTeal,
-                    contentColor = colors.onAccentTeal,
-                    modifier = Modifier.fillMaxWidth().testTag("next_question"),
-                )
             }
         }
-        Spacer(Modifier.height(20.dp))
     }
 }
 
 @Composable
-private fun AcousticAnswerPill(
+private fun AnswerTile3D(
     interval: Interval,
     answer: TrainingAnswer?,
     enabled: Boolean,
@@ -480,10 +602,15 @@ private fun AcousticAnswerPill(
     val isSelected = answer?.selected == interval
     val isCorrect = answer?.correctInterval == interval
 
-    val bg = when {
+    val face = when {
         revealed && isCorrect -> colors.accentSage
         revealed && isSelected -> colors.accentDanger
         else -> colors.surface2
+    }
+    val lip = when {
+        revealed && isCorrect -> colors.accentSageLip
+        revealed && isSelected -> colors.accentDangerLip
+        else -> colors.hairline
     }
     val fg = when {
         revealed && isCorrect -> colors.onAccentSage
@@ -492,100 +619,44 @@ private fun AcousticAnswerPill(
     }
 
     val shape = RoundedCornerShape(16.dp)
-    val lipColor = bg.copy(alpha = 0.62f)
     Box(
         modifier = modifier
-            .height(60.dp)
-            .shadow(
-                elevation = 4.dp,
-                shape = shape,
-                ambientColor = colors.bgCanvasBottom,
-                spotColor = colors.bgCanvasBottom,
+            .height(74.dp)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                enabled = enabled,
+                role = Role.RadioButton,
+                onClick = onClick,
             )
-            .clip(shape)
-            .background(lipColor),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 3.dp)
-                .clip(shape)
-                .background(bg)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    enabled = enabled,
-                    role = Role.RadioButton,
-                    onClick = onClick,
-                )
-                .padding(horizontal = 14.dp)
-                .testTag("answer_${interval.name}"),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-        IntervalGlyph(
-            semitones = interval.semitones,
-            color = fg.copy(alpha = 0.85f),
-            modifier = Modifier.width(40.dp).height(18.dp),
-        )
-        Spacer(Modifier.width(10.dp))
-        Text(
-            interval.displayName,
-            modifier = Modifier.weight(1f),
-            style = typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 17.sp),
-            color = fg,
-            maxLines = 2,
-        )
-            if (revealed && isCorrect) {
-                Icon(
-                    painterResource(R.drawable.ic_check),
-                    contentDescription = null,
-                    tint = fg,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun FeedbackBanner(answer: TrainingAnswer) {
-    val colors = EarTheme.colors
-    val typography = EarTheme.typography
-    val accent = if (answer.isCorrect) colors.accentSage else colors.accentDanger
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(accent.copy(alpha = 0.14f))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .testTag("answer_${interval.name}"),
     ) {
         Box(
             modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(accent.copy(alpha = 0.18f)),
-            contentAlignment = Alignment.Center,
+                .fillMaxSize()
+                .padding(top = 4.dp)
+                .clip(shape)
+                .background(lip),
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = 4.dp)
+                .clip(shape)
+                .background(face),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(
-                painterResource(if (answer.isCorrect) R.drawable.ic_check else R.drawable.ic_close),
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f)) {
             Text(
-                if (answer.isCorrect) "Perfect!" else "Almost",
-                style = typography.titleMedium,
-                color = accent
-            )
-            Text(
-                "${answer.correctInterval.displayName} · ${answer.correctInterval.semitones}",
+                text = interval.shortName,
                 style = typography.monoBadge,
-                color = colors.textSecondary
+                color = fg.copy(alpha = 0.78f),
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = interval.displayName,
+                style = typography.labelLarge,
+                color = fg,
             )
         }
     }
@@ -607,73 +678,83 @@ private fun TrainingResult(
     val spacing = EarTheme.spacing
     val typography = EarTheme.typography
     val summary = SessionSummary(state.correct, state.total)
-    val perfect = summary.percent == 100
+    val stars = when {
+        summary.percent == 100 -> 3
+        summary.percent >= 50 -> 2
+        else -> 1
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = spacing.lg, vertical = spacing.lg)
+            .padding(horizontal = spacing.lg, vertical = spacing.xl)
             .testTag("training_result"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AetherMascot(
             mood = MascotMood.Proud,
-            bodyForm = if (perfect) MascotBodyForm.Rocker else MascotBodyForm.SoulFluid,
-            modifier = Modifier.size(132.dp),
+            bodyForm = if (summary.percent == 100) MascotBodyForm.Rocker else MascotBodyForm.SoulFluid,
+            reducedMotion = EarTheme.reducedMotion,
+            modifier = Modifier.size(124.dp),
         )
-        StarRow(
-            stars = when {
-                summary.percent == 100 -> 3
-                summary.percent >= 60 -> 2
-                else -> 1
-            },
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(eyebrow, style = typography.monoBadge, color = colors.accentAmber)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            repeat(3) { i ->
+                Icon(
+                    painter = painterResource(R.drawable.ic_star),
+                    contentDescription = null,
+                    tint = colors.accentAmber.copy(alpha = if (i < stars) 1f else 0.22f),
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(eyebrow, style = typography.monoBadge, color = colors.textMuted)
         Text(
-            when {
-                isAssessment -> "Checkpoint"
-                perfect -> "Perfect!"
-                else -> "Nice!"
-            },
-            style = typography.titleLarge,
-            color = if (perfect) colors.accentAmber else colors.textPrimary,
+            text = if (summary.percent == 100) "Perfect" else "Nice work",
+            style = typography.displayLarge,
+            color = colors.accentAmber,
         )
-        Text("${summary.correct} / ${summary.total}", style = typography.displayLarge, color = colors.textPrimary)
-        Text("${summary.percent}% correct", style = typography.bodyMedium, color = colors.textSecondary)
-
-        Spacer(Modifier.height(spacing.md))
+        Text(
+            text = "${summary.correct}/${summary.total} correct (${summary.percent}%)",
+            style = typography.monoMetric,
+            color = colors.textSecondary,
+        )
+        Spacer(Modifier.height(spacing.lg))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            ResultStat(R.drawable.ic_bolt, "+$earnedXp", colors.accentAmber, Modifier.weight(1f))
-            ResultStat(R.drawable.ic_target, "${summary.percent}%", colors.accentSage, Modifier.weight(1f))
-            ResultStat(R.drawable.ic_heart, "$hearts/5", colors.accentDanger, Modifier.weight(1f))
+            ResultTile("+$earnedXp", "XP", colors.accentAmber, Modifier.weight(1f))
+            ResultTile("${summary.percent}%", "Score", colors.accentSage, Modifier.weight(1f))
+            ResultTile("$hearts/5", "Hearts", colors.accentDanger, Modifier.weight(1f))
         }
-
         if (isAssessment) {
-            Spacer(Modifier.height(spacing.md))
+            Spacer(Modifier.height(spacing.lg))
             AssessmentBreakdown(state.answers)
         }
-
         Spacer(Modifier.height(spacing.lg))
-        ChunkyButton(
-            label = "Train again",
-            onClick = onAgain,
-            containerColor = colors.accentAmber,
-            contentColor = colors.onAccentAmber,
-            modifier = Modifier.fillMaxWidth().testTag("train_again"),
-            leading = "↻",
-        )
-        Spacer(Modifier.height(spacing.xs))
         ChunkyButton(
             label = exitLabel,
             onClick = onBackHome,
-            modifier = Modifier.fillMaxWidth().testTag("back_home"),
+            containerColor = colors.accentAmber,
+            contentColor = colors.onAccentAmber,
+            lipColor = colors.accentAmberLip,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("back_home"),
+        )
+        Spacer(Modifier.height(10.dp))
+        ChunkyButton(
+            label = "Train again",
+            onClick = onAgain,
             containerColor = colors.surface2,
             contentColor = colors.textPrimary,
+            lipColor = colors.hairline,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("train_again"),
         )
     }
 }
@@ -681,41 +762,40 @@ private fun TrainingResult(
 @Composable
 private fun AssessmentBreakdown(answers: List<TrainingAnswer>) {
     val colors = EarTheme.colors
-    val spacing = EarTheme.spacing
     val typography = EarTheme.typography
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .cardSurface(colors, RoundedCornerShape(20.dp))
-            .padding(spacing.md)
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.surface1)
+            .padding(16.dp)
             .testTag("checkpoint_breakdown"),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("BY INTERVAL", style = typography.monoBadge, color = colors.accentAmber)
             Spacer(Modifier.weight(1f))
-            Text("${answers.count { it.isCorrect }}/${answers.size}", style = typography.monoBadge, color = colors.textMuted)
+            Text(
+                "${answers.count { it.isCorrect }}/${answers.size}",
+                style = typography.monoBadge,
+                color = colors.textMuted,
+            )
         }
-        Spacer(Modifier.height(spacing.xs))
+        Spacer(Modifier.height(8.dp))
         Interval.entries.forEach { interval ->
             val scoped = answers.filter { it.correctInterval == interval }
             if (scoped.isEmpty()) return@forEach
             val correct = scoped.count { it.isCorrect }
             val fraction = correct.toFloat() / scoped.size
             Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IntervalGlyph(
-                    semitones = interval.semitones,
-                    color = colors.accentBlue,
-                    modifier = Modifier.width(36.dp).height(14.dp),
+                Text(
+                    interval.shortName,
+                    style = typography.monoBadge,
+                    color = colors.textSecondary,
+                    modifier = Modifier.width(34.dp),
                 )
-                Spacer(Modifier.width(8.dp))
-                Text(interval.shortName, style = typography.monoBadge, color = colors.textSecondary)
-                Spacer(Modifier.width(10.dp))
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -739,21 +819,16 @@ private fun AssessmentBreakdown(answers: List<TrainingAnswer>) {
 }
 
 @Composable
-private fun ResultStat(icon: Int, value: String, accent: androidx.compose.ui.graphics.Color, modifier: Modifier) {
-    Row(
+private fun ResultTile(value: String, label: String, color: Color, modifier: Modifier = Modifier) {
+    val colors = EarTheme.colors
+    Column(
         modifier = modifier
-            .cardSurface(EarTheme.colors, RoundedCornerShape(14.dp))
-            .padding(horizontal = 10.dp, vertical = 9.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+            .clip(RoundedCornerShape(18.dp))
+            .background(colors.surface1)
+            .padding(vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = accent,
-            modifier = Modifier.size(15.dp),
-        )
-        Spacer(Modifier.width(4.dp))
-        Text(value, style = EarTheme.typography.titleMedium, color = accent, textAlign = TextAlign.Center)
+        Text(value, style = EarTheme.typography.monoMetric.copy(fontSize = 18.sp), color = color)
+        Text(label, style = EarTheme.typography.labelSmall, color = colors.textMuted)
     }
 }

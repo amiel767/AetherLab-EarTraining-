@@ -45,7 +45,7 @@ class AssessmentCaptureTest {
         composeTestRule.waitForIdle()
         repeat(5) {
             val correct = audioEngine.played.last().interval
-            composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
+            composeTestRule.onNodeWithTag("answer_${correct.name}").performScrollTo().performClick()
             composeTestRule.waitForIdle()
             composeTestRule.onNodeWithTag("next_question").performClick()
             composeTestRule.waitForIdle()

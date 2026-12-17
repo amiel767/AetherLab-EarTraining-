@@ -48,6 +48,7 @@ import com.eartraining.ui.practice.PracticeScreen
 import com.eartraining.ui.profile.ProfileScreen
 import com.eartraining.ui.progress.ProgressScreen
 import com.eartraining.ui.theme.EarTheme
+import com.eartraining.ui.theme.EarTrainingTheme
 import com.eartraining.ui.training.TrainingScreen
 
 @Composable
@@ -55,6 +56,42 @@ fun AppShell(
     modifier: Modifier = Modifier,
     audioEngineFactory: () -> AudioEngine = { AndroidAudioEngine() },
     progressStore: ProgressStore? = null,
+) {
+    var darkTheme by rememberSaveable { mutableStateOf(true) }
+    var reducedMotion by rememberSaveable { mutableStateOf(false) }
+    var notation by rememberSaveable { mutableStateOf("Letters") }
+    var hapticsEnabled by rememberSaveable { mutableStateOf(true) }
+
+    EarTrainingTheme(darkTheme = darkTheme, reducedMotion = reducedMotion) {
+        AppShellContent(
+            modifier = modifier,
+            audioEngineFactory = audioEngineFactory,
+            progressStore = progressStore,
+            darkTheme = darkTheme,
+            onDarkThemeChange = { darkTheme = it },
+            reducedMotion = reducedMotion,
+            onReducedMotionChange = { reducedMotion = it },
+            notation = notation,
+            onNotationChange = { notation = it },
+            hapticsEnabled = hapticsEnabled,
+            onHapticsChange = { hapticsEnabled = it },
+        )
+    }
+}
+
+@Composable
+private fun AppShellContent(
+    modifier: Modifier = Modifier,
+    audioEngineFactory: () -> AudioEngine = { AndroidAudioEngine() },
+    progressStore: ProgressStore? = null,
+    darkTheme: Boolean,
+    onDarkThemeChange: (Boolean) -> Unit,
+    reducedMotion: Boolean,
+    onReducedMotionChange: (Boolean) -> Unit,
+    notation: String,
+    onNotationChange: (String) -> Unit,
+    hapticsEnabled: Boolean,
+    onHapticsChange: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val store = progressStore ?: remember {
@@ -223,6 +260,7 @@ fun AppShell(
                         SessionMode.Lesson -> "LESSON COMPLETE"
                     },
                     isAssessment = sessionMode == SessionMode.Assessment,
+                    hapticsEnabled = hapticsEnabled,
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
@@ -266,6 +304,14 @@ fun AppShell(
                             selectedTab = AppTab.Home
                         },
                         onTestTone = { audioEngine.playNote(69) },
+                        darkTheme = darkTheme,
+                        onDarkThemeChange = onDarkThemeChange,
+                        notation = notation,
+                        onNotationChange = onNotationChange,
+                        reducedMotion = reducedMotion,
+                        onReducedMotionChange = onReducedMotionChange,
+                        hapticsEnabled = hapticsEnabled,
+                        onHapticsChange = onHapticsChange,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -293,7 +339,7 @@ fun AppShell(
                 items = navItems,
                 selected = selectedTab,
                 onSelected = { selectedTab = it },
-                reducedMotion = EarTheme.reducedMotion,
+                reducedMotion = reducedMotion,
             )
         }
     }

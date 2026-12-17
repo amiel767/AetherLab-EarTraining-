@@ -10,9 +10,12 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,8 +26,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -46,6 +51,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eartraining.ui.theme.EarTheme
 
 @Immutable
@@ -56,14 +62,13 @@ data class ToggleTabItem<T>(
 )
 
 /**
- * Smoked Glass Lens segmented bottom bar for AetherLab.
+ * Floating Smoked-Glass Capsule Dock (v3).
  *
- * Geometry & craft:
- * - Track: 64.dp height, 24.dp outer radius, 5.dp inset -> 19.dp inner thumb radius
- * - Smoked glass surface: translucent bgCanvasBottom + inner specular rim (drawn inside bounds
- *   after clip to avoid half-stroke clipping)
- * - Raised lens thumb: tonal surface3 -> surface2 vertical gradient with top specular highlight
- * - Motion: M3E spring (dampingRatio = 0.78f, stiffness = 420f), respecting reducedMotion
+ * Keeps the exact signature and testTags (bottom_bar, tab_indicator, tab_<key>)
+ * of the existing ToggleBottomBar while adding:
+ * - Spring-sliding active pill with crisp rim border
+ * - Icon lift & spring scale bounce
+ * - Crisp concise tab label + animated active dot indicator
  */
 @Composable
 fun <T> ToggleBottomBar(
@@ -76,19 +81,20 @@ fun <T> ToggleBottomBar(
     if (items.isEmpty()) return
 
     val colors = EarTheme.colors
+    val typography = EarTheme.typography
     val selectedIndex = items.indexOfFirst { it.key == selected }.coerceAtLeast(0)
 
-    val outerRadius = 24.dp
-    val inset = 5.dp
-    val innerRadius = outerRadius - inset // 19.dp nested corner math
+    val outerRadius = 26.dp
+    val inset = 6.dp
+    val innerRadius = outerRadius - inset // 20.dp nested corner math
     val trackShape = RoundedCornerShape(outerRadius)
     val thumbShape = RoundedCornerShape(innerRadius)
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-            .height(64.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .height(68.dp)
             .testTag("bottom_bar"),
     ) {
         val segmentWidth = (maxWidth - inset * 2) / items.size.toFloat()
@@ -98,39 +104,35 @@ fun <T> ToggleBottomBar(
             animationSpec = if (reducedMotion) {
                 snap()
             } else {
-                spring(
-                    dampingRatio = 0.78f,
-                    stiffness = 420f,
-                )
+                spring(dampingRatio = 0.78f, stiffness = 420f)
             },
-            label = "smokedGlassThumbOffset",
+            label = "dockThumbOffset",
         )
 
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .shadow(
-                    elevation = 12.dp,
+                    elevation = 14.dp,
                     shape = trackShape,
                     ambientColor = colors.bgCanvasBottom,
                     spotColor = colors.bgCanvasBottom,
                 )
                 .clip(trackShape)
-                .background(colors.bgCanvasBottom.copy(alpha = 0.92f))
+                .background(colors.dockBg)
                 .drawWithContent {
                     drawContent()
-                    // Draw 1.dp inner specular rim (top brighter -> bottom subtle) inside clipped bounds
-                    val strokePx = 1.dp.toPx()
-                    val halfStroke = strokePx / 2f
-                    val radiusPx = outerRadius.toPx() - halfStroke
+                    val strokePx = 1.5.dp.toPx()
+                    val half = strokePx / 2f
+                    val radiusPx = outerRadius.toPx() - half
                     drawRoundRect(
                         brush = Brush.verticalGradient(
                             colors = listOf(
-                                colors.textPrimary.copy(alpha = 0.14f),
-                                colors.textPrimary.copy(alpha = 0.04f),
+                                colors.dockBorder,
+                                colors.dockBorder.copy(alpha = 0.4f),
                             ),
                         ),
-                        topLeft = Offset(halfStroke, halfStroke),
+                        topLeft = Offset(half, half),
                         size = Size(size.width - strokePx, size.height - strokePx),
                         cornerRadius = CornerRadius(radiusPx, radiusPx),
                         style = Stroke(width = strokePx),
@@ -138,34 +140,22 @@ fun <T> ToggleBottomBar(
                 }
                 .padding(inset),
         ) {
-            // Raised Smoked Lens Thumb
+            // Sliding raised active pill
             Box(
                 modifier = Modifier
                     .offset(x = thumbOffset)
                     .width(segmentWidth)
                     .fillMaxHeight()
-                    .shadow(
-                        elevation = 5.dp,
-                        shape = thumbShape,
-                        ambientColor = colors.bgCanvasBottom,
-                        spotColor = colors.bgCanvasBottom,
-                    )
                     .clip(thumbShape)
-                    .background(colors.surface3.copy(alpha = 0.94f))
+                    .background(colors.dockPill)
                     .drawWithContent {
                         drawContent()
-                        // Top-edge specular sheen fading to same color alpha 0 (never Color.Transparent)
-                        val strokePx = 1.dp.toPx()
-                        val halfStroke = strokePx / 2f
-                        val radiusPx = innerRadius.toPx() - halfStroke
+                        val strokePx = 1.5.dp.toPx()
+                        val half = strokePx / 2f
+                        val radiusPx = innerRadius.toPx() - half
                         drawRoundRect(
-                            brush = Brush.verticalGradient(
-                                colors = listOf(
-                                    colors.textPrimary.copy(alpha = 0.18f),
-                                    colors.textPrimary.copy(alpha = 0f),
-                                ),
-                            ),
-                            topLeft = Offset(halfStroke, halfStroke),
+                            color = colors.dockPillEdge,
+                            topLeft = Offset(half, half),
                             size = Size(size.width - strokePx, size.height - strokePx),
                             cornerRadius = CornerRadius(radiusPx, radiusPx),
                             style = Stroke(width = strokePx),
@@ -181,26 +171,40 @@ fun <T> ToggleBottomBar(
             ) {
                 items.forEach { item ->
                     val isSelected = item.key == selected
-
-                    val iconTint by animateColorAsState(
-                        targetValue = if (isSelected) colors.accentBlue else colors.textSecondary,
-                        animationSpec = tween(if (reducedMotion) 0 else 140),
-                        label = "smokedGlassIconTint",
+                    val tint by animateColorAsState(
+                        targetValue = if (isSelected) colors.accentBlue else colors.textMuted,
+                        animationSpec = tween(if (reducedMotion) 0 else 160),
+                        label = "dockTint",
                     )
                     val iconScale by animateFloatAsState(
-                        targetValue = if (isSelected) 1.04f else 0.94f,
+                        targetValue = if (isSelected) 1.10f else 0.96f,
                         animationSpec = if (reducedMotion) {
                             snap()
                         } else {
-                            spring(
-                                dampingRatio = 0.78f,
-                                stiffness = Spring.StiffnessMediumLow,
-                            )
+                            spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)
                         },
-                        label = "smokedGlassIconScale",
+                        label = "dockIconScale",
+                    )
+                    val iconLiftY by animateDpAsState(
+                        targetValue = if (isSelected) (-2).dp else 0.dp,
+                        animationSpec = if (reducedMotion) {
+                            snap()
+                        } else {
+                            spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow)
+                        },
+                        label = "dockIconLift",
+                    )
+                    val dotScale by animateFloatAsState(
+                        targetValue = if (isSelected) 1f else 0f,
+                        animationSpec = if (reducedMotion) {
+                            snap()
+                        } else {
+                            spring(dampingRatio = 0.65f, stiffness = 460f)
+                        },
+                        label = "dockDotScale",
                     )
 
-                    Box(
+                    Column(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -212,18 +216,39 @@ fun <T> ToggleBottomBar(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null,
                             ) { onSelected(item.key) },
-                        contentAlignment = Alignment.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Icon(
                             painter = painterResource(item.iconRes),
                             contentDescription = null,
-                            tint = iconTint,
+                            tint = tint,
                             modifier = Modifier
-                                .size(22.dp)
+                                .size(20.dp)
+                                .offset(y = iconLiftY)
                                 .graphicsLayer {
                                     scaleX = iconScale
                                     scaleY = iconScale
                                 },
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = item.label,
+                            style = typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 11.sp),
+                            color = tint,
+                            maxLines = 1,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Box(
+                            modifier = Modifier
+                                .size(4.dp)
+                                .graphicsLayer {
+                                    scaleX = dotScale
+                                    scaleY = dotScale
+                                    alpha = dotScale
+                                }
+                                .clip(CircleShape)
+                                .background(colors.accentBlue),
                         )
                     }
                 }

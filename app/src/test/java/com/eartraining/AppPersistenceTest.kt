@@ -52,7 +52,7 @@ class AppPersistenceTest {
         composeTestRule.waitForIdle()
         repeat(5) {
             val correct = audioEngine.played.last().interval
-            composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
+            composeTestRule.onNodeWithTag("answer_${correct.name}").performScrollTo().performClick()
             composeTestRule.waitForIdle()
             composeTestRule.onNodeWithTag("next_question").performClick()
             composeTestRule.waitForIdle()
@@ -68,7 +68,7 @@ class AppPersistenceTest {
         relaunch += 1
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithContentDescription("${saved.progress.xp} XP").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("last_session").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
     }
 
     @Test
@@ -89,7 +89,7 @@ class AppPersistenceTest {
         composeTestRule.waitForIdle()
         repeat(5) {
             val correct = audioEngine.played.last().interval
-            composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
+            composeTestRule.onNodeWithTag("answer_${correct.name}").performScrollTo().performClick()
             composeTestRule.waitForIdle()
             composeTestRule.onNodeWithTag("next_question").performClick()
             composeTestRule.waitForIdle()

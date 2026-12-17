@@ -51,7 +51,7 @@ class HomeTrainingCaptureTest {
 
         composeTestRule.onNodeWithTag("level_2").performClick()
         composeTestRule.onNodeWithTag("level_sheet").assertIsDisplayed()
-        composeTestRule.onNodeWithContentDescription("5 exercises").assertIsDisplayed()
+        composeTestRule.onNodeWithText("5 questions").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_level_sheet.png")
         composeTestRule.onNodeWithTag("level_sheet_start").performClick()
         composeTestRule.waitForIdle()
@@ -59,26 +59,25 @@ class HomeTrainingCaptureTest {
         composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
         composeTestRule.onNodeWithText("Feel the distance").assertIsDisplayed()
         composeTestRule.onNodeWithTag("play_button").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("combo_rail").assertIsDisplayed()
         assertTrue(audioEngine.played.isNotEmpty())
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_question.png")
 
         val correct = audioEngine.played.last().interval
-        composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
+        composeTestRule.onNodeWithTag("answer_${correct.name}").performScrollTo().performClick()
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithText("Perfect!").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Show circle of fifths").performClick()
+        composeTestRule.mainClock.advanceTimeBy(300)
         composeTestRule.onNodeWithTag("exercise_circle").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback.png")
 
-        composeTestRule.onNodeWithTag("music_view_toggle").performClick()
+        composeTestRule.onNodeWithContentDescription("Show piano").performClick()
         composeTestRule.mainClock.advanceTimeBy(300)
         composeTestRule.onNodeWithTag("piano_keyboard").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback_piano.png")
-        composeTestRule.onNodeWithTag("music_view_toggle").performClick()
+        composeTestRule.onNodeWithContentDescription("Show circle of fifths").performClick()
         composeTestRule.mainClock.advanceTimeBy(300)
-        composeTestRule.onNodeWithTag("exercise_circle").assertIsDisplayed()
-        composeTestRule.onNodeWithTag("circle_notation_toggle").performClick()
         composeTestRule.onNodeWithTag("exercise_circle").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_feedback_letters.png")
 
@@ -100,12 +99,12 @@ class HomeTrainingCaptureTest {
         }
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("home_screen").performScrollToIndex(2)
+        composeTestRule.onNodeWithTag("home_screen").performScrollToIndex(3)
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText("Chord Garden").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_chapter_2.png")
 
-        composeTestRule.onNodeWithTag("home_screen").performScrollToIndex(3)
+        composeTestRule.onNodeWithTag("home_screen").performScrollToIndex(4)
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText("Scale Forest").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_chapter_3.png")
@@ -128,7 +127,7 @@ class HomeTrainingCaptureTest {
 
         repeat(5) {
             val correct = audioEngine.played.last().interval
-            composeTestRule.onNodeWithTag("answer_${correct.name}").performClick()
+            composeTestRule.onNodeWithTag("answer_${correct.name}").performScrollTo().performClick()
             composeTestRule.waitForIdle()
             composeTestRule.onNodeWithText("Perfect!").assertIsDisplayed()
             composeTestRule.onNodeWithTag("next_question").performClick()
@@ -136,13 +135,12 @@ class HomeTrainingCaptureTest {
         }
 
         composeTestRule.onNodeWithTag("training_result").assertIsDisplayed()
-        composeTestRule.onNodeWithText("5 / 5").assertIsDisplayed()
-        composeTestRule.onNodeWithText("100% correct").assertIsDisplayed()
+        composeTestRule.onNodeWithText("5/5 correct (100%)").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/training_result.png")
 
         composeTestRule.onNodeWithTag("back_home").performClick()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("last_session").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("home_screen").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/home_after_session.png")
     }
 
@@ -171,7 +169,7 @@ class HomeTrainingCaptureTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("training_screen").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Interval distance").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Focused run").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/practice_training.png")
         composeTestRule.onNodeWithTag("training_exit").performClick()
         composeTestRule.waitForIdle()

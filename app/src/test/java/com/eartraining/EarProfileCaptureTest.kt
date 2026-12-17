@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.eartraining.data.ProgressSnapshot
 import com.eartraining.domain.SessionSummary
 import com.eartraining.ui.AppShell
@@ -50,7 +51,7 @@ class EarProfileCaptureTest {
         composeTestRule.onNodeWithTag("tab_Progress").performClick()
         composeTestRule.mainClock.advanceTimeBy(600)
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("progress_tab_skills").performClick()
+        composeTestRule.onNodeWithTag("progress_skills").performScrollTo()
         composeTestRule.waitForIdle()
 
         composeTestRule.onAllNodesWithText("STABLE").assertCountEquals(2)
@@ -75,9 +76,7 @@ class EarProfileCaptureTest {
         composeTestRule.onNodeWithTag("tab_Progress").performClick()
         composeTestRule.mainClock.advanceTimeBy(600)
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("progress_tab_history").performClick()
-        composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag("progress_empty").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("progress_screen").assertIsDisplayed()
         composeTestRule.onRoot().captureRoboImage("src/test/screenshots/progress_first_run.png")
     }
 }

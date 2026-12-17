@@ -35,30 +35,39 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.eartraining.R
 import com.eartraining.audio.AudioEngine
 import com.eartraining.domain.IntervalDirection
 import com.eartraining.domain.PracticeConfig
 import com.eartraining.domain.Timbre
+import com.eartraining.ui.components.AetherMascot
 import com.eartraining.ui.components.ChunkyButton
 import com.eartraining.ui.components.CircleNotation
 import com.eartraining.ui.components.ExerciseCircle
+import com.eartraining.ui.components.MascotBodyForm
+import com.eartraining.ui.components.MascotMood
 import com.eartraining.ui.components.PianoKeyboard
-import com.eartraining.ui.components.PressTile
-import com.eartraining.ui.components.StatPill
-import com.eartraining.ui.components.WorldGlyph
-import com.eartraining.ui.components.cardSurface
 import com.eartraining.ui.components.circleKeyName
 import com.eartraining.ui.components.circleSignature
 import com.eartraining.ui.theme.EarTheme
 
 private enum class PracticeTool { Harmony, Keys }
 
+/**
+ * Redesigned PracticeScreen (v3):
+ * - Clean Free Practice / Pick a run header
+ * - Focus area card with AetherMascot(Curious) + tactile amber CTA
+ * - 2x2 quick modes with crisp monochrome vector icons
+ * - Explore section hosting the untouched CircleOfFifths and PianoKeyboard
+ */
 @Composable
 fun PracticeScreen(
     audioEngine: AudioEngine,
     onStartSession: (PracticeConfig) -> Unit,
     onSheetVisibilityChange: (Boolean) -> Unit = {},
+    focusTitle: String = "Minor 3rd (m3)",
+    focusDetail: String = "48% · Often mixed up with M3",
     modifier: Modifier = Modifier,
 ) {
     val colors = EarTheme.colors
@@ -80,131 +89,163 @@ fun PracticeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = spacing.lg, vertical = spacing.sm)
+                .padding(horizontal = spacing.md, vertical = spacing.xs)
                 .testTag("practice_screen"),
         ) {
-            Text("Pick a run.", style = typography.displayLarge, color = colors.textPrimary)
+            Text(
+                text = "FREE PRACTICE",
+                style = typography.monoBadge.copy(fontSize = 11.sp),
+                color = colors.accentBlue,
+            )
+            Text(
+                text = "Pick a run",
+                style = typography.displayLarge,
+                color = colors.textPrimary,
+            )
 
             Spacer(Modifier.height(spacing.md))
 
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .cardSurface(colors, RoundedCornerShape(24.dp))
-                    .padding(spacing.md),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WorldGlyph(R.drawable.ic_bolt, colors.accentAmber)
-                    Spacer(Modifier.width(8.dp))
+            // Focus area card
+            TonalCard {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    AetherMascot(
+                        mood = MascotMood.Curious,
+                        bodyForm = MascotBodyForm.CatCurious,
+                        reducedMotion = EarTheme.reducedMotion,
+                        modifier = Modifier.size(64.dp),
+                    )
                     Column(Modifier.weight(1f)) {
-                        Text("RECOMMENDED", style = typography.monoBadge, color = colors.accentAmber)
-                        Text("Interval distance", style = typography.titleLarge, color = colors.textPrimary)
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(colors.accentDanger.copy(alpha = 0.16f))
+                                .padding(horizontal = 8.dp, vertical = 2.dp),
+                        ) {
+                            Text(
+                                text = "FOCUS AREA",
+                                style = typography.monoBadge.copy(fontSize = 9.sp),
+                                color = colors.accentDanger,
+                            )
+                        }
+                        Spacer(Modifier.height(4.dp))
+                        Text(focusTitle, style = typography.titleLarge, color = colors.textPrimary)
+                        Text(
+                            text = focusDetail,
+                            style = typography.bodyMedium.copy(fontSize = 12.sp),
+                            color = colors.textSecondary,
+                        )
                     }
                 }
-                Spacer(Modifier.height(spacing.xs))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    StatPill(R.drawable.ic_target, "5", colors.accentTeal, "5 questions")
-                    StatPill(R.drawable.ic_waves, "Mixed", colors.accentBlue, "Mixed direction")
-                    StatPill(R.drawable.ic_flame, "Any", colors.accentAmber, "Any timbre")
-                }
-                Spacer(Modifier.height(spacing.sm))
+                Spacer(Modifier.height(14.dp))
                 ChunkyButton(
-                    label = "Start",
-                    onClick = { target = PracticeConfig() },
+                    label = "Start focused run",
+                    onClick = { target = PracticeConfig(title = "Focused run") },
                     containerColor = colors.accentAmber,
                     contentColor = colors.onAccentAmber,
-                    modifier = Modifier.fillMaxWidth().testTag("practice_recommended"),
-                    leading = "▶",
+                    lipColor = colors.accentAmberLip,
+                    height = 50.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("practice_recommended"),
+                    leadingIcon = {
+                        Icon(
+                            painterResource(R.drawable.ic_play),
+                            contentDescription = null,
+                            tint = colors.onAccentAmber,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    },
                 )
             }
 
-            Spacer(Modifier.height(spacing.md))
-            SectionLabel("MODES")
+            Spacer(Modifier.height(spacing.lg))
+            Text(
+                text = "QUICK MODES",
+                style = typography.monoBadge.copy(fontSize = 10.sp),
+                color = colors.textMuted,
+            )
             Spacer(Modifier.height(spacing.xs))
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
-                PracticeCard(
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                QuickModeTile(
                     title = "Sprint",
-                    subtitle = "10 q",
-                    icon = R.drawable.ic_bolt,
+                    subtitle = "10 questions",
+                    iconRes = R.drawable.ic_bolt,
+                    accent = colors.accentAmber,
                     tag = "sprint",
                     modifier = Modifier.weight(1f),
                     onClick = { target = PracticeConfig(title = "Interval sprint", questionCount = 10) },
                 )
-                PracticeCard(
-                    title = "Up only",
-                    subtitle = "5 q",
-                    icon = R.drawable.ic_arrow_up,
+                QuickModeTile(
+                    title = "Ascending",
+                    subtitle = "5 questions",
+                    iconRes = R.drawable.ic_arrow_up,
+                    accent = colors.accentBlue,
                     tag = "ascending",
                     modifier = Modifier.weight(1f),
-                    onClick = {
-                        target = PracticeConfig(
-                            title = "Ascending intervals",
-                            direction = IntervalDirection.Ascending,
-                        )
-                    },
+                    onClick = { target = PracticeConfig(title = "Ascending intervals", direction = IntervalDirection.Ascending) },
                 )
             }
-            Spacer(Modifier.height(spacing.xs))
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
-                PracticeCard(
-                    title = "Together",
-                    subtitle = "5 q",
-                    icon = R.drawable.ic_waves,
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                QuickModeTile(
+                    title = "Harmonic",
+                    subtitle = "Notes together",
+                    iconRes = R.drawable.ic_waves,
+                    accent = colors.accentViolet,
                     tag = "harmonic",
                     modifier = Modifier.weight(1f),
-                    onClick = {
-                        target = PracticeConfig(
-                            title = "Harmonic intervals",
-                            direction = IntervalDirection.Harmonic,
-                        )
-                    },
+                    onClick = { target = PracticeConfig(title = "Harmonic intervals", direction = IntervalDirection.Harmonic) },
                 )
-                PracticeCard(
+                QuickModeTile(
                     title = "Warm",
-                    subtitle = "5 q",
-                    icon = R.drawable.ic_flame,
+                    subtitle = "Rich overtones",
+                    iconRes = R.drawable.ic_flame,
+                    accent = colors.accentDanger,
                     tag = "warm",
                     modifier = Modifier.weight(1f),
                     onClick = { target = PracticeConfig(title = "Warm intervals", timbre = Timbre.Warm) },
                 )
             }
 
-            Spacer(Modifier.height(spacing.md))
-            SectionLabel("SKILLS")
+            Spacer(Modifier.height(spacing.lg))
+            Text(
+                text = "EXPLORE",
+                style = typography.monoBadge.copy(fontSize = 10.sp),
+                color = colors.textMuted,
+            )
             Spacer(Modifier.height(spacing.xs))
-            SkillRow("Intervals", R.drawable.ic_waves, true) { target = PracticeConfig() }
-            SkillRow("Chords", R.drawable.ic_chord, false) {}
-            SkillRow("Harmony", R.drawable.ic_radar, false) {}
-            SkillRow("Rhythm", R.drawable.ic_chart, false) {}
-            SkillRow("Context", R.drawable.ic_note, false) {}
-
-            Spacer(Modifier.height(spacing.md))
-            SectionLabel("MORE")
-            Spacer(Modifier.height(spacing.xs))
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
-                ExploreCard(
-                    title = "Circle",
-                    subtitle = "12 keys",
-                    icon = R.drawable.ic_radar,
-                    selected = activeTool == PracticeTool.Harmony,
-                    tag = "harmony",
-                    modifier = Modifier.weight(1f),
-                ) { activeTool = if (activeTool == PracticeTool.Harmony) null else PracticeTool.Harmony }
-                ExploreCard(
-                    title = "Piano",
-                    subtitle = "Free play",
-                    icon = R.drawable.ic_piano,
-                    selected = activeTool == PracticeTool.Keys,
-                    tag = "keys",
-                    modifier = Modifier.weight(1f),
-                ) { activeTool = if (activeTool == PracticeTool.Keys) null else PracticeTool.Keys }
-            }
+            ExploreRow(
+                title = "Circle of Fifths",
+                subtitle = "12 keys & relative minors",
+                iconRes = R.drawable.ic_circle_fifths,
+                accent = colors.accentBlue,
+                selected = activeTool == PracticeTool.Harmony,
+                tag = "harmony",
+                onClick = {
+                    activeTool = if (activeTool == PracticeTool.Harmony) null else PracticeTool.Harmony
+                },
+            )
+            Spacer(Modifier.height(10.dp))
+            ExploreRow(
+                title = "Piano",
+                subtitle = "Free play keyboard",
+                iconRes = R.drawable.ic_piano,
+                accent = colors.accentViolet,
+                selected = activeTool == PracticeTool.Keys,
+                tag = "keys",
+                onClick = {
+                    activeTool = if (activeTool == PracticeTool.Keys) null else PracticeTool.Keys
+                },
+            )
 
             when (activeTool) {
                 PracticeTool.Harmony -> Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = spacing.xs)
+                        .padding(top = spacing.sm)
                         .testTag("practice_harmony"),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -216,16 +257,20 @@ fun PracticeScreen(
                             selectedKey = it
                             audioEngine.playNote(60 + it)
                         },
-                        modifier = Modifier.size(190.dp),
+                        modifier = Modifier.size(188.dp),
                     )
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
-                            "${circleKeyName(selectedKey)} major",
+                            text = "${circleKeyName(selectedKey)} major",
                             style = typography.titleMedium,
                             color = colors.textPrimary,
                         )
-                        Text(circleSignature(selectedKey), style = typography.monoBadge, color = colors.accentAmber)
+                        Text(
+                            text = circleSignature(selectedKey),
+                            style = typography.monoBadge,
+                            color = colors.accentAmber,
+                        )
                         Spacer(Modifier.height(10.dp))
                         ChunkyButton(
                             label = "Play",
@@ -236,10 +281,10 @@ fun PracticeScreen(
                     }
                 }
 
-                PracticeTool.Keys -> Column(
+                PracticeTool.Keys -> Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = spacing.xs)
+                        .padding(top = spacing.sm)
                         .testTag("practice_keys"),
                 ) {
                     PianoKeyboard(
@@ -255,7 +300,7 @@ fun PracticeScreen(
                 null -> Unit
             }
 
-            Spacer(Modifier.height(120.dp))
+            Spacer(Modifier.height(112.dp))
         }
 
         target?.let { config ->
@@ -272,109 +317,142 @@ fun PracticeScreen(
 }
 
 @Composable
-private fun SectionLabel(text: String) {
-    Text(text, style = EarTheme.typography.monoBadge, color = EarTheme.colors.textMuted)
-}
-
-@Composable
-private fun PracticeCard(
-    title: String,
-    subtitle: String,
-    icon: Int,
-    tag: String,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
+private fun TonalCard(content: @Composable () -> Unit) {
     val colors = EarTheme.colors
-    val typography = EarTheme.typography
-    PressTile(
-        onClick = onClick,
-        modifier = modifier.testTag("practice_card_$tag"),
-        shape = RoundedCornerShape(18.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(EarTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
+    val shape = RoundedCornerShape(20.dp)
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = 4.dp)
+                .clip(shape)
+                .background(if (colors.isDark) Color(0xFF0A0E16) else Color(0xFFC4CFE0)),
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp)
+                .clip(shape)
+                .background(if (colors.isDark) colors.surface1 else colors.surface2)
+                .padding(16.dp),
         ) {
-            WorldGlyph(icon, colors.accentBlue)
-            Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = typography.titleMedium, color = colors.textPrimary)
-                Text(subtitle, style = typography.monoBadge, color = colors.textMuted)
-            }
+            content()
         }
     }
 }
 
 @Composable
-private fun SkillRow(
-    title: String,
-    icon: Int,
-    ready: Boolean,
-    onClick: () -> Unit,
-) {
-    val colors = EarTheme.colors
-    val typography = EarTheme.typography
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 6.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(colors.surface1)
-            .clickable(enabled = ready, onClick = onClick)
-            .padding(horizontal = EarTheme.spacing.md, vertical = 12.dp)
-            .testTag("practice_skill_${title.lowercase()}"),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = if (ready) colors.accentTeal else colors.textMuted,
-            modifier = Modifier.width(18.dp).height(18.dp),
-        )
-        Spacer(Modifier.width(10.dp))
-        Text(
-            title,
-            modifier = Modifier.weight(1f),
-            style = typography.titleMedium,
-            color = if (ready) colors.textPrimary else colors.textMuted,
-        )
-        Icon(
-            painterResource(if (ready) R.drawable.ic_arrow_right else R.drawable.ic_lock),
-            contentDescription = if (ready) "Ready" else "Locked",
-            tint = if (ready) colors.accentAmber else colors.textMuted,
-            modifier = Modifier.width(16.dp).height(16.dp),
-        )
-    }
-}
-
-@Composable
-private fun ExploreCard(
+private fun QuickModeTile(
     title: String,
     subtitle: String,
-    icon: Int,
-    selected: Boolean,
+    iconRes: Int,
+    accent: Color,
     tag: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val colors = EarTheme.colors
-    val typography = EarTheme.typography
-    PressTile(
-        onClick = onClick,
-        modifier = modifier.testTag("practice_explore_$tag"),
-        shape = RoundedCornerShape(18.dp),
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .testTag("practice_card_$tag"),
     ) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = 4.dp)
+                .clip(shape)
+                .background(if (colors.isDark) Color(0xFF0A0E16) else Color(0xFFC4CFE0)),
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp)
+                .clip(shape)
+                .background(if (colors.isDark) colors.surface1 else colors.surface2)
+                .padding(14.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(accent.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(title, style = EarTheme.typography.titleMedium, color = colors.textPrimary)
+            Text(subtitle, style = EarTheme.typography.bodyMedium.copy(fontSize = 11.sp), color = colors.textMuted)
+        }
+    }
+}
+
+@Composable
+private fun ExploreRow(
+    title: String,
+    subtitle: String,
+    iconRes: Int,
+    accent: Color,
+    selected: Boolean,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    val colors = EarTheme.colors
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .testTag("practice_explore_$tag"),
+    ) {
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = 4.dp)
+                .clip(shape)
+                .background(if (colors.isDark) Color(0xFF0A0E16) else Color(0xFFC4CFE0)),
+        )
         Row(
-            modifier = Modifier.fillMaxWidth().padding(EarTheme.spacing.sm),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 4.dp)
+                .clip(shape)
+                .background(if (colors.isDark) colors.surface1 else colors.surface2)
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            WorldGlyph(icon, if (selected) colors.accentAmber else colors.accentTeal)
-            Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, style = typography.titleMedium, color = if (selected) colors.accentAmber else colors.textPrimary)
-                Text(subtitle, style = typography.monoBadge, color = colors.textMuted)
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(accent.copy(alpha = if (selected) 0.22f else 0.14f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(20.dp),
+                )
             }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = EarTheme.typography.titleMedium.copy(fontSize = 14.sp), color = colors.textPrimary)
+                Text(subtitle, style = EarTheme.typography.bodyMedium.copy(fontSize = 11.sp), color = colors.textMuted)
+            }
+            Icon(
+                painter = painterResource(R.drawable.ic_arrow_right),
+                contentDescription = null,
+                tint = colors.textMuted,
+                modifier = Modifier.size(16.dp),
+            )
         }
     }
 }
@@ -394,7 +472,7 @@ private fun PracticeConfigSheet(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.62f))
+                .background(Color(0xFF070B12).copy(alpha = 0.62f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -406,7 +484,7 @@ private fun PracticeConfigSheet(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                .background(colors.surface2)
+                .background(colors.surface1)
                 .padding(horizontal = spacing.lg, vertical = spacing.md)
                 .testTag("practice_config"),
         ) {
@@ -419,44 +497,35 @@ private fun PracticeConfigSheet(
                     .background(colors.hairline),
             )
             Spacer(Modifier.height(spacing.md))
-            Text(draft.title, style = typography.displayLarge, color = colors.textPrimary)
-
+            Text(draft.title, style = typography.titleLarge, color = colors.textPrimary)
             Spacer(Modifier.height(spacing.sm))
-            Text("Questions", style = typography.monoBadge, color = colors.textMuted)
-            ChoiceRow(
-                options = listOf(5 to "5", 10 to "10"),
-                selected = draft.questionCount,
-            ) { draft = draft.copy(questionCount = it) }
-
+            Text("QUESTIONS", style = typography.monoBadge, color = colors.textMuted)
+            ChoiceRow(listOf(5 to "5", 10 to "10"), draft.questionCount) { draft = draft.copy(questionCount = it) }
             Spacer(Modifier.height(spacing.xs))
-            Text("Direction", style = typography.monoBadge, color = colors.textMuted)
+            Text("DIRECTION", style = typography.monoBadge, color = colors.textMuted)
             ChoiceRow(
-                options = listOf(
+                listOf(
                     null to "Mixed",
                     IntervalDirection.Ascending to "Up",
                     IntervalDirection.Descending to "Down",
                     IntervalDirection.Harmonic to "Harmonic",
                 ),
-                selected = draft.direction,
+                draft.direction,
             ) { draft = draft.copy(direction = it) }
-
             Spacer(Modifier.height(spacing.xs))
-            Text("Timbre", style = typography.monoBadge, color = colors.textMuted)
-            ChoiceRow(
-                options = listOf(null to "Any", Timbre.Warm to "Warm", Timbre.Pure to "Pure"),
-                selected = draft.timbre,
-            ) { draft = draft.copy(timbre = it) }
-
+            Text("TIMBRE", style = typography.monoBadge, color = colors.textMuted)
+            ChoiceRow(listOf(null to "Any", Timbre.Warm to "Warm", Timbre.Pure to "Pure"), draft.timbre) {
+                draft = draft.copy(timbre = it)
+            }
             Spacer(Modifier.height(spacing.md))
             ChunkyButton(
                 label = "Start session",
                 onClick = { onStart(draft) },
                 containerColor = colors.accentAmber,
                 contentColor = colors.onAccentAmber,
+                lipColor = colors.accentAmberLip,
                 modifier = Modifier.fillMaxWidth().testTag("practice_start"),
-                leading = "▶",
             )
-            Spacer(Modifier.height(spacing.xs))
         }
     }
 }
@@ -468,11 +537,8 @@ private fun <T> ChoiceRow(
     onSelect: (T) -> Unit,
 ) {
     val colors = EarTheme.colors
-    val typography = EarTheme.typography
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         options.forEach { (value, label) ->
@@ -481,16 +547,16 @@ private fun <T> ChoiceRow(
                 modifier = Modifier
                     .weight(1f)
                     .height(42.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(if (isSelected) colors.accentTeal else colors.surface1)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (isSelected) colors.accentBlue else colors.surface2)
                     .clickable { onSelect(value) }
                     .testTag("practice_choice_$label"),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     label,
-                    style = typography.labelSmall,
-                    color = if (isSelected) colors.onAccentTeal else colors.textSecondary,
+                    style = EarTheme.typography.labelSmall,
+                    color = if (isSelected) colors.onAccentBlue else colors.textSecondary,
                 )
             }
         }

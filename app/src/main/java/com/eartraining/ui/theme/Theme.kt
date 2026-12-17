@@ -40,13 +40,13 @@ object EarTheme {
 }
 
 /**
- * AetherLab is dark-first; the paper palette is the optional reading mode.
+ * AetherLab is dark-first; Paper Light is the optional reading theme.
  */
 @Composable
 fun EarTrainingTheme(
     darkTheme: Boolean = true,
     reducedMotion: Boolean = false,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val palette = if (darkTheme) AetherLabDarkPalette else AetherPaperLightPalette
     val typography = EarTypography()
@@ -70,7 +70,7 @@ fun EarTrainingTheme(
             onSurfaceVariant = palette.textSecondary,
             outline = palette.hairline,
             error = palette.accentDanger,
-            onError = palette.onAccentDanger
+            onError = palette.onAccentDanger,
         )
     } else {
         lightColorScheme(
@@ -88,7 +88,7 @@ fun EarTrainingTheme(
             onSurfaceVariant = palette.textSecondary,
             outline = palette.hairline,
             error = palette.accentDanger,
-            onError = palette.onAccentDanger
+            onError = palette.onAccentDanger,
         )
     }
 
@@ -104,7 +104,7 @@ fun EarTrainingTheme(
             colorScheme = m3Scheme,
             typography = typography.toMaterialTypography(),
             shapes = shapes.toMaterialShapes(),
-            content = content
+            content = content,
         )
     }
 }
