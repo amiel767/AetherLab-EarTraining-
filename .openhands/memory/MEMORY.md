@@ -339,14 +339,19 @@ toute décision de conception.
   modèle, 6 rôles (fallback accepté), verify avec capture.
 - Hook réel : `.git/hooks/pre-commit` -> `tools/skill_gate.py --commit`.
 
-## Flat-glass UI pass (2026-12-17)
-- Le clavier 3D n'est plus dans une carte : il pose directement sur le canvas
-  dans Practice et Training. Les cartes sont `surface1` plat + sheen 3,5 % ;
-  `ChunkyButton` est plat avec scale 0,985 au press ; `JourneyNode` est un
-  disque plat ; la barre basse reste dans le flux avec un fade de 28 dp.
+## Relief pass (2026-12-17)
+- **Leçon** : « calmer les dégradés » ne veut pas dire « tout aplatir ». Le
+  premier passage a supprimé les lèvres/ombres et le user a rejeté le résultat.
+  La bonne direction : face plate, **lèvre plus sombre + ombre douce + un seul
+  reflet**, jamais de dégradé surface→surface.
+- `ChunkyButton` : lèvre 3 dp, course 2 dp, ombre 6 dp. `PressTile` : lèvre 3 dp,
+  ombre 8 dp. `JourneyNode` : lèvre 5-7 dp, ombre 9-14 dp. Bannière : lèvre
+  4 dp. `START` : lèvre 4 dp. Réponses : lèvre 3 dp.
+- Le clavier 3D reste **hors carte** dans Practice et Training. Le graphique
+  LAST 7 utilise 7 pistes de 44 dp. Le cercle de feedback fait 152 dp pour que
+  `Next` tienne à l'écran.
 - `PianoKeyboardTest` exige `-Proborazzi.test.record=true` : sans record, le
-  `captureRoboImage` ne force pas le draw, `hitPolys` reste vide et les clics
-  renvoient -1. Ce n'est pas une regression du clavier.
-- Unslop : `practice_harmony` 80 -> 65, `profile_v0` 80 -> 65, les autres
-  captures stables. Commit `0366f54`.
-- Page filtrée : `https://work-1-odqcjpkfljdepxmq.prod-runtime.all-hands.dev/shots/eartraining-flat-v1/`
+  draw n'est pas forcé, `hitPolys` reste vide et les clics renvoient -1.
+- Unslop après restauration : home 55, practice 65, training 65, progress 80,
+  profile 65. Commit `481318e`.
+- Page filtrée : `https://work-1-odqcjpkfljdepxmq.prod-runtime.all-hands.dev/shots/eartraining-relief-v2/`
